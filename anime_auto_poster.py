@@ -23,6 +23,7 @@ TZ = ZoneInfo("America/New_York")
 DAILY_CAP = 4
 TOKEN = ROOT / "token_bonus_mammoth.json"
 CHANNEL = "UC6y42q3Q90GpXqqM57nZPZA"
+SYSTEM = "anime_auto_poster"
 
 
 def load(p, default):
@@ -87,7 +88,7 @@ def main():
     todo = todo[: min(args.max, room)]
     if args.dry_run:
         for c in todo:
-            print(f"would post {c['slug']} <- {c['source']}")
+            print(f"would post [{SYSTEM}] {c['slug']} <- {c['source']}")
         return
 
     sys.path.insert(0, str(ROOT))
@@ -120,6 +121,7 @@ def main():
         with LOG.open("a") as f:
             f.write(json.dumps({
                 "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "system": SYSTEM,
                 "slug": c["slug"], "ok": True, "video_id": vid,
                 "url": f"https://youtube.com/watch?v={vid}",
                 "privacy": args.privacy,

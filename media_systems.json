@@ -1,0 +1,19 @@
+{
+  "systems": [
+    {
+      "id": "anime_auto_poster",
+      "type": "youtube_clip_auto_poster",
+      "account": "bonus_mammoth",
+      "channel_id": "UC6y42q3Q90GpXqqM57nZPZA",
+      "status": "active",
+      "scheduler": "systemd timer anime-auto-poster.timer (hourly)",
+      "service": "anime-auto-poster.service",
+      "window_est": "12:00-21:00",
+      "daily_cap": 4,
+      "privacy": "public",
+      "queue": "anime_queue.json",
+      "log": "output/accounts/bonus_mammoth/auto_poster.jsonl",
+      "script": "anime_auto_poster.py"
+    }
+  ]
+}
