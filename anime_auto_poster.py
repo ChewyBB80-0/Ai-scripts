@@ -21,7 +21,7 @@ LOG = ACC / "auto_poster.jsonl"
 STATE = ACC / "auto_poster_state.json"
 CLIPS = ACC / "anime_clips"
 TZ = ZoneInfo("America/New_York")
-DAILY_CAP = 4
+DAILY_CAP = 99999
 TOKEN = ROOT / "token_bonus_mammoth.json"
 CHANNEL = "UC6y42q3Q90GpXqqM57nZPZA"
 SYSTEM = "anime_auto_poster"
@@ -102,8 +102,8 @@ def notify_private(slug, url):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max", type=int, default=1)
-    ap.add_argument("--after", type=int, default=12)
+    ap.add_argument("--max", type=int, default=4)
+    ap.add_argument("--after", type=int, default=42)
     ap.add_argument("--before", type=int, default=21)
     ap.add_argument("--privacy", default="public")
     ap.add_argument("--notify-test", action="store_true")
