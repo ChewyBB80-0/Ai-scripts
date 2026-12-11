@@ -112,7 +112,7 @@
   {
     "id": "bonus_mammoth",
     "name": "Bonus Mammoth",
-    "enabled": false,
+    "enabled": true,
     "handle": "@bonusmammoth",
     "yt_token": "token_bonus_mammoth.json",
     "footage_dir": "footage/bonus_mammoth",

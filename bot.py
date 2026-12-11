@@ -478,15 +478,6 @@ def _post_video(path: str | Path, title: str, acc: Account,
     return _did
 
 
-def _yt_limit(acc: Account) -> int:
-    """This account's YouTube daily upload ceiling.
-
-    Falls back to the installation-wide limit when the account does not set
-    one, so channels without an override keep their existing shared budget.
-    """
-    return getattr(acc, "yt_daily_upload_limit", 0) or config.YOUTUBE_DAILY_UPLOAD_LIMIT
-
-
 def _skip_reason(acc: Account, base: str, plat: str) -> str:
     """Why a platform did not receive this video.
 
@@ -512,9 +503,9 @@ def _skip_reason(acc: Account, base: str, plat: str) -> str:
         # errors.log containing no such error.
         if base in _yt_posted():
             return "already on YouTube — skipped as a duplicate"
-        if todays_upload_count() >= _yt_limit(acc):
+        if todays_upload_count() >= config.YOUTUBE_DAILY_UPLOAD_LIMIT:
             return (f"YouTube daily upload quota reached "
-                    f"({_yt_limit(acc)} for '{acc.id}')")
+                    f"({config.YOUTUBE_DAILY_UPLOAD_LIMIT})")
         return "the YouTube upload raised; see output/errors.log"
     return "unknown platform"
 
@@ -872,6 +863,11 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     if acc.content_type == "dialogue":
         return _run_dialogue(acc, topic_hint=topic_hint, force=force,
                              platforms=platforms)
+    if acc.content_type == "anime":
+        # Rendered and posted by anime_auto_poster.py on its own schedule.
+        print(f"[{acc.id}] anime content_type is handled by "
+              f"anime_auto_poster.py, skipping")
+        return None
     if acc.content_type != "story":
         raise RuntimeError(
             f"Account '{acc.id}' has content_type={acc.content_type!r}, which no "
@@ -900,7 +896,7 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
         # This is a YOUTUBE limit, so it must only gate YouTube -- it used to
         # abort the whole run, which silently blocked Instagram-only posts on a
         # day when the YouTube quota happened to be spent.
-        if todays_upload_count() >= _yt_limit(acc):
+        if todays_upload_count() >= config.YOUTUBE_DAILY_UPLOAD_LIMIT:
             wanted = _norm_platforms(platforms)
             if "youtube" in wanted:
                 if wanted == {"youtube"}:
