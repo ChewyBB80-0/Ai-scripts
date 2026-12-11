@@ -8,6 +8,7 @@ Idempotent: a slug already in the log is skipped.
 """
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -62,14 +63,57 @@ def bump():
     save(STATE, st)
 
 
+def _env(key):
+    env_file = ROOT / ".env"
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            if line.startswith(key + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return os.environ.get(key)
+
+
+def notify_private(slug, url):
+    """DM Krish via the media-maker bot. Returns (ok, error)."""
+    import urllib.request
+
+    token = _env("DISCORD_BOT_TOKEN")
+    user = _env("DISCORD_USER_ID")
+    if not token or not user:
+        return False, "missing DISCORD_BOT_TOKEN/DISCORD_USER_ID"
+    try:
+        req = urllib.request.Request(
+            "https://discord.com/api/v10/users/@me/channels",
+            data=json.dumps({"recipient_id": user}).encode(),
+            headers={"Authorization": f"Bot {token}", "Content-Type": "application/json"},
+            method="POST")
+        chan = json.loads(urllib.request.urlopen(req, timeout=15).read())
+        body = (f"Bonus Mammoth: `{slug}` uploaded PRIVATE - {url}\n"
+                f"Flip it in YouTube Studio when you can.")
+        req2 = urllib.request.Request(
+            f"https://discord.com/api/v10/channels/{chan['id']}/messages",
+            data=json.dumps({"content": body}).encode(),
+            headers={"Authorization": f"Bot {token}", "Content-Type": "application/json"},
+            method="POST")
+        urllib.request.urlopen(req2, timeout=15)
+        return True, ""
+    except Exception as e:
+        return False, str(e)[:200]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=1)
     ap.add_argument("--after", type=int, default=12)
     ap.add_argument("--before", type=int, default=21)
     ap.add_argument("--privacy", default="public")
+    ap.add_argument("--notify-test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    if args.notify_test:
+        ok, err = notify_private("test", "https://example.com")
+        print(f"notify test: {'ok' if ok else 'FAILED: ' + err}")
+        return
 
     now = datetime.now(TZ)
     if not (args.after <= now.hour < args.before):
@@ -126,6 +170,15 @@ def main():
                 "url": f"https://youtube.com/watch?v={vid}",
                 "privacy": args.privacy,
             }) + "\n")
+        if args.privacy != "public":
+            ok, err = notify_private(c["slug"], f"https://youtube.com/watch?v={vid}")
+            print(f"notify: {'sent' if ok else 'FAILED: ' + err}")
+            if not ok:
+                with (ACC / "alerts.jsonl").open("a") as af:
+                    af.write(json.dumps({"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                        "slug": c["slug"], "video_id": vid,
+                                        "url": f"https://youtube.com/watch?v={vid}",
+                                        "error": err}) + "\n")
         c["done"] = True
         c["video_id"] = vid
         save(QUEUE, queue)
