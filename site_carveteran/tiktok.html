@@ -54,9 +54,17 @@
         <tr>
           <td><code>video.upload</code></td>
           <td>
-            Uploads a finished video into the account's own drafts/inbox. The
-            operator then opens TikTok and posts it manually. This is the
-            current mode of operation.
+            Uploads the rendered file into the account's own drafts/inbox.
+            Used for draft-only operation and as the upload step before a
+            direct post.
+          </td>
+        </tr>
+        <tr>
+          <td><code>video.publish</code></td>
+          <td>
+            Publishes a video the operator has explicitly approved, using the
+            audience and post options selected at approval time. Nothing is
+            published without that approval.
           </td>
         </tr>
       </tbody>
@@ -64,11 +72,11 @@
   </div>
 
   <p>
-    This is the only permission the application requests. It does not ask for
-    <code>user.info.basic</code>: no profile data is read or stored, and the
-    single authorised account is known from the developer portal. It does not
-    ask for <code>video.publish</code>: nothing is posted to the account
-    directly, so the permission to do so is not needed.
+    These are the only permissions the application requests. It does not ask
+    for <code>user.info.basic</code>: no profile data is read or stored, and
+    the single authorised account is known from the developer portal.
+    <code>video.publish</code> is requested solely to publish videos the
+    operator has approved; it is never used to post automatically.
   </p>
 
   <h2>The publishing flow</h2>
@@ -84,9 +92,14 @@
       are never uploaded.
     </li>
     <li>
-      <strong>It is uploaded to drafts</strong>
-      The approved file is sent to the account's own TikTok drafts. It is not
-      published. The operator opens TikTok and posts it themselves.
+      <strong>The operator chooses the post options</strong>
+      Audience, title, comments/duet/stitch settings and the AI-generated
+      content label are reviewed before anything is published.
+    </li>
+    <li>
+      <strong>It is published</strong>
+      The file is uploaded and, on explicit approval, posted to the account.
+      Rejected videos are never published.
     </li>
     <li>
       <strong>The result is logged</strong>
@@ -97,10 +110,10 @@
 
   <h2>Who chooses the privacy setting</h2>
   <p>
-    The creator does. A video sent to drafts is not published by this
-    application, so it carries no audience setting of its own — privacy,
-    caption and everything else are chosen in the TikTok app at the moment the
-    creator decides to post it.
+    The creator does. Draft uploads carry no audience setting. For a direct
+    post, the creator explicitly selects the audience and post options at
+    approval time; there is no default that silently publishes to everyone.
+    Car Veteran videos are AI-generated and are labelled as such.
   </p>
 
   <h2>What data is stored, and where</h2>

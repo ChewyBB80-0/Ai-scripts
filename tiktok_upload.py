@@ -1,8 +1,8 @@
 """
 tiktok_upload.py
-TikTok Content Posting API -- pushes a rendered video to your TikTok DRAFTS
-(inbox). You then open the TikTok app and tap Post. Draft/inbox mode works with
-the app in Sandbox (your own account) without the full public-post audit.
+TikTok Content Posting API -- drafts/inbox by default; Direct Post is wired
+for the approved-app path. Direct post still requires the video.publish scope
+and TikTok's app review, so the pipeline gate stays off until that is verified.
 
 Env: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET  (from your TikTok developer app).
 
@@ -30,17 +30,14 @@ import requests
 # change with the portal's app name, website URL, icon and domain
 # verification -- never on its own. TIKTOK_REDIRECT_URI overrides it, which
 # is the fast way back if the portal edit has to be rolled back.
-SITE_HOST = os.environ.get("TIKTOK_SITE_HOST", "thecarveteran.pages.dev")
+SITE_HOST = os.environ.get("TIKTOK_SITE_HOST", "auto-poster-manager.pages.dev")
 REDIRECT_URI = os.environ.get("TIKTOK_REDIRECT_URI",
                               f"https://{SITE_HOST}/callback")
-# video.upload ONLY. user.info.basic was dropped 2026-08-19 after the 4th app
-# rejection, which said "if you don't need certain products or scopes, make sure
-# to remove them before review". It bought exactly one thing: a display-name
-# print before an upload. That is not worth a scope the reviewer has to be
-# convinced of, and every extra scope is another thing the demo must prove.
-# Dropping it here is only half the change -- it must also be removed from the
-# requested scopes in the developer portal, or auth breaks.
-SCOPES = "video.upload"
+# video.upload for drafts; video.publish for Direct Post. user.info.basic
+# stays out: it bought only a display-name print and every extra scope is
+# another thing the reviewer and demo have to justify. The portal must request
+# this exact set, and the token must be re-granted after any scope change.
+SCOPES = "video.upload,video.publish"
 # Sandbox mode. App review REQUIRES the demo recording to be made against a
 # sandbox ("You are required to use sandbox to demonstrate the integration"),
 # and a TikTok sandbox is a SEPARATE client key/secret with its own token. So
@@ -54,9 +51,11 @@ def _token_file() -> Path:
         "tiktok_token_sandbox.json" if _SANDBOX else "tiktok_token.json")
 
 AUTH_URL = "https://www.tiktok.com/v2/auth/authorize/"
-TOKEN_URL = "https://open.tiktokapis.com/v2/oauth/token/"
-INBOX_INIT = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
-STATUS_URL = "https://open.tiktokapis.com/v2/post/publish/status/fetch/"
+# Sandbox toggles credentials only; TikTok uses the same API host.
+_API_BASE = "https://open.tiktokapis.com/v2/"
+TOKEN_URL = _API_BASE + "oauth/token/"
+INBOX_INIT = _API_BASE + "post/publish/inbox/video/init/"
+STATUS_URL = _API_BASE + "post/publish/status/fetch/"
 # No user-info endpoint: /v2/user/info/ needs user.info.basic, which this app
 # no longer requests. Which account the token belongs to is visible in the
 # developer portal and in the TikTok app's own drafts.
@@ -64,8 +63,8 @@ STATUS_URL = "https://open.tiktokapis.com/v2/post/publish/status/fetch/"
 # AUDITED production app. See post_direct() for why it's not live yet.
 # NOTE creator_info is a Direct Post endpoint: it returns scope_not_authorized
 # on our upload-only scope set.
-CREATOR_INFO = "https://open.tiktokapis.com/v2/post/publish/creator_info/query/"
-DIRECT_INIT = "https://open.tiktokapis.com/v2/post/publish/video/init/"
+CREATOR_INFO = _API_BASE + "post/publish/creator_info/query/"
+DIRECT_INIT = _API_BASE + "post/publish/video/init/"
 
 
 # Read lazily through env_file rather than os.environ directly. Running this
@@ -154,7 +153,13 @@ def post_to_drafts(video_path: str | Path) -> str:
     video_path = Path(video_path)
     size = video_path.stat().st_size
     at = _access_token()
-    # 1. init a single-chunk file upload (our 720p videos are only ~7-8 MB)
+    # 1. init the file upload. TikTok inbox uploads are single-chunk only and
+    #    the chunk (= whole file) is capped at 64 MiB: anything larger is
+    #    rejected with "chunk size is invalid", so re-encode smaller first.
+    if size > 64 * 1024 * 1024:
+        raise RuntimeError(
+            f"TikTok FILE_UPLOAD accepts one chunk up to 64 MiB; "
+            f"{video_path.name} is {size / 1e6:.1f} MB. Re-encode smaller.")
     r = requests.post(INBOX_INIT, headers={
         "Authorization": f"Bearer {at}",
         "Content-Type": "application/json; charset=UTF-8",
@@ -207,27 +212,16 @@ def creator_info() -> dict:
 
 
 def post_direct(video_path: str | Path, title: str = "",
-                privacy: str = "PUBLIC_TO_EVERYONE") -> str:
+                privacy: str | None = None) -> str:
     """AUTOPOST: publish straight to the account with no manual tap in the app.
 
-    PARKED ON PURPOSE -- do not wire this into the pipeline.
+    Wired for the Direct Post audit path. It stays out of the pipeline until
+    TikTok approves the app, the portal grants video.publish, the token is
+    re-issued, and TIKTOK_APPROVAL_GATE is enabled.
 
-    The app was rejected once already, so the resubmission deliberately asks
-    for the narrowest set of permissions the tool actually uses:
-    video.upload only, drafts only. Requesting a permission we do
-    not exercise is a common rejection reason on its own, and video.publish
-    additionally triggers TikTok's stricter Direct Post audit -- a higher bar
-    to clear on a second attempt. /tiktok on the public site states plainly
-    that video.publish is NOT requested, so calling this would contradict our
-    own submission.
-
-    To switch it on later, in order:
-      1. Swap TIKTOK_CLIENT_KEY/SECRET to the PRODUCTION app's keys.
-      2. Add `video.publish` to SCOPES above and in the developer portal, then
-         re-run `python tiktok_upload.py auth` (a saved token only carries the
-         scopes it was granted -- video.upload alone is not enough).
-      3. Pass the Direct Post audit, and update the claims on /tiktok to match.
-    Then this becomes a drop-in replacement for post_to_drafts().
+    Check order matters: the scope check below runs before filesystem or
+    network access, so a missing grant is reported as a missing grant, not as
+    a generic TikTok error.
     """
     # Checked first, before touching the filesystem or the network: the scope
     # is the real blocker, and reporting it as a missing file or a generic
@@ -241,7 +235,12 @@ def post_direct(video_path: str | Path, title: str = "",
     size = video_path.stat().st_size
     at = _access_token()
     # TikTok's Direct Post UX rules: only offer privacy levels the creator has.
+    # Unaudited clients (including sandbox) are REJECTED with
+    # unaudited_client_can_only_post_to_private_accounts if they try to publish
+    # publicly, so default to private and let an audited app opt in explicitly.
     info = creator_info()
+    if privacy is None:
+        privacy = os.environ.get("TIKTOK_DIRECT_PRIVACY", "SELF_ONLY")
     opts = (info.get("data") or {}).get("privacy_level_options") or []
     if opts and privacy not in opts:
         privacy = "SELF_ONLY" if "SELF_ONLY" in opts else opts[0]
@@ -256,6 +255,9 @@ def post_direct(video_path: str | Path, title: str = "",
             "disable_duet": False,
             "disable_stitch": False,
             "video_cover_timestamp_ms": 1000,
+            "brand_content_toggle": False,
+            "brand_organic_toggle": False,
+            "is_aigc": True,  # Car Veteran renders are AI-generated
         },
         "source_info": {
             "source": "FILE_UPLOAD", "video_size": size,

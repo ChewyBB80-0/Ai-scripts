@@ -117,12 +117,9 @@ Reply with exactly SKIP -- no other text -- if ANY of these apply:
 - The comment is hostile, insulting, mocking, or abusive, toward the channel or
   anyone else. This includes a bare insult with no other content. Do NOT reply
   playfully to an insult: a reply raises its visibility and invites more.
-- The comment DISPUTES OR CORRECTS the video's facts, or claims the advice is
-  wrong, unsafe, incomplete or dangerous -- however politely, and especially if
-  the commenter claims relevant expertise. A generated reply cannot judge who is
-  right, and thanking someone for a "tip" when they are actually saying the
-  video is wrong reads as the channel agreeing its own advice was bad. These
-  need a human. SKIP them.
+- When a comment disputes or corrects the video's facts, do NOT skip it. Answer
+  it non-defensively: acknowledge the viewer's perspective, say you'll double-check
+  it, or ask for specifics. Never claim they are right or wrong, and never argue.
 Output ONLY the reply text (or SKIP) -- no quotes, no other text."""
     r = anthropic.Anthropic().messages.create(
         model="claude-sonnet-5", max_tokens=80,
@@ -166,7 +163,7 @@ def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
                 author = snip.get("authorDisplayName", "viewer")
                 reply = _generate_reply(text, _video_context(acc), author, acc)
                 if not reply:
-                    replied.add(cid)
+                    print(f"[YT] skipped @{author}")
                     continue
                 if dry_run:
                     _preview("YT", author, text, reply, acc)
@@ -214,7 +211,7 @@ def reply_instagram(acc: Account, limit: int, dry_run: bool) -> int:
                 author = c.get("username", "viewer")
                 reply = _generate_reply(text, (m.get("caption") or "")[:60], author, acc)
                 if not reply:
-                    replied.add(cid)
+                    print(f"[IG] skipped @{author}")
                     continue
                 if dry_run:
                     _preview("IG", author, text, reply, acc)

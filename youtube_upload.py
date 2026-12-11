@@ -111,6 +111,7 @@ def upload_video(
     privacy_status: str = "private",  # "private" | "unlisted" | "public"
     made_for_kids: bool = False,
     token_file: str = TOKEN_FILE,   # per-account OAuth token (multi-channel)
+    channel_id: str | None = None,  # optional: upload to specific channel
     publish_at: str | None = None,  # RFC3339 UTC, e.g. "2026-07-21T13:30:00Z"
 ) -> str:
     """Uploads a video and returns its YouTube video ID.
@@ -125,13 +126,16 @@ def upload_video(
     if publish_at:
         status["publishAt"] = publish_at
 
+    snippet = {
+        "title": title[:100],           # YouTube title limit
+        "description": description[:5000],
+        "tags": tags or [],
+        "categoryId": category_id,
+    }
+    if channel_id:
+        snippet["channelId"] = channel_id
     body = {
-        "snippet": {
-            "title": title[:100],           # YouTube title limit
-            "description": description[:5000],
-            "tags": tags or [],
-            "categoryId": category_id,
-        },
+        "snippet": snippet,
         "status": status,
     }
 

@@ -34,6 +34,13 @@ class Account:
     footage_dir: str = "footage"
     logo: str = "branding/logo.png"
     daily_target: int = 1
+    # Per-account YouTube upload ceiling. 0 = inherit the installation-wide
+    # config.YOUTUBE_DAILY_UPLOAD_LIMIT, which is what the two owned channels
+    # (carveteran, duke_biscuit) do. Set a number here only for a channel that
+    # must run on its own budget -- the counter behind the gate is already
+    # per-account (bot.py rebinds POST_LOG to this account's post_log.csv), so
+    # one channel spending its allowance cannot starve another.
+    yt_daily_upload_limit: int = 0
     # Minimum hours between posts on this channel. 0 = derive it from
     # daily_target, which is almost always what you want.
     #

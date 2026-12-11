@@ -5,7 +5,7 @@
     "enabled": true,
     "handle": "@DukeAndBiscuit",
     "yt_token": "token.json",
-    "footage_dir": "footage/parkourflux",
+    "footage_dir": "footage/duke_biscuit",
     "logo": "branding/logo_duke_biscuit.png",
     "daily_target": 1,
     "ig_enabled": true,
@@ -71,7 +71,8 @@
       "end_cta_line": "Want more tips like this? Hit that subscribe button.",
       "follow_line": "Duke and Biscuit break down one dog-care myth at a time, so you never overpay or underreact. Follow for the next one.",
       "stem_prefix": "dog_"
-    }
+    },
+    "yt_channel_id": "UCrHq7ac33SN6iONqi1gUeMA"
   },
   {
     "id": "carveteran",
@@ -103,8 +104,34 @@
     "out_dir": "output/carveteran",
     "post_after_hour": 12,
     "post_before_hour": 21,
-    "promo_ig": "Stickers of these two \u2014 link in bio. Code RUSTY-IG for 10% off.",
-    "promo_yt": "Rusty & Sparky stickers: https://idlehoursco.com/collections/rusty-and-sparky\nCode RUSTY-YT for 10% off.",
-    "tiktok": true
+    "promo_ig": "",
+    "promo_yt": "",
+    "tiktok": true,
+    "yt_channel_id": "UCyGNZ-B_EFH3330JLgCdSrg"
+  },
+  {
+    "id": "bonus_mammoth",
+    "name": "Bonus Mammoth",
+    "enabled": false,
+    "handle": "@bonusmammoth",
+    "yt_token": "token_bonus_mammoth.json",
+    "footage_dir": "footage/bonus_mammoth",
+    "logo": "branding/logo.png",
+    "daily_target": 1,
+    "ig_enabled": false,
+    "tiktok": false,
+    "content_type": "undecided",
+    "yt_tags": [
+      "shorts"
+    ],
+    "yt_hashtags": "#shorts",
+    "ig_hashtags": "#reels #fyp",
+    "promo_ig": "",
+    "promo_yt": "",
+    "post_after_hour": 12,
+    "post_before_hour": 21,
+    "yt_channel_id": "UC6y42q3Q90GpXqqM57nZPZA",
+    "yt_daily_upload_limit": 15,
+    "min_gap_hours": 1
   }
 ]

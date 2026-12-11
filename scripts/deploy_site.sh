@@ -21,6 +21,7 @@
 #
 #   bash scripts/deploy_site.sh              (duke_biscuit)
 #   bash scripts/deploy_site.sh carveteran
+#   bash scripts/deploy_site.sh auto-poster-manager
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -29,6 +30,7 @@ CHANNEL="${1:-duke_biscuit}"
 case "$CHANNEL" in
     duke_biscuit) PROJECT="duke_biscuit";   SRC="site" ;;
     carveteran)  PROJECT="thecarveteran"; SRC="site_carveteran" ;;
+    auto-poster-manager) PROJECT="auto-poster-manager"; SRC="site_auto_poster_manager" ;;
     *) echo "unknown channel '$CHANNEL' -- use duke_biscuit or carveteran" >&2
        exit 1 ;;
 esac
@@ -65,9 +67,13 @@ fi
 
 # Fail before uploading rather than publishing a half-finished site.
 missing=0
-for f in index.html how-it-works.html tiktok.html privacy.html terms.html \
-         callback.html style.css; do
+for f in index.html how-it-works.html tiktok.html callback.html style.css; do
     [ -f "$SRC/$f" ] || { echo "$SRC/$f is missing" >&2; missing=1; }
+done
+# Some projects serve /privacy and /terms as directory indexes instead of flat files.
+for f in privacy terms; do
+    [ -f "$SRC/$f.html" ] || [ -f "$SRC/$f/index.html" ] || {
+        echo "$SRC/$f page is missing" >&2; missing=1; }
 done
 [ "$missing" -eq 0 ] || exit 1
 

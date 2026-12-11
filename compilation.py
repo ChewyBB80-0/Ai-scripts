@@ -918,7 +918,8 @@ def upload(path: Path, picked: list[dict] | None = None,
     vid = upload_video(str(path), title=title, description=desc,
                        tags=(tags + ["compilation"])[:15],
                        privacy_status=privacy or config.PRIVACY_STATUS,
-                       token_file=acc.yt_token)
+                       token_file=acc.yt_token,
+                       channel_id=getattr(acc, "yt_channel_id", None))
     print(f"Uploaded: https://youtube.com/watch?v={vid}")
 
     # Custom thumbnail -- without one YouTube picks a random frame, which on a
