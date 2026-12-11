@@ -120,12 +120,19 @@
     "daily_target": 1,
     "ig_enabled": false,
     "tiktok": false,
-    "content_type": "undecided",
+    "content_type": "anime",
     "yt_tags": [
-      "shorts"
+      "shorts",
+      "anime",
+      "one piece",
+      "dragon ball",
+      "luffy",
+      "goku",
+      "anime fights",
+      "anime edit"
     ],
-    "yt_hashtags": "#shorts",
-    "ig_hashtags": "#reels #fyp",
+    "yt_hashtags": "#shorts #anime #onepiece #dragonball #luffy #goku #animefights",
+    "ig_hashtags": "#reels #fyp #anime #onepiece #dragonball #luffy #goku #animefights",
     "promo_ig": "",
     "promo_yt": "",
     "post_after_hour": 12,
