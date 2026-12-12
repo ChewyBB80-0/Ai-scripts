@@ -103,6 +103,15 @@ def this_weeks_upload_count() -> int:
     return count
 
 
+def _yt_limit(acc: Account) -> int:
+    """This account's YouTube daily upload ceiling.
+
+    Falls back to the installation-wide limit when the account does not set
+    o  one, so channels without an override keep their existing shared budget.
+    """
+    return getattr(acc, "yt_daily_upload_limit", 0) or config.YOUTUBE_DAILY_UPLOAD_LIMIT
+
+
 def _base_title(name: str) -> str:
     """Strip the .mp4 and the _ptN suffix down to the base story title."""
     return re.sub(r"_pt\d+$", "", name.removesuffix(".mp4"))
@@ -503,9 +512,9 @@ def _skip_reason(acc: Account, base: str, plat: str) -> str:
         # errors.log containing no such error.
         if base in _yt_posted():
             return "already on YouTube — skipped as a duplicate"
-        if todays_upload_count() >= config.YOUTUBE_DAILY_UPLOAD_LIMIT:
+        if todays_upload_count() >= _yt_limit(acc):
             return (f"YouTube daily upload quota reached "
-                    f"({config.YOUTUBE_DAILY_UPLOAD_LIMIT})")
+                    f"({_yt_limit(acc)})")
         return "the YouTube upload raised; see output/errors.log"
     return "unknown platform"
 
@@ -896,7 +905,7 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
         # This is a YOUTUBE limit, so it must only gate YouTube -- it used to
         # abort the whole run, which silently blocked Instagram-only posts on a
         # day when the YouTube quota happened to be spent.
-        if todays_upload_count() >= config.YOUTUBE_DAILY_UPLOAD_LIMIT:
+        if todays_upload_count() >= _yt_limit(acc):
             wanted = _norm_platforms(platforms)
             if "youtube" in wanted:
                 if wanted == {"youtube"}:

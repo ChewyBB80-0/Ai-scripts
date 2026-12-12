@@ -103,8 +103,8 @@ def notify_private(slug, url):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=4)
-    ap.add_argument("--after", type=int, default=42)
-    ap.add_argument("--before", type=int, default=21)
+    ap.add_argument("--after", type=int, default=0)
+    ap.add_argument("--before", type=int, default=24)
     ap.add_argument("--privacy", default="public")
     ap.add_argument("--notify-test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")

@@ -160,7 +160,7 @@ DAILY_POST_TARGET = 2
 # posted in the current Mon-Sun window. Resets each Monday at midnight
 # Pacific. The daily target above still applies within each day, so
 # effective output is min(daily * 7, weekly).
-WEEKLY_POST_TARGET = 14
+WEEKLY_POST_TARGET = 56
 
 # For a multi-part saga, later parts drip out this many hours apart (still the
 # same day) so the series lands while Part 1 is fresh. The scheduled task must
