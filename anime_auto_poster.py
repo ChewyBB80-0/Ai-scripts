@@ -125,9 +125,19 @@ def main():
 
     queue = load(QUEUE, [])
     todo = [c for c in queue if not c.get("done") and not already_posted(c["slug"])]
-    if not todo:
-        print("queue empty")
+    def _due(c):
+        pa = c.get("post_at")
+        if not pa:
+            return True
+        t = datetime.fromisoformat(pa)
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=TZ)
+        return t <= now
+    due = [c for c in todo if _due(c)]
+    if not due:
+        print("nothing due yet (pending clips are scheduled later)")
         return
+    todo = due
     room = DAILY_CAP - posted_today()
     todo = todo[: min(args.max, room)]
     if args.dry_run:
