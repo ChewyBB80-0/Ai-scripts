@@ -14,6 +14,19 @@
       "queue": "anime_queue.json",
       "log": "output/accounts/bonus_mammoth/auto_poster.jsonl",
       "script": "anime_auto_poster.py"
+    },
+    {
+      "id": "trend_spotter",
+      "type": "trend_topic_queue",
+      "account": "carveteran, duke_biscuit",
+      "status": "active",
+      "scheduler": "manual (venv/bin/python trend_spotter.py discover)",
+      "service": "none - feeds bot.py run_once via pop_approved_trend()",
+      "queue_file": "output/trend_queue.json",
+      "gate": "human approval required:ed: discover -> list -> approve -> pop",
+      "enable_flag": "trend_enabled in accounts.json (per channel)",
+      "daily_cap": "n/a - does not post; only supplies topic_hint",
+      "notes": "Does NOT upload. Supplies approved trend topics to the existing dialogue pipeline. Respects the shared YouTube daily ceiling because posting cadence is unchanged."
     }
   ]
 }

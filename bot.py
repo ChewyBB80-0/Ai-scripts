@@ -863,6 +863,20 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     acc = account or load_accounts()[0]
     POST_LOG = Path(acc.post_log)
     QUEUE_FILE = Path(acc.queue_file)
+    # Approved trend queue: a channel with "trend_enabled" in accounts.json
+    # gets its topic from a human-approved entry staged by trend_spotter.py
+    # instead of the generic topic flow.
+    trend_hint_used = False
+    if not topic_hint and getattr(acc, "trend_enabled", False):
+        try:
+            from trend_spotter import pop_approved_trend
+            _trend = pop_approved_trend(acc.id)
+            if _trend:
+                topic_hint = _trend
+                trend_hint_used = True
+                print(f"[{acc.id}] Using approved trend: {topic_hint}")
+        except Exception as e:
+            log_error(f"Trend queue pop failed (continuing): {e}")
     # Route to the pipeline this channel actually uses. Everything below this
     # point generates Reddit-style narrated stories; a channel that makes
     # something else gets its own renderer and its own parameters, rather than
@@ -956,7 +970,8 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     # video so hinted and unhinted cohorts can be compared later -- right now
     # trend_discovery is used purely on faith, with nothing measuring it.
     story_source = "bank"
-    hint_source = "caller" if topic_hint else ""
+    hint_source = ("trend_queue" if trend_hint_used
+                   else ("caller" if topic_hint else ""))
     if story_title:
         # An explicitly requested story from the bank. The bank path otherwise
         # picks at random, so there was no way to say "post this one" -- which

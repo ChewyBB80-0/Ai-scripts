@@ -57,6 +57,12 @@ class Account:
     # duke_biscuit to carveteran on 2026-08-19; approval is still pending,
     # so this says which channel OWNS the integration, not that it works.
     tiktok: bool = False
+    # When true, this channel takes its video topics from the
+    # human-approved trend queue (output/trend_queue.json,  staged by
+    # trend_spotter.py) instead of the generic topic flow. The flag
+    # lives in accounts.json; _from_dict only sets keys the dataclass
+    # already declares, so the field belongs here.
+    trend_enabled: bool = False
     # What this channel makes. bot.py's whole pipeline is Reddit-style narrated
     # STORIES; the car channel is two-voice dialogue from dialogue_video.py and
     # shares nothing but the assembler. Running the story path against it once

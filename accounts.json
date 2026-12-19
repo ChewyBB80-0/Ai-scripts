@@ -72,7 +72,8 @@
       "follow_line": "Duke and Biscuit break down one dog-care myth at a time, so you never overpay or underreact. Follow for the next one.",
       "stem_prefix": "dog_"
     },
-    "yt_channel_id": "UCrHq7ac33SN6iONqi1gUeMA"
+    "yt_channel_id": "UCrHq7ac33SN6iONqi1gUeMA",
+    "trend_enabled": true
   },
   {
     "id": "carveteran",
@@ -107,7 +108,8 @@
     "promo_ig": "",
     "promo_yt": "",
     "tiktok": true,
-    "yt_channel_id": "UCyGNZ-B_EFH3330JLgCdSrg"
+    "yt_channel_id": "UCyGNZ-B_EFH3330JLgCdSrg",
+    "trend_enabled": true
   },
   {
     "id": "bonus_mammoth",
@@ -139,6 +141,7 @@
     "post_before_hour": 21,
     "yt_channel_id": "UC6y42q3Q90GpXqqM57nZPZA",
     "yt_daily_upload_limit": 15,
-    "min_gap_hours": 1
+    "min_gap_hours": 1,
+    "trend_enabled": false
   }
 ]
