@@ -40,3 +40,6 @@ voice/
 *.bak-*
 dashboard/post_history.json
 omni_watchdog.log
+
+# In This Town: voice model files (large, downloaded on first run)
+town/models/

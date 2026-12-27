@@ -851,6 +851,28 @@ def _run_dialogue(acc: Account, topic_hint: str = "", force: bool = False,
     print(f"[{acc.id}] posted to: {sorted(did) or 'NOTHING'}")
 
 
+def _run_town(acc: Account):
+    """Render the next unrendered "In This Town" episode for review.
+
+    Render only: never posts, whatever REVIEW_MODE says. See town/README.md.
+    """
+    try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).parent / "town"))
+        import make
+        review = Path(acc.out_dir) / "pending_review"
+        used = _yt_posted() | _ig_posted()
+        for episode in sorted((Path(__file__).parent / "town" / "episodes").glob("*.json")):
+            stem = f"town_{episode.stem}"
+            if stem not in used and not (review / f"{stem}.mp4").exists():
+                make.render(episode, review / f"{stem}.mp4")
+                return None
+        print(f"[{acc.id}] every town episode is already rendered -- add one to town/episodes/")
+    except Exception as e:
+        log_error(f"Town render failed for {acc.id}: {e}")
+    return None
+
+
 def run_once(background_dir: str | None = None, topic_hint: str = "",
              force: bool = False, account: Account | None = None,
              platforms=None, publish_at: str | None = None,
@@ -886,6 +908,8 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     if acc.content_type == "dialogue":
         return _run_dialogue(acc, topic_hint=topic_hint, force=force,
                              platforms=platforms)
+    if acc.content_type == "town":
+        return _run_town(acc)
     if acc.content_type == "anime":
         # Rendered and posted by anime_auto_poster.py on its own schedule.
         print(f"[{acc.id}] anime content_type is handled by "

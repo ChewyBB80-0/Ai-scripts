@@ -1,0 +1,13 @@
+{
+ "title": "In this town, your car's value floats over it",
+ "beats": [
+  {"say": "In this town, everyone's car value floats over it.", "caption": "IN THIS TOWN|EVERYONE'S CAR VALUE|FLOATS OVER IT", "shot": "wide",
+   "tags": [{"text": "$12", "color": "red"}, {"text": "$84,000", "color": "green"}, {"text": "$120,000", "color": "green"}]},
+  {"say": "Mine says twelve dollars!", "caption": "MINE SAYS|TWELVE DOLLARS!", "shot": "shock", "tags": [{"text": "$12", "color": "red"}]},
+  {"say": "Chad's says eighty four thousand.", "caption": "CHAD'S SAYS|$84,000", "shot": "rivals", "zoom": "tag", "tags": [{"text": "$84,000", "color": "green"}]},
+  {"say": "He made sure I noticed.", "caption": "HE MADE SURE|I NOTICED", "shot": "rivals", "tags": [{"text": "$84,000", "color": "green"}]},
+  {"say": "Then I found a french fry under my seat.", "caption": "THEN I FOUND|A FRENCH FRY|UNDER MY SEAT", "shot": "fry", "tags": [{"text": "$12", "color": "red"}]},
+  {"say": "Now it says thirteen!", "caption": "NOW IT SAYS|THIRTEEN!", "shot": "win", "tags": [{"text": "$12", "color": "red"}],
+   "flip": {"at": "thirteen", "text": "$13", "color": "green"}}
+ ]
+}

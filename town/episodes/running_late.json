@@ -1,0 +1,12 @@
+{
+ "title": "In this town, how late you are floats over your head",
+ "beats": [
+  {"say": "In this town, how late you are floats over your head.", "shot": "wide",
+   "tags": [{"text": "3 HOURS", "color": "red"}, {"text": "EARLY", "color": "green"}, {"text": "ON TIME", "color": "green"}]},
+  {"say": "Mine says three hours.", "shot": "shock", "tags": [{"text": "3 HOURS", "color": "red"}]},
+  {"say": "Chad has never been late. He brings it up daily.", "shot": "rivals", "tags": [{"text": "ON TIME", "color": "green"}]},
+  {"say": "So I left for work yesterday.", "shot": "calm", "tags": [{"text": "3 HOURS", "color": "red"}]},
+  {"say": "And now I'm early!", "shot": "win", "tags": [{"text": "3 HOURS", "color": "red"}],
+   "flip": {"at": "early", "text": "EARLY", "color": "green"}}
+ ]
+}

@@ -52,6 +52,13 @@ config change, not a code change.
 or `output/post_log.csv` directly is reading the FIRST channel only — those are
 `parkourflux`'s files because its `out_dir` is `output`. Use `acc.out_dir`.
 
+## In This Town reels (`town/`)
+
+A third format, added 2026-12-27: blocky-avatar "In this town..." reels from a pre-rendered shot
+library, with a free local voice (Kokoro: half `am_fenrir`, half `af_heart`, pitched 1.45x -- the
+owner picked it by ear). `content_type: "town"` renders for review only and never posts. No account
+uses it yet. Details in `town/README.md`.
+
 ## Your job when this runs on a schedule
 
 Run `python3 bot.py` (this is what `run_all.py` calls). It already
