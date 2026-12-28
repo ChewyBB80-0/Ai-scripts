@@ -76,6 +76,10 @@ approved model the writer is shown.
 has never seen the show (`listen()`), hears only this episode, and lists every random or confusing line. Those go back to the editor, and a
 story that stays under 8 out of 10 for clarity is not posted.
 
+**Better every time.** Before each script, a critic (`improvement()`) reads the last episode and its numbers, names its biggest weakness and one
+change to make. The next script must make it. Once four episodes have numbers, changes whose videos did 15% better than usual are kept for good, and
+ones that did worse are dropped (`tried()`).
+
 **Endings.** Every episode finishes its own story, then the vote. The last episode of a
 story adds one random whole-town disaster (`TWISTS`), and none repeats until all have been used.
 

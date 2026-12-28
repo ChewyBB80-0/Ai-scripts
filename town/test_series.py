@@ -27,6 +27,7 @@ with tempfile.TemporaryDirectory() as d:
     final = lambda **k: json.dumps(good | {"score": 9, "safe": True} | k)
     def writer(edits):
         def ask(p):
+            if "how it did" in p: return json.dumps({"weakness": "the first line was slow", "try": "Open on the trouble itself."})
             if "ordinary viewer" not in p: prompts.append(p)          # the listener is not the writer
             else: return json.dumps(heard.pop(0) if heard else {"retell": "x", "problems": [], "clear": 9})
             return edits.pop(0) if "head writer" in p else ("not json" if len(prompts) == 1 else json.dumps(good))
@@ -169,10 +170,11 @@ for first, premise in series.LANES.values():
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
     series.SCRIPTED = Path(d) / "none"
-    t0 = datetime(2027, 1, 4, 0, 0).astimezone(); posts, made, asked, writes = [], [], [], [0]
+    t0 = datetime(2027, 1, 4, 0, 0).astimezone(); posts, made, asked, writes, critics = [], [], [], [0], []
     lane_of = lambda title: next(l for l in series.LANES if (series.load(acc, l)["current"] or {}).get("title") == title)
     def writer(p):
         if "ordinary viewer" in p: return '{"clear": 9, "problems": []}'
+        if "how it did" in p: critics.append(p); return json.dumps({"weakness": f"weak spot {len(critics)}", "try": f"Fix weak spot number {len(critics)}."})
         writes[0] += 1; asked.append(p)
         e = copy.deepcopy(model) | {"title": f"Story {writes[0]}", "score": 9, "safe": True}
         end = __import__("re").search(r"Show it with the shot '(\w+)'", p)
@@ -201,6 +203,15 @@ with tempfile.TemporaryDirectory() as d:
     assert [series.load(acc, l)["history"][0]["premise"] for l in series.LANES] == ["Battery percentage", "Hugs you owe", "Your last lie"]
     assert series.load(acc, "lies")["current"]["slug"].startswith("lies_ep") and len({t for *_, t in posts}) == len(posts), "nothing is posted twice"
     assert not any("Hugs you owe" in p.split("SO FAR:")[1].split("PICKED")[0] for p in asked if "SO FAR:" in p and "The rule is still: Your last lie" in p), "stories do not leak into each other"
+    episodes = [h for l in series.LANES for h in series.load(acc, l)["history"][1:]]
+    assert episodes and all(h["improve"]["try"].startswith("Fix weak spot") for h in episodes) and len({h["improve"]["try"] for h in episodes}) == len(episodes), "every video improves on the last"
+    assert all("THIS VIDEO MUST BE BETTER" in p for p in asked if "head writer" not in p) and critics[-1].count("Fix weak spot number") >= 5, "the critic knows what was tried"
     used = {t for l in series.LANES for h in series.load(acc, l)["history"] for t in [h["premise"]]}
     assert not set(series.pick_towns([], others=series.other_stories(acc, ""))) & {"Hugs you owe", "Your last lie"}
+# --- what was tried is judged by how the video did, and a silent critic never stops the show
+h = [ep(1, 1000), ep(1, 1000), ep(1, 1500, improve={"try": "Open on a face."}), ep(1, 300, improve={"try": "Tell it backwards."}), ep(1, 1010, improve={"try": "Add a bell."})]
+assert series.tried(h) == [("Open on a face.", "helped"), ("Tell it backwards.", "did not help"), ("Add a bell.", "too early to say")]
+text = series.next_prompt(h); assert "Open on a face." in text and "Tell it backwards." not in text
+assert series.tried([ep(1, 20, improve={"try": "x"})])[0][1] == "too early to say"
+for answer in ("no json", '{"weakness": "x"}', '{"try": "short"}'): assert series.improvement(h, [], lambda p: answer) is None
 print("series ok")
