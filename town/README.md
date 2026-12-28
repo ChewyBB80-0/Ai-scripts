@@ -54,7 +54,7 @@ An account with `"content_type": "town"` runs itself (`series.py`). Several stor
 own vote and state file, taking turns: at most one post and one new video per hourly `bot.py` run, `daily_target` posts a day. For each story:
 
 1. Post the ready episode in the account's posting window.
-2. 22 hours later, count A and B comments (one vote per person, a tie is a coin flip).
+2. 14 hours later, count A and B comments (one vote per person, a tie is a coin flip).
 3. Use `episodes/next/<slug>_<winner>.json` if it exists. Otherwise the AI writes three drafts and an
    editor pass picks one, punches it up, and refuses anything unfunny or unsafe for kids.
 4. Render it, ready for the next slot.

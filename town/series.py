@@ -24,7 +24,7 @@ LANES = {"": (FIRST, "Battery percentage"),
          "hugs": (TOWN / "episodes" / "hugs_you_owe.json", "Hugs you owe"),
          "lies": (TOWN / "episodes" / "last_lie.json", "Your last lie")}
 SCRIPTED = TOWN / "episodes" / "next"      # <slug>_<winner>.json: a hand-written follow-up, used instead of the AI writer
-VOTE_HOURS = 22            # a little under a day, so a daily slot does not creep later
+VOTE_HOURS = 14            # an evening post closes by mid-morning, so every story has its next part ready at noon the next day
 MAX_POST_TRIES = 3
 MAX_WRITES_A_DAY = 3       # each try is several paid AI calls, so a bad day must not turn into one every hour
 # One "season" is one town rule. Views are compared at the same age (when votes are counted), so an old

@@ -188,7 +188,7 @@ with tempfile.TemporaryDirectory() as d:
         now = t0 + timedelta(hours=hour); made.append(0)
         if hour == 24*5: broken_lane = False
         if posts and hour < 0: break
-        slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=4.5))
+        slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=3))
         n = len(posts)
         try: series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"instagram"}, slot_open=slot, now=now, ask=writer, render=boom,
                         votes=lambda a, c: {"a": 2, "b": 1} if "hug" in c["slug"] else {"a": 0, "b": 4}, say=lambda *_: None)
@@ -196,7 +196,9 @@ with tempfile.TemporaryDirectory() as d:
         assert len(posts) - n <= 1 and made[-1] <= 1, "one post and one new video an hour at most"
     days = {}
     for when, lane, _ in posts: days.setdefault(when.date(), []).append(lane)
-    assert max(map(len, days.values())) <= 2 and len(posts) >= 12, days
+    assert max(map(len, days.values())) <= 3 and len(posts) >= 16, days
+    whole = [d for d in sorted(days)[1:] if d > (t0 + timedelta(days=5)).date()]
+    assert whole and all(sorted(days[d]) == sorted(series.LANES) for d in whole), ("each story gets its next part every day", days)
     count = {l: sum(1 for _, x, _ in posts if x == l) for l in series.LANES}
     assert count[""] >= 4 and count["lies"] >= 4 and count["hugs"] >= 2, ("one broken story must not stop the others", count)
     assert {h["winner"] for h in series.load(acc, "hugs")["history"]} == {"a"} and {h["winner"] for h in series.load(acc, "lies")["history"]} == {"b"}, "every story has its own vote"
