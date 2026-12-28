@@ -87,6 +87,8 @@ def ball(r_, m, loc, parent=None, squash=(1, 1, 1), sub=2, rough=0.0, seed=0, sm
 TONES = {"f2c14e": "e9b48c", "c98b52": "b97c4f", "8a5a35": "7a4d31", "f0c9a0": "f2cba6"}
 OUTFIT = {"7d8288": "hoodie", "1b1c22": "jacket", "ece8de": "polo", "2f7de1": "sport", "d67bb0": "cardigan", "15161c": "suit", "5b7f4a": "polo", "f4efe2": "apron", "f08a24": "jumpsuit"}
 
+FACES = {"shock": "worried", "sleep": "sleep", "happy": "happy", "sad": "sad"}
+
 def lock(h, m, x, y, z, w, l, t, rx=0, ry=0, rz=0, tip=0.12):       # one chunk of hair, thick at the root and pointed at the tip
     box((w*U, t*U, l*U), m, (x*U, y*U, z*U), h, 0.022, (rx, ry, rz), taper=(tip, tip*1.6))
 
@@ -163,7 +165,7 @@ def r6(loc, rz, shirt, pants, hair, mood="shock", arms=(0, 0), look=0, shades=Fa
         rig["held"] = block((0.36*U, 0.36*U, 1.9*U), mat("ffc531", 0.45), (hx, -0.65*U, hz + 0.5*U), g, rot=(0, math.radians(12), 0), bevel=0.035)
     h = empty((0, 0, (4.0 + 0.65*head)*U), look, g, scale=head); rig["head"] = h
     block((1.22*U, 1.2*U, 1.25*U), skin, (0, 0, 0), h, bevel=0.105)
-    o = mesh([(-0.6*U, 0, -0.6*U), (0.6*U, 0, -0.6*U), (0.6*U, 0, 0.6*U), (-0.6*U, 0, 0.6*U)], [(0, 1, 2, 3)], decal(f"face_{'shades' if shades else 'worried' if mood == 'shock' else 'smug'}_{mouth or ('open' if mood == 'shock' else 'closed')}.png"), h, (0, -0.605*U, 0), smooth=False)
+    o = mesh([(-0.6*U, 0, -0.6*U), (0.6*U, 0, -0.6*U), (0.6*U, 0, 0.6*U), (-0.6*U, 0, 0.6*U)], [(0, 1, 2, 3)], decal(f"face_{'shades' if shades else FACES.get(mood, 'smug')}_{mouth or ('open' if mood == 'shock' else 'closed')}.png"), h, (0, -0.605*U, 0), smooth=False)
     uv = o.data.uv_layers.new(name="UVMap")
     for i, c_ in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[i].uv = c_
     if shades:

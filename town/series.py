@@ -409,11 +409,11 @@ Each line is what the narrator says, then what the picture shows. In this show v
 Be strict and literal. You do not know anything that is not written above.
 1. Retell the story in 3 or 4 sentences, using only what was actually said.
 2. List every line that is random (it has nothing to do with the story, or is mentioned and never matters), confusing (you cannot tell who, what
-   or why), a jump (a step is missing), or that breaks the town's own rule. Two or three opening examples of how the rule works are fine if
+   or why), a jump (a step is missing), a line where the picture shows something else than what is said or does not show the action, or that breaks the town's own rule. Two or three opening examples of how the rule works are fine if
    they are clear. Do not list matters of taste.
 3. Say how clear the whole thing was, from 1 to 10. 8 means a tired ten-year-old could retell it.
 
-Reply with JSON only: {{"retell": "...", "problems": [{{"line": number, "kind": "random, confusing, jump or rule", "why": "..."}}], "clear": number}}"""
+Reply with JSON only: {{"retell": "...", "problems": [{{"line": number, "kind": "random, confusing, jump, picture or rule", "why": "..."}}], "clear": number}}"""
 
 
 def listen(ep, ask):

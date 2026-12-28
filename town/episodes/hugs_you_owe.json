@@ -64,23 +64,23 @@
   },
   {
    "say": "Hug her for no reason? She owes you one.",
-   "shot": "grannysays",
+   "shot": "hugall",
    "tags": [
     {
      "text": "OWES 0",
      "color": "green"
     }
-   ],
-   "flip": {
-    "at": "owes",
-    "text": "OWES 1",
-    "color": "gold"
-   }
+   ]
   },
   {
    "say": "Owe one at the night bell? You're locked out.",
-   "shot": "door",
-   "tags": []
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "OWES 1",
+     "color": "red"
+    }
+   ]
   },
   {
    "say": "Chad says, I don't do hugs.",
@@ -94,12 +94,17 @@
   },
   {
    "say": "He shivers every morning, because he's cool.",
-   "shot": "chadface",
-   "tags": []
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
   },
   {
    "say": "Me? I forgot my key once, so I slept in my car.",
-   "shot": "calm",
+   "shot": "carsleep",
    "tags": [
     {
      "text": "OWES 0",
@@ -140,19 +145,11 @@
   },
   {
    "say": "Then one day, I hugged everybody to find them.",
-   "shot": "crowd",
+   "shot": "hugall",
    "tags": [
     {
      "text": "OWES 100",
      "color": "red"
-    },
-    {
-     "text": "OWES 1",
-     "color": "gold"
-    },
-    {
-     "text": "OWES 0",
-     "color": "green"
     }
    ]
   },
@@ -213,22 +210,21 @@
   },
   {
    "say": "Granny was cold, so I gave her my blanket.",
-   "shot": "grannysays",
+   "shot": "grannyblanket",
    "tags": [
     {
-     "text": "OWES 1",
-     "color": "gold"
+     "text": "OWES 2",
+     "color": "red"
+    },
+    {
+     "text": "OWES 100",
+     "color": "red"
     }
-   ],
-   "flip": {
-    "at": "blanket",
-    "text": "OWES 2",
-    "color": "red"
-   }
+   ]
   },
   {
    "say": "By morning, I was shivering.",
-   "shot": "shock",
+   "shot": "heroshiver",
    "tags": [
     {
      "text": "OWES 100",
@@ -238,8 +234,13 @@
   },
   {
    "say": "Just like Chad.",
-   "shot": "chadface",
-   "tags": []
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
   },
   {
    "say": "It was Chad's blanket!",
@@ -265,11 +266,15 @@
   },
   {
    "say": "So I hugged him a hundred times.",
-   "shot": "win",
+   "shot": "hug",
    "tags": [
     {
      "text": "OWES 100",
      "color": "red"
+    },
+    {
+     "text": "OWES 0",
+     "color": "green"
     }
    ],
    "flip": {
@@ -281,28 +286,27 @@
   },
   {
    "say": "The town hugged me back.",
-   "shot": "party",
+   "shot": "grouphug",
    "tags": [
     {
-     "text": "ALL PAID BACK",
+     "text": "OWES 0",
      "color": "green"
     }
    ]
   },
   {
    "say": "I bought Chad a new blanket, so he owed me.",
-   "shot": "chadsays",
+   "shot": "giveblanket",
    "tags": [
     {
      "text": "OWES 0",
      "color": "green"
+    },
+    {
+     "text": "OWES 1",
+     "color": "red"
     }
-   ],
-   "flip": {
-    "at": "owed",
-    "text": "OWES 1",
-    "color": "red"
-   }
+   ]
   },
   {
    "say": "But Chad doesn't do hugs.",
@@ -316,12 +320,8 @@
   },
   {
    "say": "So now he sleeps in his car.",
-   "shot": "wide",
+   "shot": "tuckin",
    "tags": [
-    {
-     "text": "OWES 0",
-     "color": "green"
-    },
     {
      "text": "OWES 1",
      "color": "red"
@@ -335,8 +335,12 @@
   },
   {
    "say": "Every night, I tuck him in.",
-   "shot": "calm",
+   "shot": "tuckin",
    "tags": [
+    {
+     "text": "OWES 99",
+     "color": "red"
+    },
     {
      "text": "OWES 0",
      "color": "green"

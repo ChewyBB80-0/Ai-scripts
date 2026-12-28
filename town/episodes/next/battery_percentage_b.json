@@ -289,18 +289,17 @@
   },
   {
    "say": "It took her whole battery. So I carried her home.",
-   "shot": "grannysays",
+   "shot": "carry",
    "tags": [
     {
-     "text": "60%",
+     "text": "4,000%",
      "color": "gold"
+    },
+    {
+     "text": "5%",
+     "color": "red"
     }
    ],
-   "flip": {
-    "at": "battery",
-    "text": "5%",
-    "color": "red"
-   },
    "sfx": "powerdown"
   },
   {

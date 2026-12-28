@@ -92,9 +92,34 @@ if HD:
         "door":         (0, False, (.5, .5, 1.0),  (.54, .46, 1.18)),
         "counter":      (1, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
     }
+    # somebody doing something; the signs are over the people named in GUIDE, in that order
+    SHOTS |= {
+        "hug":           (2, False, (.5, .5, 1.0),  (.5, .46, 1.14)),
+        "hugall":        (1, False, (.5, .5, 1.0),  (.5, .47, 1.1)),
+        "grouphug":      (1, False, (.5, .5, 1.12), (.5, .5, 1.0)),
+        "carsleep":      (1, False, (.5, .5, 1.0),  (.5, .46, 1.14)),
+        "tuckin":        (2, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
+        "chadshiver":    (1, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
+        "heroshiver":    (1, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
+        "lockedout":     (1, False, (.5, .5, 1.0),  (.5, .47, 1.12)),
+        "grannyblanket": (2, False, (.5, .5, 1.0),  (.5, .47, 1.12)),
+        "giveblanket":   (2, False, (.5, .5, 1.0),  (.5, .47, 1.12)),
+        "run":          (1, False, (.5, .5, 1.0),  (.5, .46, 1.16)),
+        "chase":        (1, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
+        "fall":         (1, False, (.5, .5, 1.0),  (.5, .5, 1.12)),
+        "push":         (1, False, (.5, .5, 1.0),  (.5, .47, 1.14)),
+        "carry":        (2, False, (.5, .5, 1.0),  (.5, .47, 1.14)),
+        "dance":        (3, False, (.5, .5, 1.0),  (.5, .47, 1.12)),
+        "cry":          (2, False, (.5, .5, 1.0),  (.5, .44, 1.12)),
+        "argue":        (2, False, (.5, .5, 1.0),  (.5, .46, 1.14)),
+        "whisper":      (2, False, (.5, .5, 1.0),  (.5, .45, 1.12)),
+        "eat":          (1, False, (.5, .5, 1.0),  (.5, .47, 1.12)),
+    }
 BARE = {"chalkboard": (240, 243, 232), "wantedposter": (58, 34, 20)}       # chalk and ink, no sign behind the words
 CLIPS = {"crowd": 90, "race": 90, "balloon": 90, "aerial": 90}                           # real movement: this many frames, spread over the beat
-HIS_SIGN = {"calm", "shock", "longstreet", "win", "fry", "overload", "plugged", "bedroom", "forest", "crowd", "wide", "roof", "heads", "race", "balloon"}      # first sign is the narrator's
+HIS_SIGN = {"calm", "shock", "longstreet", "win", "fry", "overload", "plugged", "bedroom", "forest", "crowd", "wide", "roof", "heads", "race", "balloon",
+            "hug", "hugall", "grouphug", "carsleep", "heroshiver", "lockedout", "giveblanket",
+            "run", "chase", "fall", "push", "carry", "dance", "cry", "argue", "whisper", "eat"}      # first sign is the narrator's
 SFX = ("zap", "boom", "powerdown", "pop")
 
 
@@ -477,12 +502,13 @@ def build(ep, out, tmp):
             amp = 0.02*np.exp(-(now - hit)*2.2) + 0.0025
             z = max(z, 1.07)
             cx, cy = cx + amp*np.sin(n*2.4), cy + amp*0.6*np.sin(n*3.1 + 1)
+        if rects:                               # signs are never cut off: zoom no closer than they allow, then slide the view until they fit
+            left, top, right = min(q[0] for q in rects) - 30, min(q[1] for q in rects) - 40, max(q[2] for q in rects) + 30
+            z = max(1.0, min(z, W/(right - left)))
         x0 = min(max(cx*W - W/z/2, 0), W - W/z)
         y0 = min(max(cy*H - H/z/2, 0), H - H/z)
-        if rects:                               # signs are never cut off: slide the view until they fit, with a margin
-            left, top, right = min(q[0] for q in rects) - 34, min(q[1] for q in rects) - 40, max(q[2] for q in rects) + 34
-            if right - left <= W/z:
-                x0 = min(max(min(x0, left), right - W/z, 0), W - W/z)
+        if rects:
+            x0 = min(max(min(x0, left), right - W/z, 0), W - W/z)
             y0 = max(0, min(y0, top))
         img = cv2.warpAffine(frame, np.float32([[z, 0, -x0*z], [0, z, -y0*z]]), (W, H),
                              flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)

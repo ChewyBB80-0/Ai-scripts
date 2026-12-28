@@ -54,12 +54,24 @@ GUIDE = {
     "forest": "narrator in dark woods with a torch, eyes glowing in the trees. Sign: his", "forestback": "following the narrator into the dark woods, from behind",
     "jail": "Chad behind bars in orange. Sign: Chad's", "jailback": "from inside the cell: Chad smirking, the narrator waving at him from outside",
     "secret": "the mayor at a desk in a secret room with a red button. Sign: a big screen beside him",
+    # actions: use these when somebody does it
+    "hug": "narrator hugging Chad, who stands stiff. Signs: narrator, Chad", "hugall": "narrator hugging Granny, a long queue of neighbours waiting for theirs. Sign: narrator",
+    "grouphug": "the whole town hugging the narrator, who is happy. Sign: narrator", "carsleep": "narrator asleep on the back seat of his car at night, under a red striped blanket. Sign: his",
+    "tuckin": "Chad asleep on the back seat of the car under the red blanket, the narrator gently tucking him in. Signs: Chad, narrator",
+    "chadshiver": "Chad shivering with cold in the dark. Sign: Chad's", "heroshiver": "narrator shivering with cold in the dark. Sign: his",
+    "lockedout": "narrator knocking sadly on a locked front door at night. Sign: his", "grannyblanket": "at night, the narrator has put the red blanket round Granny. Signs: Granny, narrator",
+    "giveblanket": "narrator giving Chad a folded red blanket. Signs: narrator, Chad",
+    "run": "narrator sprinting towards you, scared. Sign: his", "chase": "narrator running from the whole pack of neighbours behind him. Sign: his",
+    "fall": "narrator face down on the road, seeing stars. Sign: his", "push": "narrator pushing his rusty car with all his strength. Sign: his",
+    "carry": "narrator carrying Granny in his arms. Signs: narrator, Granny", "dance": "narrator, Chad and Granny dancing in the street. Signs: narrator, Chad, Granny",
+    "cry": "narrator sitting on the kerb crying, Chad's hand on his shoulder. Signs: narrator, Chad", "argue": "narrator and Chad arguing, pointing at each other. Signs: narrator, Chad",
+    "whisper": "the pigeon on a wall whispering in the narrator's ear. Signs: narrator, pigeon", "eat": "narrator at a kitchen table stuffing his face from a bowl. Sign: his",
     # things
     "clock": "the big town clock, hand sweeping", "bell": "a big golden bell ringing", "chalkboard": "a chalkboard filling the picture. Sign: chalk writing",
     "redbutton": "a hand pressing a huge red button", "mayorhat": "the mayor's hat on a cushion, with pigeon feet sticking out under it", "wantedposter": "a WANTED poster of the pigeon. Sign: ink under the picture",
     "door": "a closed front door at night, light glowing under it", "counter": "a fairground counter board with flashing bulbs. Sign: the number or words on it",
 }
-FACES = ("chadsays", "grannysays", "shock", "mayorsays", "pigeonsays", "heroface", "chadface", "longstreet", "calm", "jogger", "win", "fry")      # good first pictures
+FACES = ("carsleep", "chadsays", "grannysays", "shock", "mayorsays", "pigeonsays", "heroface", "chadface", "longstreet", "calm", "jogger", "win", "fry")      # good first pictures
 
 WORDS, BEATS = (150, 225), (24, 38)
 TROUBLE = re.compile(r"^(then|but|until|one (?:day|morning|night)|that (?:day|night|morning)|so one|suddenly)\b|\b(then one|one (?:day|morning|night|afternoon)|until|but then|then,? (?:i|he|she|it|the|chad|granny|my|everybody|everyone)|but (?:yesterday|today|last|this)|last (?:night|week|monday|tuesday|friday)|yesterday)\b", re.I)
@@ -139,6 +151,8 @@ def prompt(topic):
         "FEELING: one moment must be sincere.\n\n"
         f"SHOTS. Nothing else can be shown, so every sentence must match its picture. The story picks the shots, never the other way round: do not add a line just to use a "
         f"picture. Change the picture nearly every beat, going back to the same places from new sides, with 11 to 18 different shots and none more than 4 times:\n{shots}\n"
+        "SHOW IT, DO NOT JUST SAY IT. When a line says somebody does something, the picture must show exactly that person doing that thing. There are pictures for hugging, "
+        "shivering, sleeping, knocking, giving, running, chasing, falling, pushing, carrying, dancing, crying, arguing, whispering and eating. If no picture shows an action, change the story so nobody does it.\n"
         "A shot with 0 tags has no sign: give it \"tags\": []. Never say a sign shows something in a shot with no sign.\n"
         f"Tag colours: {', '.join(COLORS)}. Tag text is 1 to 14 characters, and signs stay consistent from beat to beat. A beat whose shot has a sign may have a "
         "'flip': the first sign changes when the word 'at' is spoken in that beat.\n"

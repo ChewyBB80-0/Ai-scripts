@@ -210,8 +210,13 @@
   },
   {
    "say": "Chad had plenty, so I ran to him.",
-   "shot": "behind",
-   "tags": []
+   "shot": "run",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
   },
   {
    "say": "But Chad was frozen too.",

@@ -486,7 +486,7 @@ for m in MOUTHS:
 exec(compile((Path(__file__).resolve().parent / "places.py").read_text(encoding="utf-8"), "places.py", "exec"))
 TICKS = []         # a shot adds functions f(t), t from 0 to 1, for things that move by themselves (clock hands); f(0) and f(1) must match
 if DETAILED:
-    for extra in ("angles.py", "objects.py"):
+    for extra in ("angles.py", "objects.py", "actions.py", "actions2.py"):
         extra = Path(__file__).resolve().parent / extra
         if extra.exists(): exec(compile(extra.read_text(encoding="utf-8"), extra.name, "exec"))
 
@@ -578,6 +578,7 @@ def clear(before):
 # banner that stays where the shot puts it. Shots that are not listed have boards only.
 OVER = {"wide": (0, 1, 2), "crowd": (0, 1, 2), "race": (0, 1, 2), "heads": (0, 1, 2), "shop": (0, 1), "roof": (0, "bird"), "giant": ("bird",),
         "pigeonsays": ("bird",), "birdmayor": ("bird",), "cityhall": (None,), "party": (None,), "aerial": (None, None, None)}
+OVER |= globals().get("ACTION_SIGNS", {})
 OVER |= {k: (0,) for k in ("shock", "fry", "calm", "win", "longstreet", "rivals", "jogger", "overload", "flamingo", "plugged", "balloon", "bedroom", "forest",
                            "jail", "chadsays", "grannysays", "mayorsays", "nohat")}
 
