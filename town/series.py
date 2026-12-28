@@ -23,7 +23,7 @@ VOTE_HOURS = 22            # a little under a day, so a daily slot does not cree
 MAX_POST_TRIES = 3
 # One "season" is one town rule. Views are compared at the same age (when votes are counted), so an old
 # episode is not favoured for having had longer to collect them.
-SEASON_MIN, SEASON_MAX, SEASON_HIT_MAX = 3, 8, 15
+SEASON_MIN, SEASON_MAX, SEASON_HIT_MAX = 3, 7, 14      # one episode a day: a story is a week, a hit gets two
 FLOP, HIT = 0.6, 1.3       # against the channel's usual day-one views
 ENOUGH_VIEWS = 100         # below this, differences are luck, so views decide nothing
 MIN_SCORE = 7              # the editor pass scores its own final version; below this it is reworked
@@ -178,6 +178,14 @@ def plan_next(history):
     return {"kind": "finale", "back": back, "why": "views dropped" if flop else "long enough"}
 
 
+def pick_twist(history, rng=random):
+    """A random whole-town ending, not used again until all of them have been."""
+    from write_episode import TWISTS
+    used = [h["twist"] for h in history if h.get("twist")]
+    fewest = min(used.count(t) for t in TWISTS)
+    return rng.choice([t for t in TWISTS if used.count(t) == fewest and t not in used[-1:]] or list(TWISTS))
+
+
 def lessons(history):
     """The writer's report card, once there is enough to mean something."""
     seen = sorted((h for h in history if h.get("views") is not None), key=lambda h: h["views"])
@@ -202,6 +210,8 @@ def spoken(ep):
 
 def next_prompt(history, plan=None):
     import write_episode
+    from make import SHOTS
+    from write_episode import TWISTS
     last = history[-1]
     cast = (TOWN / "STORY.md").read_text(encoding="utf-8").split("| # |")[0]
     past = "\n".join(f"- {h['title']}: {h['spoken']} Viewers then picked: {h['winner_text']}." for h in history[-4:])
@@ -239,8 +249,10 @@ def next_prompt(history, plan=None):
         extra = f"{opening}\n{cast}\nMake the rule go badly wrong for the narrator.\n{keep}" + extra[j:]
     if plan["kind"] == "finale":
         extra += (
-            "\n\nTHIS IS THE LAST EPISODE OF THIS STORY. Do what viewers picked, then give the story a big, silly, satisfying "
-            "ending. The vote is now about the NEXT story: \"ask\" is \"Which town next?\" and each option names a new rule for what "
+            "\n\nTHIS IS THE LAST EPISODE OF THIS STORY. Do what viewers picked, and then, out of nowhere, the wacky "
+            f"ending: {TWISTS[plan['twist']]}. Show it with the shot '{plan['twist']}' ({SHOTS[plan['twist']][0]} tags), which is only allowed "
+            "now. Use it for one or two beats near the end, the first with \"sfx\": \"boom\" and \"shake\": true. It must come from the "
+            "story in a silly way, hit everyone in town, and be the biggest moment of the whole story. End on a last joke about it. The vote is now about the NEXT story: \"ask\" is \"Which town next?\" and each option names a new rule for what "
             "floats over everyone's head, for example \"Your last lie\" or \"Open browser tabs\". Pick rules that are easy to picture, "
             "embarrassing, and fit on a small sign. Never one already used: "
             + ", ".join(sorted({h.get("premise", "Battery percentage") for h in history})) + "."
@@ -293,12 +305,22 @@ DRAFTS:
 {drafts}"""
 
 
+def fits(ep, plan):
+    """The wacky ending appears in the last episode of a story, and only there."""
+    from write_episode import TWISTS
+    have = {b["shot"] for b in ep["beats"]} & set(TWISTS)
+    want = {plan["twist"]} if plan and plan["kind"] == "finale" else set()
+    if have != want:
+        raise ValueError(f"use the shot '{plan['twist']}' and no other special one" if want else f"the shot '{have.pop()}' is only for the last episode of a story")
+    return ep
+
+
 def draft(history, ask=None, plan=None):
     """Three drafts, one editor. Raises ValueError when nothing is good enough, so the next run tries again."""
     ask, rules, drafts, problem = ask or ask_claude, next_prompt(history, plan), [], "none"
     for _ in range(5):
         try:
-            drafts.append(parse(ask(rules + (f"\n\nTake a different angle from these:\n" + "\n".join(spoken(d) for d in drafts) if drafts else ""))))
+            drafts.append(fits(parse(ask(rules + (f"\n\nTake a different angle from these:\n" + "\n".join(spoken(d) for d in drafts) if drafts else ""))), plan))
         except ValueError as e:
             problem = e
         if len(drafts) == 3:
@@ -312,7 +334,7 @@ def draft(history, ask=None, plan=None):
     fix = ""
     for _ in range(3):
         try:
-            ep = parse(ask(request + fix))
+            ep = fits(parse(ask(request + fix)), plan)
         except ValueError as e:
             fix = f"\n\nYour last answer could not be used: {e}. Reply with corrected JSON only."
             continue
@@ -387,8 +409,10 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
         save(acc, state)                      # saved first: a failed write must not re-count or re-flip a tie
     done = history + [{k: cur[k] for k in ("slug", "title", "spoken", "vote", "counts", "winner", "winner_text", "views")}
                       | {"season": cur.get("season", 1), "premise": cur.get("premise", "Battery percentage"),
-                         "finale": cur.get("finale", False), "returns": cur.get("returns")}]
+                         "finale": cur.get("finale", False), "returns": cur.get("returns"), "twist": cur.get("twist")}]
     plan = plan_next(done)
+    if plan["kind"] == "finale":
+        plan["twist"] = pick_twist(done)
     scripted = SCRIPTED / f"{cur['slug']}_{cur['winner']}.json"
     ep = parse(scripted.read_text(encoding="utf-8")) if scripted.exists() else draft(done, ask, plan)
     if scripted.exists():
@@ -398,7 +422,7 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
     state["current"] = prepare(acc, ep, slug, render) | {
         "season": max(seasons(done)) + 1 if new else done[-1]["season"],
         "premise": plan["premise"] if new else done[-1]["premise"],
-        "finale": plan["kind"] == "finale", "returns": {"b": plan["back"]} if plan.get("back") and not new else None}
+        "finale": plan["kind"] == "finale", "twist": plan.get("twist"), "returns": {"b": plan["back"]} if plan.get("back") and not new else None}
     state["history"] = done
     save(acc, state)
     say(f"[{acc.id}] {cur['winner'].upper()} won {cur['counts']['a']}-{cur['counts']['b']}. {cur['views']} views. Next: "

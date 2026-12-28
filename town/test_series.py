@@ -57,17 +57,29 @@ assert plan(*[ep(1, None)] * 5)["kind"] == "continue", "missing stats must not e
 assert plan(*[ep(1, 90)] * 3, ep(1, 5), ep(1, 5))["kind"] == "continue", "tiny numbers are luck"
 assert plan(*good4, ep(1, 300))["kind"] == "continue", "one weak episode is not a flop"
 assert plan(*good4, ep(1, 300), ep(1, 200)) == {"kind": "finale", "back": None, "why": "views dropped"}
-assert plan(*[ep(1, 1000)] * 7)["kind"] == "finale", "an average story ends at 8"
-assert plan(*[ep(1, 1000)] * 5, *[ep(1, 2000)] * 4)["kind"] == "continue", "a hit runs longer"
+assert plan(*[ep(1, 1000)] * 6)["kind"] == "finale", "an average story lasts a week"
+assert plan(*[ep(1, 1000)] * 5, *[ep(1, 2000)] * 3)["kind"] == "continue", "a hit runs longer"
+assert plan(*[ep(1, 1000)] * 5)["kind"] == "continue"
 hit_then_flop = [ep(1, 5000)] * 4 + [ep(2, 1000)] * 5 + [ep(2, 400)] * 2
 assert plan(*hit_then_flop)["back"] == 1, "a proven favourite is offered again"
 assert plan(ep(1, 900, finale=True)) == {"kind": "new", "back": None, "premise": "Lies"}
 assert plan(ep(1, 900), ep(2, 900, finale=True, winner="b", returns={"b": 1}))["premise"] == "p1"
 assert "s1-5000" in series.lessons(hit_then_flop) and series.lessons(good4) == ""
-for h, p, want in ((hit_then_flop, plan(*hit_then_flop), ["LAST EPISODE", "bring back the favourite: p1", "WATCHED LEAST"]),
+for h, p, want in ((hit_then_flop, plan(*hit_then_flop) | {"twist": "race"}, ["LAST EPISODE", "feet turn into wheels", "bring back the favourite: p1", "WATCHED LEAST"]),
                    ([ep(1, 9, finale=True)], {"kind": "new", "back": None, "premise": "Lies"}, ["STARTS A NEW STORY", "picked by viewers: Lies", "THE BAR"]),
                    ([ep(1, 9)], None, ["CONTINUES A SERIES"])):
     text = series.next_prompt(h, p)
     assert all(w in text for w in want), want
     assert ("CONTINUES A SERIES" in text) == (p is None or p["kind"] != "new")
+# --- the wacky ending: random, never the same twice in a row, all used before any repeats, finale only
+from write_episode import TWISTS, prompt
+seen = []
+for _ in range(3 * len(TWISTS)): seen.append(series.pick_twist([{"twist": t} for t in seen]))
+assert all(set(seen[i:i + len(TWISTS)]) == set(TWISTS) for i in range(0, len(seen), len(TWISTS))) and all(a != b for a, b in zip(seen, seen[1:]))
+assert not any(f"{t} (" in prompt("") for t in TWISTS), "normal episodes are not offered the special shots"
+for shots, p, ok in ((["shock"], None, True), (["race"], None, False), (["shock"], {"kind": "finale", "twist": "race"}, False),
+                     (["race"], {"kind": "finale", "twist": "race"}, True), (["race", "heads"], {"kind": "finale", "twist": "race"}, False)):
+    try: series.fits({"beats": [{"shot": x} for x in shots]}, p); got = True
+    except ValueError: got = False
+    assert got == ok, (shots, p)
 print("series ok")

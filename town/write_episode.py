@@ -10,13 +10,22 @@ from pathlib import Path
 
 from make import COLORS, SHOTS, check
 
+# Endings only: once per story, something ridiculous happens to the whole town. shot -> what it shows
+TWISTS = {
+    "race": "everyone's feet turn into wheels and the whole town goes flying down the hill in one giant race. Signs: the "
+            "narrator, Granny (she is winning), Chad",
+    "balloon": "everyone puffs up like a balloon and floats off into the sky above the houses. Sign: the narrator's",
+    "giant": "the jogger's pigeon grows bigger than the houses while the narrator, Granny and Chad run for it. Sign: the pigeon's",
+    "heads": "everyone's head swells up to twice the size on the same tiny body. Signs: the narrator, Granny, Chad",
+}
+
 EPISODES = Path(__file__).resolve().parent / "episodes"
 
 
 def prompt(topic):
     used = [json.loads(p.read_text(encoding="utf-8"))["title"] for p in sorted(EPISODES.glob("*.json"))]
     example = (EPISODES / "battery_percentage.json").read_text(encoding="utf-8")
-    shots = ", ".join(f"{name} ({v[0]} tags)" for name, v in SHOTS.items())
+    shots = ", ".join(f"{name} ({v[0]} tags)" for name, v in SHOTS.items() if name not in TWISTS)
     return (
         'Write one short comedy video in the "In This Town" format: in this town, everyone has something '
         "floating over their head, the narrator's is embarrassingly bad, a rival brags, a tiny silly event "

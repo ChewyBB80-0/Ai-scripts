@@ -37,8 +37,12 @@ SHOTS = {
     "overload": (1, True,  (.5, .5, 1.12),  (.5, .47, 1.0)),
     "flamingo": (1, False, (.5, .5, 1.0),   (.5, .46, 1.16)),
     "plugged":  (1, True,  (.5, .5, 1.12),  (.5, .5, 1.0)),
+    "race":     (3, False, (.5, .5, 1.0),   (.5, .47, 1.08)),
+    "balloon":  (1, False, (.5, .5, 1.0),   (.5, .47, 1.06)),
+    "giant":    (1, True,  (.5, .6, 1.25),  (.5, .45, 1.0)),
+    "heads":    (3, True,  (.5, .45, 1.2),  (.5, .5, 1.0)),
 }
-CLIPS = {"crowd": 48}                           # real movement: this many frames, spread over the beat
+CLIPS = {"crowd": 90, "race": 90, "balloon": 90}                           # real movement: this many frames, spread over the beat
 SFX = ("zap", "boom", "powerdown", "pop")
 
 
@@ -151,11 +155,44 @@ def still(name):
     return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 
 
+class Loop:
+    """A moving version of a shot (town/loops/<name>.mkv), read forwards and round again."""
+    def __init__(self, name):
+        self.path = str(TOWN / "loops" / f"{name}.mkv")
+        self.cap = cv2.VideoCapture(self.path)
+        self.count = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        self.at = 0                             # the next frame the reader will give
+
+    def frame(self, k):
+        k %= self.count
+        if k < self.at:
+            self.cap.release()
+            self.cap, self.at = cv2.VideoCapture(self.path), 0
+        while self.at < k:
+            self.cap.grab()
+            self.at += 1
+        ok, im = self.cap.read()
+        self.at += 1
+        if not ok:
+            raise RuntimeError(f"could not read {self.path}")
+        return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+
+
 @lru_cache(maxsize=None)
-def tagged(name, tags):
-    """The still with its signs filled in. tags = ((text, color), ...)."""
-    rects = json.loads((TOWN / "shots" / "shots.json").read_text())[name]
-    im = Image.fromarray(still(name))
+def loop(name):
+    """The Loop for this shot, or None when only the still exists."""
+    return Loop(name) if (TOWN / "loops" / f"{name}.mkv").exists() else None
+
+
+@lru_cache(maxsize=None)
+def layout():
+    return json.loads((TOWN / "shots" / "shots.json").read_text())
+
+
+@lru_cache(maxsize=None)
+def signs(rects, tags):
+    """Each sign as (picture, x, y). tags = ((text, color), ...)."""
+    out = []
     for (x0, y0, x1, y1), (text, color) in zip(rects, tags):
         w, h, s = x1 - x0, y1 - y0, 3           # drawn at 3x, then shrunk, for clean edges
         pad = round(h * 0.04)
@@ -173,7 +210,21 @@ def tagged(name, tags):
         d.text((W_/2, H_/2 + size*0.045), text, font=font, anchor="mm", fill=(8, 8, 10))   # drop shadow
         d.text((W_/2, H_/2), text, font=font, anchor="mm", fill=rgb)
         sign = sign.resize((w + 2*pad, h + 2*pad), Image.LANCZOS)
-        im.paste(sign, (x0 - pad, y0 - pad), sign)
+        out.append((sign, x0 - pad, y0 - pad))
+    return out
+
+
+def tagged(name, tags, k):
+    """(picture with its signs filled in, where the signs are). k = frames since this shot began."""
+    rects = layout()[name]
+    base, _, last = name.rpartition("_")
+    if base in CLIPS:
+        moving, k = loop(base), int(last)
+    else:
+        moving = loop({"rivals_a": "rivals_closed", "rivals_b": "rivals_closed"}.get(name, name))
+    im = Image.fromarray(moving.frame(k) if moving else still(name))
+    for sign, x, y in signs(tuple(map(tuple, rects)), tags):
+        im.paste(sign, (x, y), sign)
     return np.array(im), rects
 
 
@@ -308,8 +359,14 @@ def build(ep, out, tmp):
         tags = [(str(tg["text"]), tg["color"]) for tg in b["tags"]]
         if flipped:
             tags[0] = (str(b["flip"]["text"]), b["flip"]["color"])
+        i0, i1 = i, i                           # beats in a row on one shot share it, so it never restarts
+        while i0 and beats[i0 - 1]["shot"] == shot:
+            i0 -= 1
+        while i1 + 1 < len(beats) and beats[i1 + 1]["shot"] == shot:
+            i1 += 1
+        t0, t1 = times[i0][0], times[i1][1]
         if shot in CLIPS:
-            name = f"{shot}_{min(CLIPS[shot] - 1, int((now - start)/(end - start)*CLIPS[shot])):02d}"
+            name = f"{shot}_{min(CLIPS[shot] - 1, int((now - t0)/(t1 - t0)*CLIPS[shot])):02d}"
         elif shot == "rivals":
             name = "rivals_a" if int((now - start) / 0.28) % 2 == 0 else "rivals_b"
         else:
@@ -317,7 +374,7 @@ def build(ep, out, tmp):
             # before a flip into the "win" pose, hold the calm pose
             base = "calm" if shot == "win" and i in flips and not flipped else shot
             name = f"{base}_{mouth}"
-        frame, rects = tagged(name, tuple(tags))
+        frame, rects = tagged(name, tuple(tags), n - round(t0*FPS))
         u = min(1, (now - start) / (end - start))
         u = u*u*(3 - 2*u)
         cx, cy, z = (a + (c - a)*u for a, c in zip(c0, c1))

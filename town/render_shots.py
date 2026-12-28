@@ -2,6 +2,8 @@
 
     pip install bpy        (Blender as a Python module)
     python town/render_shots.py [--force] [--only crowd,plugged]
+    python town/render_shots.py --loops [--only calm,win]      (moving versions, town/loops/<name>.mkv)
+    python town/render_shots.py --clips [--only race]          (people travelling: crowd, race, balloon)
 
 Writes town/shots/<name>.jpg and town/shots/shots.json (where each price tag sits on screen).
 Tags are rendered blank; make.py draws the text and colour per episode.
@@ -170,24 +172,39 @@ U = 0.3  # one stud
 def block(size, m, loc, parent, rot=(0,0,0), bevel=0.012):
     return box(size, m, loc, parent, bevel, rot)
 
+RIGS = []          # the joints of every character in the current shot, in the order they were made
+
 def r6(loc, rz, shirt, pants, hair, mood="shock", arms=(0, 0), look=0, shades=False, mouth=None, fry=False,
-       legs=(0, 0), swing=(0, 0), splay=0, hair_up=1.0):
+       legs=(0, 0), swing=(0, 0), splay=0, hair_up=1.0,
+       wheels=None, puff=1.0, head=1.0):
     """R6 proportions: head 1.25, torso 2x2x1, limbs 1x2x1 studs. arms = raise angle per side,
-    swing / legs = forward angle per arm / leg, splay = legs apart, hair_up stretches the hair."""
+    swing / legs = forward angle per arm / leg, splay = legs apart, hair_up stretches the hair,
+    wheels = wheels for feet, turned by this angle, puff = blown-up body, head = head size."""
     g = empty(loc, rz)
+    rig = {"root": g, "arms": [], "legs": [], "held": None}; RIGS.append(rig)
     skin, sh, pn = mat("f2c14e", 0.75), mat(shirt, 0.8), mat(pants, 0.8)
     ink, white, hm = mat("141414", 0.5), mat("ffffff", 0.5), mat(hair, 0.8)
     for s, a, sw, lg in zip((-1, 1), arms, swing, legs):
         hip = empty((s*U/2, 0, 2*U), 0, g); hip.rotation_euler = (math.radians(-lg), math.radians(-s*splay), 0)
-        block((U, U, 2*U), pn, (0, 0, -U), hip)
+        rig["legs"].append(hip)
+        if wheels is None:
+            block((U, U, 2*U), pn, (0, 0, -U), hip)
+        else:
+            block((U*0.8, U*0.8, 1.1*U), pn, (0, 0, -0.55*U), hip)
+            axle = empty((0, 0, -1.4*U), 0, hip); axle.rotation_euler.x = math.radians(wheels)
+            rod((-0.42*U, 0, 0), (0.42*U, 0, 0), 0.82*U, mat("16171a", 0.8), axle)
+            for side in (-1, 1):
+                rod((side*0.4*U, 0, 0), (side*0.47*U, 0, 0), 0.55*U, mat("ffcf33", 0.5), axle)
+                block((0.04*U, 1.0*U, 0.2*U), mat("d3142d", 0.5), (side*0.49*U, 0, 0), axle, bevel=0)
         pivot = empty((s*1.5*U, 0, 3.75*U), 0, g); pivot.rotation_euler = (math.radians(-sw), math.radians(-s*a), 0)
+        rig["arms"].append(pivot)
         block((U, U, 2*U), sh, (0, 0, -0.75*U), pivot)
         block((U*1.01, U*1.01, U*0.5), skin, (0, 0, -1.55*U), pivot)
-    block((2*U, U, 2*U), sh, (0, 0, 3*U), g)
+    block((2*U*puff, U*(2.2*puff - 1.2), 2*U*(0.6 + 0.4*puff)), sh, (0, 0, 3*U), g, bevel=0.012 if puff == 1 else 0.16)
     if fry:  # held in the raised right hand, kept upright
         a = math.radians(arms[1]); hx, hz = 1.5*U + 1.75*U*math.sin(a), 3.75*U - 1.75*U*math.cos(a)
-        block((0.34*U, 0.34*U, 1.9*U), mat("ffc531", 0.6), (hx, -0.65*U, hz + 0.5*U), g, rot=(0, math.radians(12), 0), bevel=0.02)
-    h = empty((0, 0, 4.65*U), look, g)
+        rig["held"] = block((0.34*U, 0.34*U, 1.9*U), mat("ffc531", 0.6), (hx, -0.65*U, hz + 0.5*U), g, rot=(0, math.radians(12), 0), bevel=0.02)
+    h = empty((0, 0, (4.0 + 0.65*head)*U), look, g, scale=head); rig["head"] = h
     block((1.25*U,)*3, skin, (0, 0, 0), h, bevel=0.07)
     f = -0.625*U - 0.004
     def px(x, z, w, hgt, m=ink): block((w*U, 0.008, hgt*U), m, (x*U, f, z*U), h, bevel=0)
@@ -328,10 +345,13 @@ def crosswalk(x):
     for i in range(6):
         box((0.42, 3.0, 0.012), mat("e9e9e4", 0.8), (x - 2.1 + i*0.84, -0.4, 0.008), bevel=0)
 
-def pigeon(loc):
-    g = empty(loc, -25)
+PIGEONS = {}
+def pigeon(loc, rz=-25, scale=1):
+    g = empty(loc, rz, scale=scale); PIGEONS[g] = (g.location.copy(), g.rotation_euler.copy(), scale)
     block((0.16, 0.24, 0.14), mat("8f96a3", 0.8), (0, 0, 0.1), g); block((0.1, 0.1, 0.12), mat("5f7f86", 0.7), (0, -0.12, 0.22), g)
     block((0.04, 0.07, 0.03), mat("e79a2c", 0.6), (0, -0.19, 0.22), g, bevel=0); block((0.12, 0.16, 0.04), mat("6d7480", 0.8), (0, 0.17, 0.12), g)
+    for s in (-1, 1):
+        block((0.024, 0.004, 0.03), mat("141414", 0.5), (s*0.034, -0.172, 0.245), g, bevel=0)
 
 def cable(a, b, sag=0.5, colour="15161a"):
     a, b = Vector(a), Vector(b); pts = []
@@ -353,7 +373,7 @@ def stride(t, steps, angle=34):
 def over(x, y, width=0.76):       # a sign carried above someone's head
     return (width, (x, y, 2.26), 0.12)
 
-CROWD = 48         # frames in the walking shot; make.py spreads them over the spoken line
+CROWD = 90         # frames in the walking shot; make.py spreads them over the spoken line
 def crowd(t):
     hx, hy, gx, gy = STREET - 0.72, -1.4 - 0.5*t, STREET + 0.14, 1.3 - 1.1*t
     cx, cy = STREET + 1.02, 7.0 - 7.9*t
@@ -391,14 +411,194 @@ def flamingo():
     worker((STREET - 0.35, 3.2, 0), 8, arms=(30, 110), legs=(34, -20))
 SHOTS["flamingo_closed"] = (flamingo, [(1.15, (STREET + 0.05, 0.4, 2.7), 1.1)], ((STREET - 0.1, -6.0, 1.45), (STREET, 0.0, 1.45), 48), "blackout")
 
+# ---------------------------------------------------------------- wacky endings: something happens to the whole town
+FINALE = 90        # frames per moving ending
+HILL = 17          # degrees
+def downhill(y):   # height of the hill at y; it runs down towards the camera
+    return max(0.0, (y + 3.0)*math.tan(math.radians(HILL)))
+
+def race(t):
+    lanes = [("hero", STREET - 0.56, 2.6 - 4.4*t, -34), ("granny", STREET + 0.24, 7.0 - 8.4*t, -30), ("chad", STREET + 1.12, 3.8 - 4.6*t, -38)]
+    def people():
+        slab = 24
+        for size, m, lift in (((7.4, slab, 0.3), mat("63b043", 0.95), -0.19), ((4.6, slab, 0.3), noisy("55565a", "6a6a6d", 38, 0.93, bump=0.4), -0.15)):
+            mid = slab/2*math.cos(math.radians(HILL)) - 3.0
+            box(size, m, (STREET, mid, downhill(mid) + lift), bevel=0, rot=(HILL, 0, 0))
+        for i in range(12):
+            y = -2.2 + i*1.9
+            box((0.12, 1.0, 0.012), mat("e8b93c", 0.8), (STREET - 0.33, y, downhill(y) + 0.012), bevel=0, rot=(HILL, 0, 0))
+        spin = {"wheels": -1500*t}
+        wob = 9*math.sin(t*24)
+        for o, (_, x, y, turn), tilt in zip((hero, granny, chad), lanes, (wob, 0, -wob)):
+            k = {"arms": (150 + wob, 150 - wob), "mouth": "open", "hair_up": 1.8} if o is hero else {"arms": (12, 12), "swing": (-55, -55)} if o is granny else {"arms": (95 - wob, 95 + wob)}
+            g = o((x, y, downhill(y)), 0, **k, **spin); g.rotation_euler = (math.radians(HILL if y > -3 else 0), math.radians(tilt), math.radians(turn))
+        y = 9.5 - 5.5*t
+        g = jogger((STREET - 1.3, y, downhill(y)), 0, arms=(120, 120), **spin); g.rotation_euler.x = math.radians(HILL)
+        pigeon((STREET - 1.3, y + 0.5, downhill(y) + 1.62))
+    tags = [(0.74, (x, y, downhill(y) + (2.3 if who != "granny" else 2.62)), 0.12) for who, x, y, _ in lanes]
+    return (people, tags, ((STREET, -7.0, 1.25), (STREET + 0.08, 0.5, 1.75), 42), "day")
+
+def balloon(t):
+    up = lambda start, speed: max(0.0, start + speed*t)
+    def people():
+        for o, x, y, z, k in ((hero, STREET - 0.1, -1.4, up(-0.15, 1.35), {"mouth": "open"}), (chad, STREET + 1.35, 0.6, up(-0.5, 2.6), {}),
+                              (granny, STREET - 1.5, 0.9, up(-0.2, 3.1), {}), (jogger, STREET + 0.75, 3.2, up(0.2, 3.6), {}), (worker, STREET - 1.0, 4.4, up(0.6, 3.2), {})):
+            sway = 9*math.sin(t*7 + x*2)
+            g = o((x, y, z), 0, arms=(82 + sway, 82 - sway), splay=20, puff=1.0 + 0.95*min(1, t*4), **k); g.rotation_euler.y = math.radians(sway)
+    return (people, [(1.0, (STREET - 0.1, -1.0, up(-0.15, 1.35) + 2.45), 0.15)], ((STREET, -6.9, 1.1), (STREET, 0.0, 1.55 + 0.75*t), 42), "day")
+
+for i in range(FINALE):
+    SHOTS[f"race_{i:02d}"] = race(i/(FINALE - 1))
+    SHOTS[f"balloon_{i:02d}"] = balloon(i/(FINALE - 1))
+for m in MOUTHS:
+    def giant(m=m):
+        pigeon((STREET + 0.9, 7.4, 0.0), -12, scale=17)
+        hero((STREET - 0.75, -2.2, 0), 14, arms=(150, 150), legs=(38, -30), mouth=m)
+        chad((STREET + 0.85, -1.0, 0), -14, arms=(160, 160), legs=(-34, 36)); granny((STREET - 0.05, 0.6, 0), 0, arms=(150, 150), legs=(30, -34))
+    SHOTS[f"giant_{m}"] = (giant, [(1.9, (STREET + 0.45, 3.0, 5.0), 0.2)], ((STREET, -8.2, 1.1), (STREET + 0.1, 0.0, 2.35), 36), "day")
+    def heads(m=m):
+        hero((STREET - 0.72, -1.9, 0), 6, arms=(35, 35), head=1.95, mouth=m)
+        granny((STREET + 0.35, 0.9, 0), 0, arms=(12, 12), head=2.1); chad((STREET + 1.05, -1.2, 0), -10, arms=(14, 14), head=1.8)
+    SHOTS[f"heads_{m}"] = (heads, [(0.95, (STREET - 0.72, -1.7, 2.75), 0.1), (0.95, (STREET + 0.35, 1.1, 3.3), 0.1), (0.95, (STREET + 1.12, -1.0, 2.62), 0.1)],
+                           ((STREET + 0.1, -7.4, 1.8), (STREET + 0.1, 0.5, 1.6), 41), "day")
+
 def family(o):
     for ch in o.children: yield from family(ch)
     yield o
 
+# ---------------------------------------------------------------- loops: every pose, moving
+LOOP = 60          # frames; two seconds, and every motion below repeats exactly, so it never jumps
+FROZEN = {"jogger", "flamingo"}    # frozen is the joke: only small things move
+
+def move(rig, body=(0, 0, 0), bob=0.0, head=(0, 0, 0), left=(0, 0), right=(0, 0), legs=(0, 0)):
+    """Add to the pose the shot was built with. Degrees; arms are (forward, out to the side)."""
+    if "rest" not in rig:
+        rig["rest"] = {id(o): (o.location.copy(), o.rotation_euler.copy()) for o in [rig["root"], rig["head"], *rig["arms"], *rig["legs"]]}
+        if rig["held"]:                        # the banana follows the hand
+            bpy.context.view_layer.update()
+            o, hand = rig["held"], rig["arms"][1]
+            keep = hand.matrix_world.inverted() @ rig["root"].matrix_world
+            o.parent = hand; o.matrix_parent_inverse = keep     # in this order: setting the parent resets the offset
+    def turn(o, x=0, y=0, z=0, lift=0):
+        loc, rot = rig["rest"][id(o)]
+        o.location = loc + Vector((0, 0, lift)); o.rotation_euler = (rot.x + math.radians(x), rot.y + math.radians(y), rot.z + math.radians(z))
+    turn(rig["root"], *body, lift=bob); turn(rig["head"], *head)
+    for o, (fwd, out), side in zip(rig["arms"], (left, right), (-1, 1)): turn(o, x=-fwd, y=-side*out)
+    for o, fwd in zip(rig["legs"], legs): turn(o, x=-fwd)
+
+def act(shot, t):
+    """Pose everyone for one moment of the loop. t runs 0..1; every wave completes whole turns."""
+    w = lambda turns, late=0.0: math.sin(2*math.pi*(turns*t - late))
+    up = lambda turns, late=0.0: abs(math.sin(math.pi*(turns*t - late)))**1.5       # bounce
+    idle = lambda r, late, big=1.0: move(r, bob=0.008*w(1, late), body=(0, 1.2*big*w(1, late), 0), head=(2.5*big*w(1, late + .15), 0, 5*big*w(1, late + .1)),
+                                         left=(5*big*w(1, late + .2), 3*w(1, late)), right=(-5*big*w(1, late + .25), 3*w(1, late + .1)))
+    R = RIGS
+    if shot == "wide":
+        move(R[0], bob=0.008*w(1), body=(0, 1.5*w(1), 0), head=(3*w(2), 0, 9*w(1)), left=(6*w(1, .1), 5*w(1)), right=(8*w(2), 12*w(2, .1)))
+        idle(R[1], .3, 1.3); move(R[2], bob=0.008*w(1, .5), head=(0, 5*w(1), 6*w(1, .2)), left=(4*w(1), 2*w(1)), right=(6*w(2), 13*w(2)))
+    elif shot == "shock":
+        move(R[0], bob=0.004*w(8), body=(0, 0.7*w(6), 0), head=(2*w(4), 2*w(3), 9*w(2)), left=(7*w(3), 6*w(2)), right=(9*w(3, .1), 9*w(2, .2)))
+    elif shot == "fry":
+        move(R[0], bob=0.012*up(4), body=(0, 1.6*w(1), 0), head=(3*w(2), 4*w(1), 8*w(1, .1)), left=(9*w(1), 6*w(1, .2)), right=(7*w(2), 11*w(2, .1)))
+    elif shot == "calm":
+        shrug = up(1)
+        move(R[0], bob=0.015*shrug, body=(0, 1.2*w(1), 0), head=(-3*shrug, 5*w(1), 12*w(1, .1)), left=(16*shrug, 14*shrug), right=(16*shrug, 14*shrug))
+    elif shot == "win":
+        jump = up(4)
+        move(R[0], bob=0.13*jump, body=(0, 2.5*w(2), 0), head=(-6*jump, 0, 7*w(1)), left=(0, 13*w(4)), right=(0, 13*w(4)), legs=(9*jump, -9*jump))
+    elif shot == "rivals":
+        move(R[0], bob=0.008*w(1), head=(5*w(2), 3*w(1), 5*w(1)), left=(5*w(1), 2*w(1)), right=(4*w(2), 9*w(2)))
+        move(R[1], bob=0.008*w(1, .4), body=(0, 1.2*w(2), 0), head=(6*w(4), 0, 6*w(1, .2)), left=(5*w(4), 10*w(2, .1)), right=(6*w(1), 2*w(1)))
+    elif shot == "overload":
+        move(R[0], bob=0.07*w(1), body=(2*w(9), 3*w(7), 5*w(1)), head=(4*w(8), 5*w(5), 6*w(3)), left=(12*w(6), 12*w(5)), right=(12*w(6, .3), 12*w(5, .2)), legs=(13*w(3), -13*w(3)))
+    elif shot == "plugged":                    # bodies stay put, because the cables are attached to them
+        move(R[0], head=(7*up(1), 6*w(1), 9*w(1, .2)), left=(6*w(1), 5*w(1)), right=(-6*w(1), 5*w(1, .2)))
+        for k, r in enumerate(R[1:]): move(r, head=(7*up(2, k*.2), 0, 7*w(1, k*.3)), left=(5*w(1, k*.2), 3*w(1)), right=(5*w(1, k*.4), 3*w(1)))
+    elif shot == "flamingo":
+        move(R[0], body=(0, 2.2*w(1), 0), head=(0, -1.5*w(1), 0), left=(0, 4*w(1)), right=(0, -4*w(1)))
+    elif shot == "giant":
+        for k, r in enumerate(R):
+            s = w(4, k*.3)
+            move(r, bob=0.05*up(8, k*.3), body=(0, 3*w(4, k*.3), 0), head=(4*w(4), 0, 9*w(2, k*.2)), left=(14*w(6, k*.1), 10*w(4)), right=(14*w(6, k*.2), 10*w(4, .4)),
+                 legs=(44*s - (38, -34, 30)[k], -44*s - (-30, 36, -34)[k]))
+    elif shot == "heads":
+        for k, r in enumerate(R): move(r, body=(0, 2*w(1, k*.3), 0), head=(6*w(2, k*.2), 9*w(1, k*.3), 8*w(1, k*.3 + .2)), left=(6*w(1), 8*w(2, k*.2)), right=(6*w(1, .3), 8*w(2, k*.2 + .1)))
+    for o, (loc, rot, scale) in PIGEONS.items():       # a bird is never still
+        o.rotation_euler = (rot.x + math.radians(7*up(3)), rot.y, rot.z + math.radians(16*w(1)))
+        o.location = loc + Vector((0, 0, 0.012*scale*up(6)))
+
+def film(frames, out):
+    import subprocess
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", f"{frames}/%03d.jpg", "-c:v", "libx264", "-crf", "15",
+                    "-preset", "slow", "-pix_fmt", "yuv420p", str(out)], check=True)
+    print("LOOP", out.name, flush=True)
+
+def clear(before):
+    for o in [o for o in scene.collection.objects if o not in before and o.parent is None]:
+        for x in list(family(o)): bpy.data.objects.remove(x)
+
+def sign_rects(corners):
+    out = []
+    for pts in corners:
+        uv = [world_to_camera_view(scene, c, p) for p in pts]
+        xs, ys = [u.x*1080 for u in uv], [(1-u.y)*1920 for u in uv]
+        out.append([round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))])
+    return out
+
+def render_clips(only):
+    import tempfile
+    path = OUT / "shots.json"
+    for shot in ("crowd", "race", "balloon"):
+        if only and shot not in only: continue
+        names, rects = sorted(n for n in SHOTS if n.rsplit("_", 1)[0] == shot), {}
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, name in enumerate(names):
+                people, tags, camera, *mood = SHOTS[name]
+                before = set(scene.collection.objects)
+                light(mood[0]); random.seed(7); people()
+                corners = [tag(*t) for t in tags]; aim(*camera); bpy.context.view_layer.update()
+                rects[name] = sign_rects(corners)
+                r.filepath = f"{tmp}/{i:03d}.jpg"; bpy.ops.render.render(write_still=True)
+                clear(before)
+            film(tmp, OUT.parent / "loops" / f"{shot}.mkv")
+        saved = {k: v for k, v in json.loads(path.read_text()).items() if k.rsplit("_", 1)[0] != shot}
+        path.write_text(json.dumps(saved | rects, indent=1))
+
+def render_loops(only):
+    import tempfile
+    folder = OUT.parent / "loops"; folder.mkdir(exist_ok=True)
+    r.use_persistent_data = True
+    for name, (people, tags, camera, *mood) in SHOTS.items():
+        shot = name.rsplit("_", 1)[0]
+        if shot in ("crowd", "race", "balloon") or name == "rivals_b" or (only and shot not in only and name not in only): continue
+        out = folder / f"{'rivals_closed' if name == 'rivals_a' else name}.mkv"
+        if out.exists() and "--force" not in sys.argv: continue
+        before = set(scene.collection.objects)
+        light(mood[0] if mood else "day"); random.seed(7); RIGS.clear(); PIGEONS.clear()
+        people(); [tag(*t) for t in tags]; aim(*camera)
+        with tempfile.TemporaryDirectory() as tmp:
+            for i in range(LOOP):
+                act(shot, i/LOOP)
+                r.filepath = f"{tmp}/{i:03d}.jpg"; bpy.ops.render.render(write_still=True)
+            film(tmp, out)
+        clear(before)
+
+if "--loops" in sys.argv or "--clips" in sys.argv:
+    (render_loops if "--loops" in sys.argv else render_clips)(sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None)
+    sys.exit()
+
 OUT.mkdir(exist_ok=True)
 meta = {}
+known = json.loads((OUT / "shots.json").read_text()) if (OUT / "shots.json").exists() else {}
 only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
 for name, (people, tags, camera, *mood) in SHOTS.items():
+    if name.rsplit("_", 1)[0] in ("crowd", "race", "balloon"):      # filmed by --clips
+        meta.update({name: known[name]} if name in known else {})
+        continue
+    wanted = only is None or name in only or name.rsplit("_", 1)[0] in only
+    if not wanted and name in known:            # not asked for: keep its saved sign positions
+        meta[name] = known[name]
+        continue
     light(mood[0] if mood else "day")
     before = set(scene.collection.objects)
     random.seed(7)     # same hair in every pose, so only the intended thing changes
@@ -406,13 +606,8 @@ for name, (people, tags, camera, *mood) in SHOTS.items():
     corners = [tag(*t) for t in tags]
     aim(*camera)
     bpy.context.view_layer.update()
-    meta[name] = []
-    for pts in corners:
-        uv = [world_to_camera_view(scene, c, p) for p in pts]
-        xs, ys = [u.x*1080 for u in uv], [(1-u.y)*1920 for u in uv]
-        meta[name].append([round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))])
+    meta[name] = sign_rects(corners)
     r.filepath = str(OUT / f"{name}.jpg")
-    wanted = only is None or name in only or name.rsplit("_", 1)[0] in only
     if wanted and ("--force" in sys.argv or not Path(r.filepath).exists()):
         bpy.ops.render.render(write_still=True)
     for o in [o for o in scene.collection.objects if o not in before and o.parent is None]:
