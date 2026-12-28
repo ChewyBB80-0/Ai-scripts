@@ -11,7 +11,7 @@ Everything it writes lives in the account's out_dir, never in the repo:
     town_series.json     current episode, winners so far
     town_episodes/       scripts it wrote
 """
-import json, os, random, re, sys
+import json, os, random, re, statistics, sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -21,6 +21,11 @@ FIRST = TOWN / "episodes" / "battery_percentage.json"
 SCRIPTED = TOWN / "episodes" / "next"      # <slug>_<winner>.json: a hand-written follow-up, used instead of the AI writer
 VOTE_HOURS = 22            # a little under a day, so a daily slot does not creep later
 MAX_POST_TRIES = 3
+# One "season" is one town rule. Views are compared at the same age (when votes are counted), so an old
+# episode is not favoured for having had longer to collect them.
+SEASON_MIN, SEASON_MAX, SEASON_HIT_MAX = 3, 8, 15
+FLOP, HIT = 0.6, 1.3       # against the channel's usual day-one views
+ENOUGH_VIEWS = 100         # below this, differences are luck, so views decide nothing
 MIN_SCORE = 7              # the editor pass scores its own final version; below this it is reworked
 
 
@@ -125,6 +130,64 @@ def count_votes(acc, cur):
     return tally(instagram_comments(acc, cur["caption"]) + youtube_comments(acc, Path(cur["video"]).stem), opts)
 
 
+# ---------------------------------------------------------------- what works
+def day_one(acc, cur):
+    """Views on both platforms right now, from the stats files the hourly run refreshes. None if unknown."""
+    out, found = TOWN.parent / acc.out_dir, []
+    line = cur["caption"].strip().splitlines()[0][:60]
+    for m in _read(out / "ig_stats.json", {}).get("media", []):
+        if m.get("caption", "").strip() == line.strip():
+            found.append(int(m.get("views") or 0))
+            break
+    for v in _read(out / "channel_stats.json", {}).get("videos", []):
+        if v.get("title", "").strip() == cur["title"].strip():
+            found.append(int(v.get("views") or 0))
+            break
+    return sum(found) if found else None
+
+
+def _views(episodes):
+    return [h["views"] for h in episodes if h.get("views") is not None]
+
+
+def seasons(history):
+    out = {}
+    for h in history:
+        out.setdefault(h.get("season", 1), []).append(h)
+    return out
+
+
+def plan_next(history):
+    """What the next episode is: {"kind": "continue"}, {"kind": "finale", ...} or {"kind": "new", ...}."""
+    last, by = history[-1], seasons(history)
+    if last.get("finale"):
+        back = (last.get("returns") or {}).get(last["winner"])
+        return {"kind": "new", "back": back, "premise": by[back][0].get("premise", "") if back else last["winner_text"]}
+    here = by[last.get("season", 1)]
+    recent, before = _views(here[-2:]), _views(history[:-2])
+    usual = statistics.median(before) if before else 0
+    known = len(recent) == 2 and usual >= ENOUGH_VIEWS
+    flop = known and len(here) >= SEASON_MIN and statistics.mean(recent) < FLOP * usual
+    hit = known and statistics.mean(recent) >= HIT * usual
+    if not flop and len(here) + 1 < (SEASON_HIT_MAX if hit else SEASON_MAX):
+        return {"kind": "continue"}
+    # Offer a proven favourite again, when there is one that is not this story.
+    everyone = _views(history)
+    best = max(((statistics.median(_views(e)), n) for n, e in by.items() if n != last.get("season", 1) and len(_views(e)) >= 2), default=None)
+    back = best[1] if best and best[0] >= max(ENOUGH_VIEWS, HIT * statistics.median(everyone)) else None
+    return {"kind": "finale", "back": back, "why": "views dropped" if flop else "long enough"}
+
+
+def lessons(history):
+    """The writer's report card, once there is enough to mean something."""
+    seen = sorted((h for h in history if h.get("views") is not None), key=lambda h: h["views"])
+    if len(seen) < 5 or seen[-1]["views"] < ENOUGH_VIEWS:
+        return ""
+    show = lambda hs: "\n".join(f"- {h['views']} views: {h['spoken']}" for h in hs)
+    return ("\n\nWHAT VIEWERS WATCHED MOST:\n" + show(seen[:-3:-1]) + "\nWATCHED LEAST:\n" + show(seen[:2]) +
+            "\nDo more of what the top ones have in common (hook, pace, kind of joke). Do not repeat their jokes.\n")
+
+
 # ---------------------------------------------------------------- writing
 def ask_claude(prompt):
     import anthropic
@@ -137,12 +200,22 @@ def spoken(ep):
     return " ".join(b["say"] for b in ep["beats"])
 
 
-def next_prompt(history):
+def next_prompt(history, plan=None):
     import write_episode
     last = history[-1]
     cast = (TOWN / "STORY.md").read_text(encoding="utf-8").split("| # |")[0]
     past = "\n".join(f"- {h['title']}: {h['spoken']} Viewers then picked: {h['winner_text']}." for h in history[-4:])
     bar = "\n".join(f"- {spoken(_read(p, None))}" for p in sorted(SCRIPTED.glob("*.json")))
+    plan = plan or {"kind": "continue"}
+    if plan["kind"] == "new":
+        old = "\n".join(f"- {spoken_}" for spoken_ in (h["spoken"] for h in seasons(history).get(plan["back"], [])[-4:]))
+        opening = (
+            f"\n\nTHIS EPISODE STARTS A NEW STORY in the same town with the same cast. The new rule, picked by viewers: "
+            f"{plan['premise']}. The first beat starts with \"In this town\" and explains the rule in one short line, so a "
+            "first-time viewer gets it. Every sign now shows the new thing, not the old one. The old story is over, so do not mention it.\n"
+            + (f"It is a sequel to an old favourite. What happened then:\n{old}\n" if old else ""))
+    else:
+        opening = None
     extra = (
         "\n\nTHIS EPISODE CONTINUES A SERIES, which changes two rules above: the first beat starts with \"You picked\" "
         "and names what the viewers chose, not \"In this town\", and the 'title' is a short funny line about this "
@@ -160,6 +233,19 @@ def next_prompt(history):
         "different shots. Harmless only: nobody licks sockets, eats batteries or gets hurt, because kids watch.\n"
         "Set \"fx\": true. A beat may have \"sfx\" (zap, boom, powerdown or pop) and \"shake\": true at the big moment.\n"
         "Also add \"caption\": one funny line for the post, no hashtags.")
+    if opening:
+        i, j = extra.index("\n\nTHIS EPISODE"), extra.index("Be funny and weird")
+        keep = extra[extra.index("THE BAR."):j]
+        extra = f"{opening}\n{cast}\nMake the rule go badly wrong for the narrator.\n{keep}" + extra[j:]
+    if plan["kind"] == "finale":
+        extra += (
+            "\n\nTHIS IS THE LAST EPISODE OF THIS STORY. Do what viewers picked, then give the story a big, silly, satisfying "
+            "ending. The vote is now about the NEXT story: \"ask\" is \"Which town next?\" and each option names a new rule for what "
+            "floats over everyone's head, for example \"Your last lie\" or \"Open browser tabs\". Pick rules that are easy to picture, "
+            "embarrassing, and fit on a small sign. Never one already used: "
+            + ", ".join(sorted({h.get("premise", "Battery percentage") for h in history})) + "."
+            + (f" Except option b, which must bring back the favourite: {seasons(history)[plan['back']][0].get('premise')}." if plan.get("back") else ""))
+    extra += lessons(history)
     return write_episode.prompt("continue the series") + extra
 
 
@@ -192,7 +278,7 @@ Pick the funniest, steal the best lines from the others, and punch it up. Then j
   twist must be a surprise that still makes sense.
 - Cut anything generic, explained, or that needs a second read. Every sentence must be natural English.
 - Every line must match the only picture its shot can show.
-- It must do what the viewers picked: {winner}.
+- {must}
 - Both vote options must be tempting, silly, clearly different, and 24 characters or fewer.
 - Reject anything a kid could copy and get hurt, anything mean about real people or groups, brands, politics,
   romance, or gore.
@@ -207,9 +293,9 @@ DRAFTS:
 {drafts}"""
 
 
-def draft(history, ask=None):
+def draft(history, ask=None, plan=None):
     """Three drafts, one editor. Raises ValueError when nothing is good enough, so the next run tries again."""
-    ask, rules, drafts, problem = ask or ask_claude, next_prompt(history), [], "none"
+    ask, rules, drafts, problem = ask or ask_claude, next_prompt(history, plan), [], "none"
     for _ in range(5):
         try:
             drafts.append(parse(ask(rules + (f"\n\nTake a different angle from these:\n" + "\n".join(spoken(d) for d in drafts) if drafts else ""))))
@@ -219,7 +305,9 @@ def draft(history, ask=None):
             break
     if not drafts:
         raise ValueError(f"no usable draft: {problem}")
-    request = EDITOR.format(n=len(drafts), winner=history[-1]["winner_text"], rules=rules,
+    request = EDITOR.format(n=len(drafts), rules=rules,
+                            must=(f"It starts a new story about this rule: {plan['premise']}." if plan and plan["kind"] == "new"
+                                  else f"It must do what the viewers picked: {history[-1]['winner_text']}."),
                             drafts="\n\n".join(json.dumps(d, ensure_ascii=False) for d in drafts))
     fix = ""
     for _ in range(3):
@@ -295,15 +383,26 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
         n = votes(acc, cur)
         cur["counts"], cur["winner"] = n, random.choice("ab") if n["a"] == n["b"] else max("ab", key=n.get)
         cur["winner_text"] = cur["vote"][cur["winner"]]
+        cur["views"] = day_one(acc, cur)
         save(acc, state)                      # saved first: a failed write must not re-count or re-flip a tie
-    done = history + [{k: cur[k] for k in ("slug", "title", "spoken", "vote", "counts", "winner", "winner_text")}]
+    done = history + [{k: cur[k] for k in ("slug", "title", "spoken", "vote", "counts", "winner", "winner_text", "views")}
+                      | {"season": cur.get("season", 1), "premise": cur.get("premise", "Battery percentage"),
+                         "finale": cur.get("finale", False), "returns": cur.get("returns")}]
+    plan = plan_next(done)
     scripted = SCRIPTED / f"{cur['slug']}_{cur['winner']}.json"
-    ep = parse(scripted.read_text(encoding="utf-8")) if scripted.exists() else draft(done, ask)
+    ep = parse(scripted.read_text(encoding="utf-8")) if scripted.exists() else draft(done, ask, plan)
+    if scripted.exists():
+        plan = {"kind": "continue"}
     slug = f"ep{len(done) + 1:03d}_" + re.sub(r"[^a-z0-9]+", "_", ep["title"].lower()).strip("_")[:40]
-    state["current"] = prepare(acc, ep, slug, render)
+    new = plan["kind"] == "new"
+    state["current"] = prepare(acc, ep, slug, render) | {
+        "season": max(seasons(done)) + 1 if new else done[-1]["season"],
+        "premise": plan["premise"] if new else done[-1]["premise"],
+        "finale": plan["kind"] == "finale", "returns": {"b": plan["back"]} if plan.get("back") and not new else None}
     state["history"] = done
     save(acc, state)
-    say(f"[{acc.id}] {cur['winner'].upper()} won {cur['counts']['a']}-{cur['counts']['b']}. Next episode is ready")
+    say(f"[{acc.id}] {cur['winner'].upper()} won {cur['counts']['a']}-{cur['counts']['b']}. {cur['views']} views. Next: "
+        f"{ {'continue': 'the story goes on', 'finale': 'last one of this story', 'new': 'a new story'}[plan['kind']]}")
 
 
 if __name__ == "__main__":

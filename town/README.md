@@ -69,6 +69,12 @@ An account with `"content_type": "town"` runs itself (`series.py`), one step per
    editor pass picks one, punches it up, and refuses anything unfunny or unsafe for kids.
 4. Render it, ready for the next slot.
 
+**Stories.** One story is one town rule. Each episode's views are noted when its votes are counted, so all
+episodes are compared at the same age. A story ends after 8 episodes (15 if it is well above usual), or from
+episode 4 if its last two fall under 60% of usual. Its last episode asks "Which town next?", and a past hit is offered
+again. The writer is shown the most and least watched episodes once five have numbers. Under 100 usual views
+nothing is judged, because the differences are luck. The limits are at the top of `series.py`.
+
 There is no manual approval (owner's choice, 2026-12-27). `REVIEW_MODE` still stops all posting, and
 `"enabled": false` stops the channel. After three failed posts it stops by itself. Progress is in
 `<out_dir>/town_series.json`. If you posted the current episode by hand:
