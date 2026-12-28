@@ -18,7 +18,7 @@ for f in series.SCRIPTED.glob("*.json"):
     series.parse(f.read_text(encoding="utf-8"))
 assert len(list(series.SCRIPTED.glob("battery_percentage_[ab].json"))) == 2
 real = get_account("thisseriesexe")
-assert real.content_type == "town" and real.yt_enabled and real.ig_enabled and not real.tiktok
+assert real.content_type == "town" and real.yt_enabled and real.ig_enabled and real.enabled and not real.tiktok
 
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"

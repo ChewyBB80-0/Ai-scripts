@@ -161,7 +161,7 @@
   {
     "id": "thisseriesexe",
     "name": "Thisseriesexe",
-    "enabled": false,
+    "enabled": true,
     "handle": "@this_series.exe",
     "yt_enabled": true,
     "yt_token": "token_thisseriesexe.json",
