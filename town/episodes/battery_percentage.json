@@ -1,0 +1,19 @@
+{
+ "title": "In this town, your battery percentage floats over your head",
+ "caption": "My battery's at 2% and I made a terrible decision 🍌⚡ You pick what happens next.",
+ "fx": true,
+ "beats": [
+  {"say": "In this town, your battery percentage floats over your head.", "shot": "crowd",
+   "tags": [{"text": "2%", "color": "red"}, {"text": "61%", "color": "gold"}, {"text": "100%", "color": "green"}]},
+  {"say": "Hit five percent, you freeze. That jogger's been there since Monday.", "shot": "jogger", "sfx": "powerdown",
+   "tags": [{"text": "4%", "color": "red"}]},
+  {"say": "Chad's always at a hundred. He sprints to his mailbox.", "shot": "rivals", "tags": [{"text": "100%", "color": "green"}]},
+  {"say": "I'm at two. Yawning takes me an hour.", "shot": "shock", "tags": [{"text": "2%", "color": "red"}]},
+  {"say": "Then I ate a suspicious banana.", "shot": "fry", "sfx": "pop", "tags": [{"text": "2%", "color": "red"}]},
+  {"say": "Four thousand percent!", "shot": "overload", "sfx": "zap", "shake": true, "tags": [{"text": "4000%", "color": "gold"}]},
+  {"say": "I fried the whole town. Even Chad froze. Like a lawn flamingo.", "shot": "flamingo", "sfx": "boom", "shake": true,
+   "tags": [{"text": "1%", "color": "red"}]},
+  {"say": "Now I'm the town charger. And Chad? Suddenly very polite.", "shot": "plugged", "tags": [{"text": "4000%", "color": "gold"}]}
+ ],
+ "vote": {"ask": "What should I do next?", "a": "Unplug Chad", "b": "Eat banana number 2"}
+}

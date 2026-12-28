@@ -143,5 +143,24 @@
     "yt_daily_upload_limit": 15,
     "min_gap_hours": 1,
     "trend_enabled": false
+  },
+  {
+    "id": "thisseriesexe",
+    "name": "Thisseriesexe",
+    "enabled": false,
+    "handle": "@this_series.exe",
+    "yt_enabled": true,
+    "yt_token": "token_thisseriesexe.json",
+    "yt_channel_id": "UCf-WTPrVUKVThVG4fakR-eg",
+    "logo": "branding/logo_thisseriesexe.png",
+    "daily_target": 1,
+    "ig_enabled": true,
+    "tiktok": false,
+    "content_type": "town",
+    "yt_tags": ["shorts", "in this town", "animation", "comedy", "storytime", "you decide"],
+    "yt_hashtags": "#shorts #inthistown #animation #comedy #youdecide",
+    "ig_hashtags": "#inthistown #animation #comedy #storytime #youdecide",
+    "post_after_hour": 12,
+    "post_before_hour": 21
   }
 ]

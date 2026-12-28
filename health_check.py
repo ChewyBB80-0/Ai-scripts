@@ -233,6 +233,8 @@ def collect() -> list[str]:
         # first is checked -- the same blind spot that let the staleness alarm
         # watch one log while the other went dark.
         for acc in load_accounts():
+            if not acc.yt_enabled:
+                continue
             tok = paths(acc)["yt_token"]
             if not tok.exists():
                 problems.append(f"**{acc.name}: no YouTube token** ({tok.name}) "

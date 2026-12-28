@@ -32,7 +32,14 @@ SHOTS = {
     "calm":   (1, True,  (.5, .45, 1.05), (.5, .43, 1.12)),
     "win":    (1, True,  (.5, .45, 1.05), (.5, .43, 1.12)),
     "rivals": (1, False, (.5, .52, 1.05), (.5, .48, 1.22)),
+    "crowd":    (3, False, (.5, .5, 1.0),   (.5, .47, 1.1)),
+    "jogger":   (1, False, (.5, .5, 1.0),   (.46, .42, 1.2)),
+    "overload": (1, True,  (.5, .5, 1.12),  (.5, .47, 1.0)),
+    "flamingo": (1, False, (.5, .5, 1.0),   (.5, .46, 1.16)),
+    "plugged":  (1, True,  (.5, .5, 1.12),  (.5, .5, 1.0)),
 }
+CLIPS = {"crowd": 48}                           # real movement: this many frames, spread over the beat
+SFX = ("zap", "boom", "powerdown", "pop")
 
 
 def check(ep):
@@ -47,12 +54,32 @@ def check(ep):
             raise ValueError(f"beat {n}: 'say' is empty")
         if b.get("shot") not in SHOTS:
             raise ValueError(f"beat {n}: 'shot' must be one of {', '.join(SHOTS)}")
+        if b.get("sfx") and b["sfx"] not in SFX:
+            raise ValueError(f"beat {n}: 'sfx' must be one of {', '.join(SFX)}")
         tags = b.get("tags", [])
         if len(tags) != SHOTS[b["shot"]][0]:
             raise ValueError(f"beat {n}: shot '{b['shot']}' needs {SHOTS[b['shot']][0]} tag(s)")
         for t in tags + ([b["flip"]] if b.get("flip") else []):
             if not 0 < len(str(t.get("text", ""))) <= 14 or t.get("color") not in COLORS:
                 raise ValueError(f"beat {n}: each tag needs 'text' (1-14 characters) and 'color' ({', '.join(COLORS)})")
+    vote = ep.get("vote")
+    if vote:
+        for key in ("a", "b"):
+            if not isinstance(vote.get(key), str) or not 0 < len(vote[key].strip()) <= 24:
+                raise ValueError(f"vote: '{key}' must be 1-24 characters")
+
+
+def vote_beats(ep):
+    """The closing popup as extra beats: the question, option A, option B, then the call to comment."""
+    v = ep.get("vote")
+    if not v:
+        return []
+    last = ep["beats"][-1]
+    sign = last.get("flip") or last["tags"][0]
+    lines = [(v.get("ask", "What should I do next?"), ""), (f"A. {v['a']}.", "a"), (f"Or B. {v['b']}.", "b"),
+             ("Comment A, or B!", "ab")]
+    return [{"say": say_, "shot": "calm", "tags": [{"text": sign["text"], "color": sign["color"]}], "vote": on}
+            for say_, on in lines]
 
 
 def load_voice():
@@ -76,6 +103,37 @@ def say(k, mix, text, tmp):
     f, sr = sf.read(tmp / "f.wav", dtype="float32")
     loud = np.flatnonzero(np.abs(f) > 0.012)
     return f[max(0, loud[0] - 400):loud[-1] + 1200], sr
+
+
+@lru_cache(maxsize=None)
+def effect(kind, sr):
+    """Small synthesised sound effects, so there is nothing to license or download."""
+    rng = np.random.default_rng(7)
+
+    def env(sec):
+        return np.arange(int(sr*sec)) / sr
+
+    def noise(n, smooth):                       # low-passed noise; larger smooth = darker
+        w = np.convolve(rng.standard_normal(n + smooth), np.ones(smooth)/smooth, "valid")[:n]
+        return w / (np.abs(w).max() + 1e-9)
+
+    if kind == "whoosh":
+        x = env(0.26)
+        out = noise(len(x), 9) * np.sin(np.pi*x/0.26)**2 * 0.11
+    elif kind == "pop":
+        x = env(0.12)
+        out = np.sin(2*np.pi*(420*x + 1900*x*x)) * np.exp(-x*34) * 0.3
+    elif kind == "zap":
+        x = env(0.6)
+        buzz = np.sign(np.sin(2*np.pi*110*x)) * (rng.random(len(x)//300 + 1) > .35).repeat(300)[:len(x)]
+        out = (buzz*0.5 + noise(len(x), 3)*0.5) * np.exp(-x*5) * 0.2
+    elif kind == "boom":
+        x = env(1.1)
+        out = np.sin(2*np.pi*(42*x + 9*(1 - np.exp(-x*9)))) * np.exp(-x*4.2) * 0.42 + noise(len(x), 60) * np.exp(-x*6) * 0.25
+    else:                                       # powerdown: a pitch sliding to nothing
+        x = env(0.9)
+        out = np.sin(2*np.pi*np.cumsum(620*np.exp(-x*3.4))/sr) * (1 - x/0.9) * 0.2
+    return out.astype("float32")
 
 
 def chunks_of(beat):
@@ -136,14 +194,66 @@ def caption(chunk, active):
     return a[..., :3].astype(np.uint16), a[..., 3:].astype(np.uint16)
 
 
+@lru_cache(maxsize=None)
+def popup(ask, a, b, on):
+    """The "which one next?" error window. on = the button under the cursor ("a", "b" or "")."""
+    s, w, h = 2, 900, 500                       # drawn at 2x, then shrunk
+    im = Image.new("RGBA", (w*s, h*s))
+    d = ImageDraw.Draw(im)
+    ink = (18, 18, 26)
+
+    def box(x0, y0, x1, y1, r, fill, edge=0):
+        d.rounded_rectangle((x0*s, y0*s, x1*s, y1*s), r*s, fill=fill, outline=ink if edge else None, width=edge*s)
+
+    def label(x, y, text, size, room, fill, anchor):
+        while size > 8 and ImageFont.truetype(FONT, size*s).getlength(text) > room*s:
+            size -= 2
+        d.text((x*s, y*s), text, font=ImageFont.truetype(FONT, size*s), anchor=anchor, fill=fill)
+
+    box(16, 18, 896, 496, 24, (0, 0, 0, 150))
+    box(4, 4, 880, 480, 24, (236, 238, 246), 9)
+    box(12, 12, 872, 92, 16, (58, 92, 240))
+    d.rectangle((8*s, 84*s, 876*s, 93*s), fill=ink)
+    label(36, 51, "this_series.exe", 40, 600, "white", "lm")
+    box(800, 24, 860, 80, 12, (255, 70, 70), 5)
+    for k in (1, -1):
+        d.line((816*s, (52 - 14*k)*s, 844*s, (52 + 14*k)*s), fill="white", width=9*s)
+    label(442, 140, ask.upper(), 50, 800, ink, "mm")
+    for key, text, y in (("a", a, 186), ("b", b, 330)):
+        hot = key == on
+        box(36, y, 848, y + 124, 20, COLORS["gold"] if hot else (255, 255, 255), 8)
+        box(54, y + 18, 142, y + 106, 14, ink)
+        label(98, y + 62, key.upper(), 64, 80, COLORS["gold"] if hot else (255, 255, 255), "mm")
+        label(166, y + 62, text.upper(), 56, 590, ink, "lm")
+        if hot:
+            pts = [(766 + px*4.6, y + 52 + py*4.6) for px, py in
+                   ((0, 0), (0, 16), (4, 12.6), (6.6, 18.6), (9.4, 17.4), (6.8, 11.6), (12, 11.6))]
+            pts = [(px*s, py*s) for px, py in pts]
+            d.polygon(pts, fill="white")
+            d.line(pts + pts[:2], fill=ink, width=5*s, joint="curve")
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def paste_popup(img, card, age):
+    """Pop the window in with a small overshoot, below his face and above the app's own buttons."""
+    k = 1.0 if age > 0.24 else max(0.05, 1.08 * (age / 0.16)) if age < 0.16 else 1.08 - 0.08 * (age - 0.16) / 0.08
+    c = card if k == 1.0 else card.resize((round(card.width*k), round(card.height*k)), Image.BILINEAR)
+    im = Image.fromarray(img)
+    im.paste(c, ((W - c.width)//2, 1330 - c.height//2), c)
+    return np.array(im)
+
+
 def build(ep, out, tmp):
     check(ep)
-    beats = ep["beats"]
+    vote = ep.get("vote")
+    beats = ep["beats"] + vote_beats(ep)
     k, mix = load_voice()
     audio, times, words, flips, t = [], [], [], {}, 0.0
     for i, b in enumerate(beats):
         a, sr = say(k, mix, b["say"], tmp)
-        tail = 0.9 if i == len(beats) - 1 else 0.07
+        tail = 0.07 if i < len(beats) - 1 else 1.4 if vote else 0.9
+        if vote and i == len(ep["beats"]) - 1:
+            tail = 0.7                          # let the punchline land before the popup
         a = np.concatenate([a, np.zeros(int(sr*tail), "float32")])
         spoken = len(a)/sr - tail - 0.05
         times.append((t, t + len(a)/sr))
@@ -155,7 +265,8 @@ def build(ep, out, tmp):
                 d = spoken * (len(w) + 1) / total
                 mine.append((at, at + d, tuple(c), j))
                 at += d
-        words += mine
+        if "vote" not in b:                     # the popup carries its own text
+            words += mine
         if b.get("flip"):
             at_word = re.sub(r"\W", "", str(b["flip"].get("at", ""))).upper()
             flips[i] = next((w[0] for w in mine if re.sub(r"\W", "", w[2][w[3]]) == at_word), mine[-1][0])
@@ -164,13 +275,20 @@ def build(ep, out, tmp):
     voice = np.concatenate(audio)
     x = np.arange(int(sr*0.5)) / sr
     ding = ((np.sin(2*np.pi*1319*x) + np.sin(2*np.pi*1976*x)) * np.exp(-x*9) * 0.16).astype("float32")
-    for at in flips.values():
+    asked = times[len(ep["beats"])][0] if vote else None      # when the popup opens
+    for at in list(flips.values()) + ([asked] if vote else []):
         i0 = int(at*sr)
         voice[i0:i0 + len(ding)] += ding[:len(voice) - i0]
+    speech = voice.copy()                       # the mouth follows the voice, not the effects
+    cues = [("whoosh", a) for a, _ in times[1:len(ep["beats"])]] if ep.get("fx") else []
+    cues += [(b["sfx"], flips.get(i, times[i][0])) for i, b in enumerate(beats) if b.get("sfx")]
+    for kind, at in cues:
+        fx, i0 = effect(kind, sr), int(at*sr)
+        voice[i0:i0 + len(fx)] += fx[:len(voice) - i0]
     sf.write(tmp / "voice.wav", voice, sr)
 
     hop = sr // FPS
-    level = np.array([np.sqrt(np.mean(voice[n*hop:(n+1)*hop]**2) + 1e-12) for n in range(int(t*FPS))])
+    level = np.array([np.sqrt(np.mean(speech[n*hop:(n+1)*hop]**2) + 1e-12) for n in range(int(t*FPS))])
     talk = level > np.percentile(level, 90) * 0.28
 
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -190,7 +308,9 @@ def build(ep, out, tmp):
         tags = [(str(tg["text"]), tg["color"]) for tg in b["tags"]]
         if flipped:
             tags[0] = (str(b["flip"]["text"]), b["flip"]["color"])
-        if shot == "rivals":
+        if shot in CLIPS:
+            name = f"{shot}_{min(CLIPS[shot] - 1, int((now - start)/(end - start)*CLIPS[shot])):02d}"
+        elif shot == "rivals":
             name = "rivals_a" if int((now - start) / 0.28) % 2 == 0 else "rivals_b"
         else:
             mouth = "open" if has_mouth and talk[n] and (n // 3) % 2 == 0 else "closed"
@@ -204,15 +324,25 @@ def build(ep, out, tmp):
         if b.get("zoom") == "tag":              # tight on the first sign
             x0_, y0_, x1_, y1_ = rects[0]
             cx, cy, z = (x0_ + x1_)/2/W, (y0_ + y1_)/2/H + .06, 1.55 + .2*u
+        if "vote" in b:                         # hold still, with his face above the window
+            cx, cy, z = .5, 1, 1.15
         if flipped:
             z += 0.22 * max(0, 1 - (now - flips[i]) / 0.25)
+        hit = flips.get(i, start)
+        if b.get("shake") and now >= hit:       # hard at first, settling to a rumble
+            amp = 0.02*np.exp(-(now - hit)*2.2) + 0.0025
+            z = max(z, 1.07)
+            cx, cy = cx + amp*np.sin(n*2.4), cy + amp*0.6*np.sin(n*3.1 + 1)
         x0 = min(max(cx*W - W/z/2, 0), W - W/z)
         y0 = min(max(cy*H - H/z/2, 0), H - H/z)
         img = cv2.warpAffine(frame, np.float32([[z, 0, -x0*z], [0, z, -y0*z]]), (W, H),
                              flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        if flipped and now - flips[i] < 0.1:
+        if (flipped and now - flips[i] < 0.1) or (b.get("shake") and 0 <= now - hit < 0.07):
             img = cv2.addWeighted(img, 0.6, np.full_like(img, 255), 0.4, 0)
-        word = next((w for w in reversed(words) if w[0] <= now), None)
+        if "vote" in b:
+            on = "ab"[int((now - start) / 0.4) % 2] if b["vote"] == "ab" else b["vote"]
+            img = paste_popup(img, popup(vote.get("ask", "What next?"), vote["a"], vote["b"], on), now - asked)
+        word = None if "vote" in b else next((w for w in reversed(words) if w[0] <= now), None)
         if word and now < word[1] + 0.35:
             rgb, al = caption(word[2], word[3])
             band = img[1420:1640]

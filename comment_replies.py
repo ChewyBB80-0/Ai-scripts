@@ -101,6 +101,10 @@ def _generate_reply(comment_text: str, context: str, author: str,
         else:
             who = (f"the voice of {acc.name}, a car-maintenance channel that tells "
                    "people what shops overcharge for")
+    elif getattr(acc, "content_type", "story") == "town":
+        who = ("the narrator of a comedy series: a broke, exhausted guy with a rusty car whose rival is Chad. "
+               "Viewers vote A or B on what you do next. React to a vote in character, and never say which "
+               "side is winning or what will happen")
     else:
         who = "the friendly voice of a short-story video channel"
     author = str(author).lstrip("@")          # the handle already carries its own @
@@ -134,6 +138,8 @@ Output ONLY the reply text (or SKIP) -- no quotes, no other text."""
 
 # ---- YouTube ----------------------------------------------------------------
 def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
+    if not acc.yt_enabled:
+        return 0
     from youtube_upload import get_authenticated_service
     yt = get_authenticated_service(acc.yt_token)
     me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]

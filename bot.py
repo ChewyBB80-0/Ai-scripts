@@ -377,7 +377,8 @@ def _post_video(path: str | Path, title: str, acc: Account,
             # but it does in search, the channel grid and suggested -- which is
             # what makes the channel read as one series instead of 22 random
             # frames. Never allowed to fail the upload.
-            if getattr(config, "AUTO_THUMBNAIL", True):
+            # The town reels open on their own signs; the story-style card would hide them.
+            if getattr(config, "AUTO_THUMBNAIL", True) and acc.content_type != "town":
                 try:
                     import thumbnail
                     from rethumb import _theme_of, _short_text
@@ -851,26 +852,29 @@ def _run_dialogue(acc: Account, topic_hint: str = "", force: bool = False,
     print(f"[{acc.id}] posted to: {sorted(did) or 'NOTHING'}")
 
 
-def _run_town(acc: Account):
-    """Render the next unrendered "In This Town" episode for review.
+def _run_town(acc: Account, force: bool = False):
+    """One step of the "In This Town" series (see town/series.py).
 
-    Render only: never posts, whatever REVIEW_MODE says. See town/README.md.
+    Posts by itself, one episode per vote. Never posts while
+    REVIEW_MODE is on. YouTube is skipped until the channel has one.
     """
     try:
         import sys
         sys.path.insert(0, str(Path(__file__).parent / "town"))
-        import make
-        review = Path(acc.out_dir) / "pending_review"
-        used = _yt_posted() | _ig_posted()
-        for episode in sorted((Path(__file__).parent / "town" / "episodes").glob("*.json")):
-            stem = f"town_{episode.stem}"
-            if stem not in used and not (review / f"{stem}.mp4").exists():
-                make.render(episode, review / f"{stem}.mp4")
-                return None
-        print(f"[{acc.id}] every town episode is already rendered -- add one to town/episodes/")
+        import series
+        from ffmpeg_setup import ensure_ffmpeg
+        ensure_ffmpeg()
+        platforms = {"instagram"} | ({"youtube"} if acc.yt_enabled else set())
+
+        def post(video, title):
+            return _post_video(video, title, acc=acc, platforms=platforms,
+                               lead="Comment A or B. The winner happens next episode.")
+
+        series.step(acc, post=None if config.REVIEW_MODE else post,
+                    slot_open=force or not _too_soon(acc))
     except Exception as e:
-        log_error(f"Town render failed for {acc.id}: {e}")
-    return None
+        log_error(f"Town series failed for {acc.id}: {e}")
+        print(f"[{acc.id}] town series failed, logged to errors.log: {e}")
 
 
 def run_once(background_dir: str | None = None, topic_hint: str = "",
@@ -909,7 +913,7 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
         return _run_dialogue(acc, topic_hint=topic_hint, force=force,
                              platforms=platforms)
     if acc.content_type == "town":
-        return _run_town(acc)
+        return _run_town(acc, force=force)
     if acc.content_type == "anime":
         # Rendered and posted by anime_auto_poster.py on its own schedule.
         print(f"[{acc.id}] anime content_type is handled by "

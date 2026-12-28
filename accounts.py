@@ -50,6 +50,9 @@ class Account:
     # compete with each other for the same audience and waste the second slot.
     min_gap_hours: float = 0
     ig_enabled: bool = True
+    # False = this channel has no YouTube yet. Without it, anything that opens
+    # the YouTube client tries a browser sign-in, which hangs a headless box.
+    yt_enabled: bool = True
     # Which channel the TikTok developer app belongs to. Exactly one
     # account should have this: the app's name, website, icon and redirect
     # URI are all tied to a single channel, so "connected to TikTok" is a

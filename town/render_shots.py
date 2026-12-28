@@ -1,7 +1,7 @@
 """One-time render of the shot library.  Only needed to add or change a SHOT, never per episode.
 
     pip install bpy        (Blender as a Python module)
-    python town/render_shots.py [--force]
+    python town/render_shots.py [--force] [--only crowd,plugged]
 
 Writes town/shots/<name>.jpg and town/shots/shots.json (where each price tag sits on screen).
 Tags are rendered blank; make.py draws the text and colour per episode.
@@ -170,14 +170,17 @@ U = 0.3  # one stud
 def block(size, m, loc, parent, rot=(0,0,0), bevel=0.012):
     return box(size, m, loc, parent, bevel, rot)
 
-def r6(loc, rz, shirt, pants, hair, mood="shock", arms=(0, 0), look=0, shades=False, mouth=None, fry=False):
-    """R6 proportions: head 1.25, torso 2x2x1, limbs 1x2x1 studs. arms = raise angle per side."""
+def r6(loc, rz, shirt, pants, hair, mood="shock", arms=(0, 0), look=0, shades=False, mouth=None, fry=False,
+       legs=(0, 0), swing=(0, 0), splay=0, hair_up=1.0):
+    """R6 proportions: head 1.25, torso 2x2x1, limbs 1x2x1 studs. arms = raise angle per side,
+    swing / legs = forward angle per arm / leg, splay = legs apart, hair_up stretches the hair."""
     g = empty(loc, rz)
     skin, sh, pn = mat("f2c14e", 0.75), mat(shirt, 0.8), mat(pants, 0.8)
     ink, white, hm = mat("141414", 0.5), mat("ffffff", 0.5), mat(hair, 0.8)
-    for s, a in zip((-1, 1), arms):
-        block((U, U, 2*U), pn, (s*U/2, 0, U), g)
-        pivot = empty((s*1.5*U, 0, 3.75*U), 0, g); pivot.rotation_euler.y = math.radians(-s*a)
+    for s, a, sw, lg in zip((-1, 1), arms, swing, legs):
+        hip = empty((s*U/2, 0, 2*U), 0, g); hip.rotation_euler = (math.radians(-lg), math.radians(-s*splay), 0)
+        block((U, U, 2*U), pn, (0, 0, -U), hip)
+        pivot = empty((s*1.5*U, 0, 3.75*U), 0, g); pivot.rotation_euler = (math.radians(-sw), math.radians(-s*a), 0)
         block((U, U, 2*U), sh, (0, 0, -0.75*U), pivot)
         block((U*1.01, U*1.01, U*0.5), skin, (0, 0, -1.55*U), pivot)
     block((2*U, U, 2*U), sh, (0, 0, 3*U), g)
@@ -209,7 +212,8 @@ def r6(loc, rz, shirt, pants, hair, mood="shock", arms=(0, 0), look=0, shades=Fa
     for i in range(5):
         x = -0.52 + i*0.26
         block((0.25*U, 0.3*U, random.uniform(0.2, 0.42)*U), hm, (x*U, -0.55*U, 0.66*U), h)
-        block((0.25*U, 0.5*U, random.uniform(0.3, 0.55)*U), hm, (x*U, 0.05*U, 0.92*U), h)
+        tall = random.uniform(0.3, 0.55)*hair_up
+        block((0.25*U, 0.5*U, tall*U), hm, (x*U, 0.05*U, (0.92 + (tall - tall/hair_up)/2)*U), h)
     return g
 
 def voxel_tree(x, y):
@@ -237,12 +241,40 @@ def sky_and_lights():
     bg.inputs["Color"].default_value = (0.24, 0.5, 0.9, 1); bg.inputs["Strength"].default_value = 0.9
     l = bpy.data.lights.new("s", "SUN"); l.energy = 3.4; l.color = (1, 0.93, 0.8); l.angle = 0.03
     o = link(bpy.data.objects.new("s", l)); o.rotation_euler = (math.radians(46), math.radians(34), 0)
-sky_and_lights()
+    return bg, l
+SKY, SUN = sky_and_lights()
+
+# name -> (sky colour, sky strength, sun strength, sun colour)
+LIGHTS = {"day": ((0.24, 0.5, 0.9), 0.9, 3.4, (1, 0.93, 0.8)),
+          "blackout": ((0.05, 0.07, 0.2), 1.0, 1.9, (0.55, 0.68, 1)),
+          "overload": ((0.13, 0.04, 0.3), 1.0, 2.0, (1, 0.85, 0.7)),
+          "sunset": ((0.95, 0.42, 0.24), 0.8, 2.6, (1, 0.8, 0.6))}
+
+def light(name):
+    sky, strength, sun, colour = LIGHTS[name]
+    SKY.inputs["Color"].default_value = sky + (1,); SKY.inputs["Strength"].default_value = strength
+    SUN.energy = sun; SUN.color = colour
 cam = bpy.data.cameras.new("c"); cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36
 c = link(bpy.data.objects.new("c", cam)); scene.camera = c
 r = scene.render
-r.engine = "CYCLES"; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = 100
-scene.cycles.samples = 10; scene.cycles.use_denoising = True; scene.cycles.max_bounces = 3
+def use_gpu():
+    """Render on the graphics card when there is one."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA", "HIP", "METAL"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.get_devices()
+        found = [d for d in prefs.devices if d.type == kind]
+        for d in prefs.devices:
+            d.use = d.type == kind
+        if found:
+            scene.cycles.device = "GPU"
+            return
+
+r.engine = "CYCLES"; use_gpu(); r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = 100
+scene.cycles.samples = 10; scene.cycles.use_denoising = True; scene.cycles.denoising_use_gpu = scene.cycles.device == "GPU"; scene.cycles.max_bounces = 3
 scene.view_settings.view_transform = "Standard"; scene.view_settings.exposure = -0.1
 r.image_settings.file_format = "JPEG"; r.image_settings.quality = 92
 
@@ -283,13 +315,91 @@ for k, a in (("a", (12,100)), ("b", (12,125))):
     SHOTS[f"rivals_{k}"] = (lambda k=k, a=a: [chad((1.95,1.0,0), -4, arms=a, look=-4), brad((2.8,1.5,0), -14, arms=(140 if k == "a" else 160, 12))],
         [(1.3, (2.3,1.7,2.45), 1.0)], ((2.55,-3.9,1.05), (2.32,1.2,1.55), 46))
 
+# ---------------------------------------------------------------- story shots (walking, disaster, aftermath)
+def jogger(loc, rz=0, **k):
+    return r6(loc, rz, "2f7de1", "1d2433", "b5532a", **k)
+def granny(loc, rz=0, **k):
+    return r6(loc, rz, "d67bb0", "6b5a86", "e4e4ea", mood="smug", **k)
+def worker(loc, rz=0, **k):
+    return r6(loc, rz, "2f9e6b", "3a3f4a", "24190f", **k)
+
+STREET = -8.0      # a stretch of road away from the parked cars
+def crosswalk(x):
+    for i in range(6):
+        box((0.42, 3.0, 0.012), mat("e9e9e4", 0.8), (x - 2.1 + i*0.84, -0.4, 0.008), bevel=0)
+
+def pigeon(loc):
+    g = empty(loc, -25)
+    block((0.16, 0.24, 0.14), mat("8f96a3", 0.8), (0, 0, 0.1), g); block((0.1, 0.1, 0.12), mat("5f7f86", 0.7), (0, -0.12, 0.22), g)
+    block((0.04, 0.07, 0.03), mat("e79a2c", 0.6), (0, -0.19, 0.22), g, bevel=0); block((0.12, 0.16, 0.04), mat("6d7480", 0.8), (0, 0.17, 0.12), g)
+
+def cable(a, b, sag=0.5, colour="15161a"):
+    a, b = Vector(a), Vector(b); pts = []
+    for i in range(13):
+        t = i/12; p = a.lerp(b, t); p.z = max(0.04, p.z - sag*4*t*(1 - t)); pts.append(p)
+    for p, q in zip(pts, pts[1:]):
+        rod(p, q, 0.028, mat(colour, 0.5), n=10)
+
+def bolt(a, b, seed, n=6, r=0.022):
+    rnd = random.Random(seed); a, b = Vector(a), Vector(b)
+    pts = [a] + [a.lerp(b, i/n) + Vector((rnd.uniform(-.16, .16), rnd.uniform(-.1, .1), rnd.uniform(-.16, .16))) for i in range(1, n)] + [b]
+    for p, q in zip(pts, pts[1:]):
+        rod(p, q, r, mat("fff06a", 0.4, emit=2.2), n=8)
+
+def stride(t, steps, angle=34):
+    a = angle*math.sin(2*math.pi*steps*t)
+    return {"legs": (a, -a), "swing": (-a, a)}
+
+def over(x, y, width=0.76):       # a sign carried above someone's head
+    return (width, (x, y, 2.26), 0.12)
+
+CROWD = 48         # frames in the walking shot; make.py spreads them over the spoken line
+def crowd(t):
+    hx, hy, gx, gy = STREET - 0.72, -1.4 - 0.5*t, STREET + 0.14, 1.3 - 1.1*t
+    cx, cy = STREET + 1.02, 7.0 - 7.9*t
+    def people():
+        crosswalk(STREET)
+        hero((hx, hy, 0), 4, arms=(6, 6), mouth="closed", **stride(t, 1.5, 16))
+        granny((gx, gy, 0), 0, arms=(6, 6), **stride(t, 3, 26))
+        chad((cx, cy, 0), 0, arms=(4, 4), **stride(t, 6, 52))
+    return (people, [over(hx, hy), over(gx, gy), over(cx, cy)], ((STREET, -7.1 - 0.3*t, 1.75), (STREET + 0.03, 0.5, 1.45), 42), "day")
+for i in range(CROWD):
+    SHOTS[f"crowd_{i:02d}"] = crowd(i/(CROWD - 1))
+
+def frozen_jogger():
+    crosswalk(STREET); jogger((STREET, -1.2, 0), -14, arms=(10, 10), legs=(62, -12), swing=(-60, 62)); pigeon((STREET - 0.02, -1.24, 1.68))
+SHOTS["jogger_closed"] = (frozen_jogger, [(1.15, (STREET - 0.1, 0.9, 2.75), 1.2)], ((STREET + 0.35, -5.4, 1.45), (STREET, 0.0, 1.45), 50), "day")
+
+for m in MOUTHS:
+    def overload(m=m):
+        hero((-0.2, -1.9, 0.5), 4, arms=(128, 128), splay=24, hair_up=2.7, mouth=m)
+        for j, (a, b) in enumerate([((-0.75, -1.9, 2.1), (-1.5, -1.2, 3.0)), ((0.35, -1.9, 2.1), (1.25, -1.2, 2.9)), ((-0.5, -1.9, 0.7), (-1.5, -1.5, 0.05)),
+                                    ((0.15, -1.9, 0.7), (1.2, -1.5, 0.05)), ((-0.6, -2.0, 1.5), (-1.45, -1.8, 1.55)), ((0.25, -2.0, 1.5), (1.15, -1.8, 1.35))]):
+            bolt(a, b, j + (50 if m == "open" else 0))
+    SHOTS[f"overload_{m}"] = (overload, [(1.6, (-0.1, 0.6, 3.95), 1.6)], ((0.1, -6.3, 1.35), (-0.1, 0.0, 2.05), 41), "overload")
+
+    def plugged(m=m):
+        hero((-0.3, -1.9, 0), 2, arms=(38, 38), hair_up=1.9, mouth=m)
+        chad((0.86, -1.45, 0), -22, arms=(12, 14)); granny((-1.3, -0.7, 0), 20, arms=(10, 12)); worker((1.5, 0.3, 0), -26, arms=(12, 12))
+        cable((-0.02, -2.06, 1.0), (0.6, -1.66, 0.95), 0.42, "d3142d"); cable((-0.58, -2.06, 1.0), (-1.1, -0.85, 0.9), 0.4, "2f7de1")
+        cable((0.0, -1.9, 0.82), (1.3, 0.12, 0.85), 0.45, "46c42a")
+    SHOTS[f"plugged_{m}"] = (plugged, [(1.35, (-0.35, 0.7, 2.75), 0.9)], ((0.1, -6.6, 1.75), (-0.02, 0.0, 1.5), 43), "sunset")
+
+def flamingo():
+    chad((STREET - 0.05, -1.7, 0), -58, arms=(78, 78), legs=(0, -84), look=40)
+    jogger((STREET - 1.35, 0.9, 0), 24, arms=(8, 8), legs=(48, -20), swing=(-48, 48)); granny((STREET + 1.5, 1.3, 0), -18, arms=(150, 12), legs=(-28, 26))
+    worker((STREET - 0.35, 3.2, 0), 8, arms=(30, 110), legs=(34, -20))
+SHOTS["flamingo_closed"] = (flamingo, [(1.15, (STREET + 0.05, 0.4, 2.7), 1.1)], ((STREET - 0.1, -6.0, 1.45), (STREET, 0.0, 1.45), 48), "blackout")
+
 def family(o):
     for ch in o.children: yield from family(ch)
     yield o
 
 OUT.mkdir(exist_ok=True)
 meta = {}
-for name, (people, tags, camera) in SHOTS.items():
+only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
+for name, (people, tags, camera, *mood) in SHOTS.items():
+    light(mood[0] if mood else "day")
     before = set(scene.collection.objects)
     random.seed(7)     # same hair in every pose, so only the intended thing changes
     people()
@@ -302,7 +412,8 @@ for name, (people, tags, camera) in SHOTS.items():
         xs, ys = [u.x*1080 for u in uv], [(1-u.y)*1920 for u in uv]
         meta[name].append([round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))])
     r.filepath = str(OUT / f"{name}.jpg")
-    if "--force" in sys.argv or not Path(r.filepath).exists():
+    wanted = only is None or name in only or name.rsplit("_", 1)[0] in only
+    if wanted and ("--force" in sys.argv or not Path(r.filepath).exists()):
         bpy.ops.render.render(write_still=True)
     for o in [o for o in scene.collection.objects if o not in before and o.parent is None]:
         for x in list(family(o)): bpy.data.objects.remove(x)

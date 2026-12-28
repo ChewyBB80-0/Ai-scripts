@@ -175,6 +175,8 @@ def gaps(days: int | None = None, check_deleted: bool = True) -> list[tuple[str,
             missing = "youtube"
         if not missing:
             continue
+        if missing == "youtube" and ACCOUNT is not None and not ACCOUNT.yt_enabled:
+            continue          # this channel has no YouTube to be missing from
         began = start.get(missing)
         if began and c["when"] < began:
             continue          # platform didn't exist yet -- not a real gap

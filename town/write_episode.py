@@ -15,17 +15,21 @@ EPISODES = Path(__file__).resolve().parent / "episodes"
 
 def prompt(topic):
     used = [json.loads(p.read_text(encoding="utf-8"))["title"] for p in sorted(EPISODES.glob("*.json"))]
-    example = (EPISODES / "french_fry.json").read_text(encoding="utf-8")
+    example = (EPISODES / "battery_percentage.json").read_text(encoding="utf-8")
     shots = ", ".join(f"{name} ({v[0]} tags)" for name, v in SHOTS.items())
     return (
         'Write one short comedy video in the "In This Town" format: in this town, everyone has something '
         "floating over their head, the narrator's is embarrassingly bad, a rival brags, a tiny silly event "
-        "changes the narrator's sign. 5 or 6 beats, about 30 words in total. The first beat starts with "
-        '"In this town". No real people or brands. Keep it clean.\n'
+        "changes the narrator's sign and goes badly wrong for the town, then a twist. 7 or 8 beats, 60 to 80 words "
+        'in total. The first beat starts with "In this town". No real people or brands. Keep it clean.\n'
         f"Allowed shots: {shots}. 'fry' shows the narrator holding up a yellow stick-shaped object, so use it "
-        "only for a french fry or similar. 'rivals' shows two smug neighbours. 'win' shows arms raised.\n"
-        f"Tag colours: {', '.join(COLORS)}. Tag text is 1 to 14 characters. The last beat has a 'flip' whose "
-        "'at' is a word spoken in that beat.\n"
+        "only for a french fry or similar. 'rivals' shows two smug neighbours. 'win' shows arms raised. "
+        "'crowd' is people walking. 'jogger' is a man frozen mid-step. 'overload' is the narrator exploding with "
+        "lightning. 'flamingo' is Chad frozen in the dark. 'plugged' is neighbours cabled to the narrator.\n"
+        f"Tag colours: {', '.join(COLORS)}. Tag text is 1 to 14 characters. A one-tag beat may have a 'flip': "
+        "its sign changes when the word 'at' is spoken in that beat.\n"
+        "End with a 'vote': two silly, harmless things the narrator could do next, 1 to 24 characters each. "
+        "Viewers comment A or B and the winner starts the next episode.\n"
         f"Do not repeat these titles: {used}\nTopic: {topic or 'your choice'}\n"
         f"Reply with JSON only, same structure as this example but a new idea:\n{example}"
     )
@@ -35,8 +39,10 @@ def main(topic=""):
     host = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
     if not host.startswith("http"):
         host = "http://" + host
+    host = host.replace("//0.0.0.0", "//127.0.0.1")     # 0.0.0.0 is a listen address, not one to call
     body = {"model": os.environ.get("TOWN_OLLAMA_MODEL", "llama3.1:8b"), "prompt": prompt(topic),
-            "format": "json", "stream": False}
+            "format": "json", "stream": False, "think": False,
+            "options": {"num_ctx": 8192}}      # the default context can spill off the GPU and time out
     req = urllib.request.Request(host.rstrip("/") + "/api/generate", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as r:

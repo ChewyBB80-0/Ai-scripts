@@ -56,8 +56,9 @@ or `output/post_log.csv` directly is reading the FIRST channel only — those ar
 
 A third format, added 2026-12-27: blocky-avatar "In this town..." reels from a pre-rendered shot
 library, with a free local voice (Kokoro: half `am_fenrir`, half `af_heart`, pitched 1.45x -- the
-owner picked it by ear). `content_type: "town"` renders for review only and never posts. No account
-uses it yet. Details in `town/README.md`.
+owner picked it by ear). `content_type: "town"` runs a self-writing series: it posts, counts A/B comment
+votes, then writes and posts the next episode (`town/series.py`). Account: `thisseriesexe`. Details in
+`town/README.md`.
 
 ## Your job when this runs on a schedule
 

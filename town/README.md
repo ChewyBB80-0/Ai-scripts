@@ -30,23 +30,55 @@ Output goes to `output/pending_review/`. The first run downloads the free Kokoro
 | calm | narrator standing by the car | 1 |
 | win | narrator, arms raised (holds `calm` until the flip) | 1 |
 | rivals | the two smug neighbours | 1 |
+| crowd | narrator, granny and Chad walking over a crossing (real movement) | 3 (narrator, granny, Chad) |
+| jogger | a jogger frozen mid-step with a pigeon on his head | 1 |
+| overload | narrator floating, hair up, lightning, purple sky | 1 |
+| flamingo | Chad frozen on one leg in a blackout | 1 |
+| plugged | narrator with Chad and the neighbours cabled to him, sunset | 1 |
 
 Colours: red, green, gold, white. `zoom: "tag"` pushes in on the first sign. `flip` changes the
 first sign when that word is spoken.
+
+## Effects
+
+`"fx": true` next to `beats` adds a whoosh on every cut. On a beat, `"sfx"` is one of `zap`, `boom`,
+`powerdown`, `pop`, and `"shake": true` shakes the camera with a flash. All sounds are generated, so
+there is nothing to license.
+
+## Let viewers pick what happens next
+
+    "vote": {"ask": "What should I do next?", "a": "Eat 97 more bananas", "b": "Steal Chad's charger"}
+
+Add this next to `beats` and the episode ends on a popup window with two buttons. The narrator reads
+both and asks for a comment. Options are 1-24 characters. Start the next episode with the winner.
 
 ## Write episodes with a local model
 
     python town/write_episode.py "gym strength"      # needs Ollama running
 
-Not yet tried against a real model. Read the result before rendering.
+Works with `TOWN_OLLAMA_MODEL=qwen3.5:9b` (about 30 seconds). The jokes need a human pass, so read the
+result before rendering.
 
 ## As a channel
 
-Add an account with `"content_type": "town"` to `accounts.json`. `bot.py` then renders the next
-episode that has no video yet into that account's `out_dir/pending_review/` and stops. It does not
-post, even with `REVIEW_MODE = False`.
+An account with `"content_type": "town"` runs itself (`series.py`), one step per hourly `bot.py` run:
+
+1. Post the ready episode in the account's posting window.
+2. 22 hours later, count A and B comments (one vote per person, a tie is a coin flip).
+3. Use `episodes/next/<slug>_<winner>.json` if it exists. Otherwise the AI writes three drafts and an
+   editor pass picks one, punches it up, and refuses anything unfunny or unsafe for kids.
+4. Render it, ready for the next slot.
+
+There is no manual approval (owner's choice, 2026-12-27). `REVIEW_MODE` still stops all posting, and
+`"enabled": false` stops the channel. After three failed posts it stops by itself. Progress is in
+`<out_dir>/town_series.json`. If you posted the current episode by hand:
+
+    python town/series.py --account thisseriesexe --posted
+
+`"yt_enabled": false` means the channel has no YouTube yet. `python town/test_series.py` tests all of it offline.
 
 ## New shots
 
 Only for a new pose, character or set: edit `render_shots.py`, then
-`pip install bpy && python town/render_shots.py --force` (about 8 minutes on a 2-core CPU).
+`pip install bpy && python town/render_shots.py --only <shot>` (about 8 seconds a picture on a GPU).
+bpy needs Python 3.11; on Krish's PC it is in `D:\blender-py\venv`.

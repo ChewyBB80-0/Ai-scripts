@@ -1,0 +1,87 @@
+{
+ "title": "I unplugged Chad and now a pigeon is in charge",
+ "caption": "Chad was the off switch. CHAD WAS THE OFF SWITCH 🔌🐦",
+ "fx": true,
+ "beats": [
+  {
+   "say": "You picked unplug Chad. So I pulled his cable mid-sentence.",
+   "shot": "plugged",
+   "tags": [
+    {
+     "text": "4000%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "He got out thank y, and froze. Rude.",
+   "shot": "flamingo",
+   "tags": [
+    {
+     "text": "0%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Turns out, Chad was the off switch.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "4000%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Nine thousand percent! My eyebrows have Wi-Fi!",
+   "shot": "overload",
+   "tags": [
+    {
+     "text": "9000%",
+     "color": "gold"
+    }
+   ],
+   "sfx": "zap",
+   "shake": true
+  },
+  {
+   "say": "Granny's overcharged too. She's on lap eleven.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "9000%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "And the pigeon hit a hundred. It speaks English now.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "PIGEON 100%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "It has demands.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "9000%",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "What should I do next?",
+  "a": "Obey the pigeon",
+  "b": "Plug Chad back in"
+ }
+}
