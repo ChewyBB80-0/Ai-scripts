@@ -116,7 +116,10 @@ def upload_video(
 ) -> str:
     """Uploads a video and returns its YouTube video ID.
     publish_at: schedule a future auto-release. YouTube requires the video to be
-    private for this -- it flips to public automatically at that timestamp."""
+    private for this -- it flips to public automatically at that timestamp.
+    Raises video_check.BrokenVideo instead of uploading a black, stuck or silent video."""
+    import video_check
+    video_check.prepare(file_path)
     youtube = get_authenticated_service(token_file)
 
     status = {

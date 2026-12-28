@@ -677,7 +677,14 @@ def _render(picked: list[dict], out: Path, theme: str | None = None,
             cmd += ["-filter_complex", fc, "-c:v", "libx264",
                     "-preset", config.FFMPEG_PRESET, "-crf", config.FFMPEG_CRF,
                     "-pix_fmt", "yuv420p", "-r", "30",
-                    "-c:a", "aac", "-ar", "44100", "-ac", "2", str(seg)]
+                    "-c:a", "aac", "-ar", "44100", "-ac", "2"]
+            # Older episodes were quieter than new ones; without this the
+            # volume jumps from story to story.
+            import video_check
+            gain = video_check.gain_for(f)
+            if gain:
+                cmd += ["-af", video_check.level_filter(gain)]
+            cmd.append(str(seg))
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
             if seg.exists() and r.returncode == 0:
                 segments.append(seg)

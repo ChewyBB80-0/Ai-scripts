@@ -333,6 +333,17 @@ def _post_video(path: str | Path, title: str, acc: Account,
     # coverage_check's --fix reported "Fixed 2" for two videos it never touched.
     _did: set[str] = set()
 
+    # Last look before it goes out: a broken video is not posted anywhere, and
+    # the volume is set here so both platforms get the same file.
+    import video_check
+    try:
+        video_check.prepare(path, log=log_error)
+    except video_check.BrokenVideo as e:
+        video_check.note_block(acc.out_dir)
+        log_error(f"Video check failed for {acc.name}, so it was NOT posted. {e}")
+        print(f"NOT posted, the video is broken: {e}")
+        return _did
+
     # Dedup, mirroring the Instagram block below. Without it, two runs holding
     # the same rendered file both upload -- see _yt_posted().
     if "youtube" in platforms and base in _yt_posted():
@@ -889,6 +900,12 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     acc = account or load_accounts()[0]
     POST_LOG = Path(acc.post_log)
     QUEUE_FILE = Path(acc.queue_file)
+    # Two broken videos in a day means something is wrong with the pipeline, and
+    # rendering a third would only burn CPU and API money.
+    import video_check
+    if not force and video_check.on_hold(acc.out_dir):
+        print(f"[{acc.id}] on hold: {video_check.MAX_BLOCKS_A_DAY} broken videos in the last day. See output/errors.log")
+        return
     # Approved trend queue: a channel with "trend_enabled" in accounts.json
     # gets its topic from a human-approved entry staged by trend_spotter.py
     # instead of the generic topic flow.
@@ -1295,6 +1312,17 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     # else fall back to the hook. (The on-screen hook card still uses the hook.)
     title_text = format_hook_for_display(story.get("display_title") or hook)
     total = parts[0]["total_parts"]
+    # All parts or none: a story must not start, or carry on, with a part missing.
+    if total > 1:
+        import video_check
+        try:
+            for op in out_paths:
+                video_check.prepare(op, log=log_error)
+        except video_check.BrokenVideo as e:
+            video_check.note_block(acc.out_dir)
+            log_error(f"Video check failed for {acc.name}, so no part of this story was posted. {e}")
+            print(f"NOT posted, one part is broken: {e}")
+            return
     first_title = title_text if total == 1 else f"{title_text} (Part 1)"
     _post_video(out_paths[0], first_title, acc, platforms, publish_at,
                 lead=hook, credit=_footage_credit(footage_files))

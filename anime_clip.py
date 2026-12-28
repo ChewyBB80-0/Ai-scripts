@@ -43,6 +43,7 @@ sys.path.insert(0, str(ROOT))
 
 from accounts import get_account, paths  # noqa: E402
 from youtube_upload import upload_video  # noqa: E402
+from video_check import BrokenVideo  # noqa: E402
 
 HOOK_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 TITLE_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -143,16 +144,21 @@ def main():
         print(f"    {out.name}  {size_mb} MB")
         row = {"slug": clip["slug"], "file": str(out), "size_mb": size_mb}
         if not args.no_upload:
-            vid = upload_video(
-                str(out),
-                title=clip["yt_title"],
-                description=build_description(clip),
-                tags=clip.get("tags", []),
-                category_id="24",
-                privacy_status="private",
-                token_file=str(p["yt_token"]),
-                channel_id=spec.get("channel_id"),
-            )
+            try:
+                vid = upload_video(
+                    str(out),
+                    title=clip["yt_title"],
+                    description=build_description(clip),
+                    tags=clip.get("tags", []),
+                    category_id="24",
+                    privacy_status="private",
+                    token_file=str(p["yt_token"]),
+                    channel_id=spec.get("channel_id"),
+                )
+            except BrokenVideo as e:          # keep the ids of the ones already uploaded
+                print(f"    NOT uploaded, the video is broken: {e}")
+                results.append(row | {"error": str(e)})
+                continue
             row["video_id"] = vid
             row["url"] = f"https://youtube.com/watch?v={vid}"
         results.append(row)

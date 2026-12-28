@@ -124,7 +124,7 @@ def main():
         return
 
     queue = load(QUEUE, [])
-    todo = [c for c in queue if not c.get("done") and not already_posted(c["slug"])]
+    todo = [c for c in queue if not c.get("done") and not c.get("blocked") and not already_posted(c["slug"])]
     def _due(c):
         pa = c.get("post_at")
         if not pa:
@@ -148,6 +148,7 @@ def main():
     sys.path.insert(0, str(ROOT))
     import anime_clip
     from youtube_upload import upload_video
+    from video_check import BrokenVideo
     from googleapiclient.discovery import build
     from google.oauth2.credentials import Credentials
 
@@ -169,6 +170,13 @@ def main():
                 token_file=str(TOKEN),
                 channel_id=CHANNEL,
             )
+        except BrokenVideo as e:
+            c["blocked"] = str(e)            # it will not get better by itself, so do not try it every day
+            save(QUEUE, queue)
+            from bot import log_error
+            log_error(f"Video check failed for an anime clip, so it was NOT posted. {e}")
+            print(f"BLOCKED {c['slug']}: {e}")
+            continue
         except Exception as e:
             print(f"FAIL {c['slug']}: {str(e)[:200]}")
             continue
