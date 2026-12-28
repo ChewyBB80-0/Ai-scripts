@@ -1,0 +1,368 @@
+{
+ "title": "In this town, the hugs you owe float over your head",
+ "logic": "Because every favour costs a hug, anybody who still owes one at the night bell is locked out. But I forget my key and sleep in my car, and somebody covers me with their blanket, so I owe a hug and don't know who to pay. So I get locked out and tucked in for a hundred nights. So I hug everybody to find them, but my sign never drops, and only Chad says no. Because a surprise hug has to be paid back, the whole town now owes me, so the bell locks everybody out. So I give cold Granny my blanket, and I wake up shivering just like Chad. Because of that I realise the blanket was his, so I pay him a hundred hugs, and the town pays me back. So I buy Chad a new blanket, but that is a favour and he doesn't do hugs. So now he is locked out, and I am the mystery person tucking him in.",
+ "setups": [
+  {
+   "what": "if you hug somebody for no reason, they owe you one",
+   "shown": 4,
+   "matters": 16
+  },
+  {
+   "what": "if you owe a hug at the night bell, you are locked out",
+   "shown": 5,
+   "matters": 18
+  },
+  {
+   "what": "Chad doesn't do hugs",
+   "shown": 6,
+   "matters": 28
+  },
+  {
+   "what": "Chad shivers every morning",
+   "shown": 7,
+   "matters": 21
+  },
+  {
+   "what": "the narrator thanks a mystery person for tucking him in",
+   "shown": 12,
+   "matters": 31
+  }
+ ],
+ "caption": "I hugged one man a hundred times and he would like it to stop 😬 You pick what I do next.",
+ "refrain": "Thank you, whoever you are.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, hugs you owe float over your head.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "OWES 100",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I owe somebody a hundred. I don't know who.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "OWES 100",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny makes you soup? You owe her a hug.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Hug her for no reason? She owes you one.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ],
+   "flip": {
+    "at": "owes",
+    "text": "OWES 1",
+    "color": "gold"
+   }
+  },
+  {
+   "say": "Owe one at the night bell? You're locked out.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Chad says, I don't do hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He shivers every morning, because he's cool.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Me? I forgot my key once, so I slept in my car.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I woke up under somebody's blanket.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I never saw whose.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "So I got locked out, and tucked in, for a hundred nights.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "OWES 1",
+     "color": "gold"
+    }
+   ],
+   "flip": {
+    "at": "hundred",
+    "text": "OWES 100",
+    "color": "red"
+   },
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Thank you, whoever you are. I want my bed.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Then one day, I hugged everybody to find them.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "OWES 100",
+     "color": "red"
+    },
+    {
+     "text": "OWES 1",
+     "color": "gold"
+    },
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Only Chad said no.",
+   "shot": "rivals",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "My sign didn't drop, so it wasn't them.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "OWES 100",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But now they all owed me.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "ALL OWE ME 1",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then the night bell rang.",
+   "shot": "bell",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "I'd locked out the whole town.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny was cold, so I gave her my blanket.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "OWES 1",
+     "color": "gold"
+    }
+   ],
+   "flip": {
+    "at": "blanket",
+    "text": "OWES 2",
+    "color": "red"
+   }
+  },
+  {
+   "say": "By morning, I was shivering.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "OWES 100",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Just like Chad.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "It was Chad's blanket!",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "zap",
+   "shake": true
+  },
+  {
+   "say": "He'd been cold for a hundred nights.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Why didn't you say? He said, you'd hug me.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So I hugged him a hundred times.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "OWES 100",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "times",
+    "text": "OWES 0",
+    "color": "green"
+   },
+   "sfx": "pop"
+  },
+  {
+   "say": "The town hugged me back.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "ALL PAID BACK",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I bought Chad a new blanket, so he owed me.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ],
+   "flip": {
+    "at": "owed",
+    "text": "OWES 1",
+    "color": "red"
+   }
+  },
+  {
+   "say": "But Chad doesn't do hugs.",
+   "shot": "rivals",
+   "tags": [
+    {
+     "text": "OWES 1",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So now he sleeps in his car.",
+   "shot": "wide",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    },
+    {
+     "text": "OWES 1",
+     "color": "red"
+    },
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Every night, I tuck him in.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "OWES 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He says, thank you, whoever you are.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWES 99",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "whoever",
+    "text": "OWES 100",
+    "color": "red"
+   },
+   "zoom": "tag"
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Buy Chad a pillow too",
+  "b": "Trick Chad into a hug"
+ }
+}

@@ -14,7 +14,9 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).resolve().parent / "shots"
+import os
+HD = "_hd" if os.environ.get("TOWN_LOOK", "2") == "2" else ""
+OUT = Path(__file__).resolve().parent / f"shots{HD}"
 random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -238,6 +240,10 @@ def voxel_tree(x, y):
     for dx, dz, s in [(0,2.0,1.3), (-0.5,1.7,0.8), (0.55,1.85,0.85), (0.05,2.85,0.8)]:
         block((s, s, s*0.8), mat("4f9a35" if s > 1 else "63b043", 0.9), (x+dx, y, dz), None, bevel=0.03)
 
+import os
+DETAILED = os.environ.get("TOWN_LOOK", "2") == "2"      # the textured look
+if DETAILED: exec(compile((Path(__file__).resolve().parent / "look" / "look.py").read_text(encoding="utf-8"), "look.py", "exec"))
+
 # ---------------------------------------------------------------- set
 ground()
 for i, (w, r) in enumerate([("e8d6b3","8a4b36"),("b9c8cf","4d5560"),("e9c2a0","6f4337"),
@@ -265,10 +271,18 @@ SKY, SUN = sky_and_lights()
 LIGHTS = {"day": ((0.24, 0.5, 0.9), 0.9, 3.4, (1, 0.93, 0.8)),
           "blackout": ((0.05, 0.07, 0.2), 1.0, 1.9, (0.55, 0.68, 1)),
           "overload": ((0.13, 0.04, 0.3), 1.0, 2.0, (1, 0.85, 0.7)),
+          "night": ((0.03, 0.05, 0.17), 0.9, 0.35, (0.55, 0.66, 1)),
+          "indoor": ((0.72, 0.8, 0.95), 0.75, 2.4, (1, 0.95, 0.88)),
           "sunset": ((0.95, 0.42, 0.24), 0.8, 2.6, (1, 0.8, 0.6))}
+
+if DETAILED:
+    LIGHTS["day"] = ((0.42, 0.62, 1.0), 0.95, 5.2, (1, 0.93, 0.8)); LIGHTS["indoor"] = ((0.8, 0.86, 1.0), 0.95, 3.0, (1, 0.95, 0.88))
+    GRAD, CLOUDS = cloudy(SKY)
 
 def light(name):
     sky, strength, sun, colour = LIGHTS[name]
+    if DETAILED:
+        low, high, cloud = SKIES[name]; GRAD[0].color, GRAD[1].color = rgb(low), rgb(high); CLOUDS.inputs[7].default_value = rgb(cloud)
     SKY.inputs["Color"].default_value = sky + (1,); SKY.inputs["Strength"].default_value = strength
     SUN.energy = sun; SUN.color = colour
 cam = bpy.data.cameras.new("c"); cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36
@@ -291,7 +305,12 @@ def use_gpu():
             return
 
 r.engine = "CYCLES"; use_gpu(); r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = 100
-scene.cycles.samples = 10; scene.cycles.use_denoising = True; scene.cycles.denoising_use_gpu = scene.cycles.device == "GPU"; scene.cycles.max_bounces = 3
+scene.cycles.samples = int(os.environ.get("TOWN_SAMPLES", 12)) if DETAILED else 10; scene.cycles.use_denoising = True; scene.cycles.denoising_use_gpu = scene.cycles.device == "GPU"; scene.cycles.max_bounces = 3
+if DETAILED and os.environ.get("TOWN_ENGINE", "eevee") == "eevee":      # 3 to 4 times faster than Cycles and looks the same here
+    r.engine = "BLENDER_EEVEE"; e = scene.eevee
+    e.taa_render_samples = 16; e.use_shadows = True; e.shadow_ray_count = 2; e.shadow_step_count = 8
+    e.use_raytracing = True; e.ray_tracing_method = "SCREEN"
+    e.use_fast_gi = True; e.fast_gi_method = "GLOBAL_ILLUMINATION"; e.fast_gi_ray_count = 3; e.fast_gi_step_count = 8; e.fast_gi_distance = 6.0
 scene.view_settings.view_transform = "Standard"; scene.view_settings.exposure = -0.1
 r.image_settings.file_format = "JPEG"; r.image_settings.quality = 92
 
@@ -302,6 +321,8 @@ def aim(pos, target, lens):
 # ---------------------------------------------------------------- tags (blank) and shots
 def tag(width, loc, post):
     """A blank floating sign. Returns its corner points for projection."""
+    if post is None:                    # nothing to build: the text goes straight on a board or a poster
+        return [Vector(loc) + Vector((sx*width/2, 0, sz*width*0.23)) for sx in (-1, 1) for sz in (-1, 1)]
     g = empty(loc)
     box((width, 0.12, width*0.46), mat("17181d", 0.4), (0, 0, 0), g, 0.07)
     rod((0, 0, -width*0.23), (0, 0, -width*0.23-post), width*0.022, mat("33363b", 0.35, 0.8), g)
@@ -323,7 +344,7 @@ for m in MOUTHS:
     SHOTS[f"shock_{m}"] = (lambda m=m: [hero((-0.3,-2.2,0), 6, arms=(35,120), mouth=m)],
         [(1.0, (0.05,-0.4,2.35), 0.8)], ((0.0,-4.7,1.75), (-0.08,-2.0,1.62), 52))
     SHOTS[f"fry_{m}"] = (lambda m=m: [hero((-0.45,-2.2,0), 6, mood="smug", arms=(15,125), mouth=m, fry=True)],
-        [(1.0, (-0.4,-0.4,2.55), 0.9)], ((0.0,-5.3,1.7), (-0.1,-2.0,1.55), 50))
+        [(1.0, (-0.4,-0.4,2.55), 0.9)], ((0.06,-5.9,1.7), (-0.03,-2.0,1.55), 45))
     SHOTS[f"calm_{m}"] = (lambda m=m: [hero((0.35,-1.3,0), -6, arms=(30,30), mouth=m)],
         [(1.35, (-0.3,0.9,2.7), 0.9)], ((0.3,-6.0,2.0), (-0.05,0.0,1.45), 50))
     SHOTS[f"win_{m}"] = (lambda m=m: [hero((0.35,-1.3,0), -6, mood="smug", arms=(165,165), mouth=m)],
@@ -462,12 +483,21 @@ for m in MOUTHS:
     SHOTS[f"heads_{m}"] = (heads, [(0.95, (STREET - 0.72, -1.7, 2.75), 0.1), (0.95, (STREET + 0.35, 1.1, 3.3), 0.1), (0.95, (STREET + 1.12, -1.0, 2.62), 0.1)],
                            ((STREET + 0.1, -7.4, 1.8), (STREET + 0.1, 0.5, 1.6), 41), "day")
 
+exec(compile((Path(__file__).resolve().parent / "places.py").read_text(encoding="utf-8"), "places.py", "exec"))
+TICKS = []         # a shot adds functions f(t), t from 0 to 1, for things that move by themselves (clock hands); f(0) and f(1) must match
+if DETAILED:
+    for extra in ("angles.py", "objects.py"):
+        extra = Path(__file__).resolve().parent / extra
+        if extra.exists(): exec(compile(extra.read_text(encoding="utf-8"), extra.name, "exec"))
+
 def family(o):
     for ch in o.children: yield from family(ch)
     yield o
 
 # ---------------------------------------------------------------- loops: every pose, moving
 LOOP = 60          # frames; two seconds, and every motion below repeats exactly, so it never jumps
+ONE_SET = {"aerial"}               # only the camera moves, so the set is built once
+MOVING = ("crowd", "race", "balloon", "aerial")      # people or camera travel, so --clips films them
 FROZEN = {"jogger", "flamingo"}    # frozen is the joke: only small things move
 
 def move(rig, body=(0, 0, 0), bob=0.0, head=(0, 0, 0), left=(0, 0), right=(0, 0), legs=(0, 0)):
@@ -523,19 +553,63 @@ def act(shot, t):
                  legs=(44*s - (38, -34, 30)[k], -44*s - (-30, 36, -34)[k]))
     elif shot == "heads":
         for k, r in enumerate(R): move(r, body=(0, 2*w(1, k*.3), 0), head=(6*w(2, k*.2), 9*w(1, k*.3), 8*w(1, k*.3 + .2)), left=(6*w(1), 8*w(2, k*.2)), right=(6*w(1, .3), 8*w(2, k*.2 + .1)))
+    elif shot == "party":
+        for k, r in enumerate(R):
+            j = up(4, (k*0.37) % 1)
+            move(r, bob=0.13*j, body=(0, 2*w(2, k*.3), 0), head=(-5*j, 0, 6*w(1, k*.2)), left=(0, 12*w(4, k*.37)), right=(0, 12*w(4, k*.37)))
+    elif shot not in FROZEN:                   # every other place: the first person made is not special, all of them breathe
+        for k, r in enumerate(R): idle(r, (k*0.23) % 1, 1.4)
+    for f in TICKS: f(t)
     for o, (loc, rot, scale) in PIGEONS.items():       # a bird is never still
         o.rotation_euler = (rot.x + math.radians(7*up(3)), rot.y, rot.z + math.radians(16*w(1)))
         o.location = loc + Vector((0, 0, 0.012*scale*up(6)))
 
 def film(frames, out):
     import subprocess
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", f"{frames}/%03d.jpg", "-c:v", "libx264", "-crf", "15",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", f"{frames}/%03d.jpg", *(["-vf", "eq=saturation=1.22:contrast=1.05"] if HD else []), "-c:v", "libx264", "-crf", "15",
                     "-preset", "slow", "-pix_fmt", "yuv420p", str(out)], check=True)
     print("LOOP", out.name, flush=True)
 
 def clear(before):
     for o in [o for o in scene.collection.objects if o not in before and o.parent is None]:
         for x in list(family(o)): bpy.data.objects.remove(x)
+
+# Whose head each sign floats over: the number of the person, in the order they were made, or "bird". None = a board or a
+# banner that stays where the shot puts it. Shots that are not listed have boards only.
+OVER = {"wide": (0, 1, 2), "crowd": (0, 1, 2), "race": (0, 1, 2), "heads": (0, 1, 2), "shop": (0, 1), "roof": (0, "bird"), "giant": ("bird",),
+        "pigeonsays": ("bird",), "birdmayor": ("bird",), "cityhall": (None,), "party": (None,), "aerial": (None, None, None)}
+OVER |= {k: (0,) for k in ("shock", "fry", "calm", "win", "longstreet", "rivals", "jogger", "overload", "flamingo", "plugged", "balloon", "bedroom", "forest",
+                           "jail", "chadsays", "grannysays", "mayorsays", "nohat")}
+
+def build_tags(shot, tags):
+    """Signs drawn later get no 3D plate, so no stick and no shadow."""
+    return [tag(w, at, None if DETAILED and shot in OVER else post) for w, at, post in tags]
+
+def screen(points):
+    uv = [world_to_camera_view(scene, c, p) for p in points]
+    return [u.x*1080 for u in uv], [(1 - u.y)*1920 for u in uv]
+
+def outline(top):
+    """Every corner of a thing and what is attached to it, on the screen."""
+    return screen([o.matrix_world @ Vector(k) for o in family(top) if o.type == "MESH" for k in o.bound_box])
+
+def float_over(shot, rects):
+    """Move each sign to just above its person's head (hair, hat and pigeon included), centred on it."""
+    if not DETAILED or shot not in OVER: return rects
+    out = []
+    for who, (x0, y0, x1, y1) in zip(OVER[shot], rects):
+        w, h = x1 - x0, y1 - y0
+        if who is not None:
+            if who == "bird": thing = list(PIGEONS)[-1]; xs, ys = outline(thing); mid = (min(xs) + max(xs))/2
+            else:
+                thing = RIGS[who]["head"]; xs, ys = outline(thing); mid = screen([thing.matrix_world.translation])[0][0]
+                for b in PIGEONS:                    # a bird sitting on somebody's head
+                    if (b.matrix_world.translation - thing.matrix_world.translation).length < 0.75: ys = ys + outline(b)[1]
+            x0 = min(max(mid - w/2, 14), 1080 - 14 - w); y0 = max(min(ys) - h - 26, 44)
+        for a in out:                                # two people close together: the second sign goes above the first
+            if x0 < a[2] + 8 and x0 + w > a[0] - 8 and y0 < a[3] + 8 and y0 + h > a[1] - 8: y0 = a[1] - h - 12
+        out.append([round(x0), round(y0), round(x0 + w), round(y0 + h)])
+    return out
 
 def sign_rects(corners):
     out = []
@@ -547,44 +621,58 @@ def sign_rects(corners):
 
 def render_clips(only):
     import tempfile
+    r.use_persistent_data = r.engine != "CYCLES"      # Cycles lost a material this way once (a black bell)
     path = OUT / "shots.json"
-    for shot in ("crowd", "race", "balloon"):
+    for shot in MOVING:
         if only and shot not in only: continue
         names, rects = sorted(n for n in SHOTS if n.rsplit("_", 1)[0] == shot), {}
         with tempfile.TemporaryDirectory() as tmp:
             for i, name in enumerate(names):
                 people, tags, camera, *mood = SHOTS[name]
-                before = set(scene.collection.objects)
-                light(mood[0]); random.seed(7); people()
-                corners = [tag(*t) for t in tags]; aim(*camera); bpy.context.view_layer.update()
-                rects[name] = sign_rects(corners)
+                if i == 0 or shot not in ONE_SET:
+                    before = set(scene.collection.objects)
+                    RIGS.clear(); PIGEONS.clear(); light(mood[0]); random.seed(7); people(); corners = build_tags(shot, tags)
+                aim(*camera); bpy.context.view_layer.update()
+                rects[name] = float_over(shot, sign_rects(corners))
                 r.filepath = f"{tmp}/{i:03d}.jpg"; bpy.ops.render.render(write_still=True)
-                clear(before)
-            film(tmp, OUT.parent / "loops" / f"{shot}.mkv")
+                if i == len(names) - 1 or shot not in ONE_SET: clear(before)
+            film(tmp, OUT.parent / f"loops{HD}" / f"{shot}.mkv")
         saved = {k: v for k, v in json.loads(path.read_text()).items() if k.rsplit("_", 1)[0] != shot}
         path.write_text(json.dumps(saved | rects, indent=1))
 
 def render_loops(only):
     import tempfile
-    folder = OUT.parent / "loops"; folder.mkdir(exist_ok=True)
-    r.use_persistent_data = True
+    folder = OUT.parent / f"loops{HD}"; folder.mkdir(exist_ok=True)
+    r.use_persistent_data = r.engine != "CYCLES"      # Cycles lost a material this way once (a black bell)
     for name, (people, tags, camera, *mood) in SHOTS.items():
         shot = name.rsplit("_", 1)[0]
-        if shot in ("crowd", "race", "balloon") or name == "rivals_b" or (only and shot not in only and name not in only): continue
+        if shot in MOVING or name == "rivals_b" or (only and shot not in only and name not in only): continue
         out = folder / f"{'rivals_closed' if name == 'rivals_a' else name}.mkv"
         if out.exists() and "--force" not in sys.argv: continue
         before = set(scene.collection.objects)
-        light(mood[0] if mood else "day"); random.seed(7); RIGS.clear(); PIGEONS.clear()
-        people(); [tag(*t) for t in tags]; aim(*camera)
+        light(mood[0] if mood else "day"); random.seed(7); RIGS.clear(); PIGEONS.clear(); TICKS.clear()
+        people(); corners = build_tags(shot, tags); aim(*camera); track = []
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(LOOP):
                 act(shot, i/LOOP)
+                if shot in OVER: bpy.context.view_layer.update(); track.append(float_over(shot, sign_rects(corners)))
                 r.filepath = f"{tmp}/{i:03d}.jpg"; bpy.ops.render.render(write_still=True)
             film(tmp, out)
+        if track: out.with_suffix(".json").write_text(json.dumps(track))        # where the signs are, frame by frame
         clear(before)
 
 if "--loops" in sys.argv or "--clips" in sys.argv:
     (render_loops if "--loops" in sys.argv else render_clips)(sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None)
+    sys.exit()
+
+if "--draft" in sys.argv:                      # quick small pictures of new places, into output/draft
+    r.resolution_percentage = int(os.environ.get("DRAFT_PCT", 34))
+    for name in sys.argv[sys.argv.index("--draft") + 1].split(","):
+        people, tags, camera, *mood = SHOTS[name]
+        before = set(scene.collection.objects)
+        light(mood[0] if mood else "day"); random.seed(7); RIGS.clear(); PIGEONS.clear(); TICKS.clear(); people(); corners = build_tags(name.rsplit("_", 1)[0], tags); aim(*camera); bpy.context.view_layer.update()
+        (ROOT / "output" / "draft" / f"{name}.json").write_text(json.dumps(float_over(name.rsplit("_", 1)[0], sign_rects(corners))))
+        r.filepath = str(ROOT / "output" / "draft" / f"{name}.jpg"); bpy.ops.render.render(write_still=True); clear(before)
     sys.exit()
 
 OUT.mkdir(exist_ok=True)
@@ -592,7 +680,7 @@ meta = {}
 known = json.loads((OUT / "shots.json").read_text()) if (OUT / "shots.json").exists() else {}
 only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
 for name, (people, tags, camera, *mood) in SHOTS.items():
-    if name.rsplit("_", 1)[0] in ("crowd", "race", "balloon"):      # filmed by --clips
+    if name.rsplit("_", 1)[0] in MOVING:      # filmed by --clips
         meta.update({name: known[name]} if name in known else {})
         continue
     wanted = only is None or name in only or name.rsplit("_", 1)[0] in only
@@ -601,12 +689,13 @@ for name, (people, tags, camera, *mood) in SHOTS.items():
         continue
     light(mood[0] if mood else "day")
     before = set(scene.collection.objects)
+    RIGS.clear(); PIGEONS.clear(); TICKS.clear()
     random.seed(7)     # same hair in every pose, so only the intended thing changes
     people()
-    corners = [tag(*t) for t in tags]
+    corners = build_tags(name.rsplit("_", 1)[0], tags)
     aim(*camera)
     bpy.context.view_layer.update()
-    meta[name] = sign_rects(corners)
+    meta[name] = float_over(name.rsplit("_", 1)[0], sign_rects(corners))
     r.filepath = str(OUT / f"{name}.jpg")
     if wanted and ("--force" in sys.argv or not Path(r.filepath).exists()):
         bpy.ops.render.render(write_still=True)

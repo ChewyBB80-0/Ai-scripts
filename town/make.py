@@ -5,7 +5,7 @@
 
 Episode format: see town/README.md.
 """
-import argparse, json, re, subprocess, sys, tempfile, urllib.request
+import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 TOWN = Path(__file__).resolve().parent
 ROOT = TOWN.parent
+HD = "_hd" if os.environ.get("TOWN_LOOK", "2") == "2" else ""   # the detailed look; TOWN_LOOK=1 is the old plain one
 FONT = str(ROOT / "fonts" / "Rubik-Black.ttf")
 MODELS = TOWN / "models"
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -28,7 +29,7 @@ COLORS = {"red": (255, 75, 66), "green": (62, 245, 122), "gold": (250, 204, 21),
 SHOTS = {
     "wide":   (3, True,  (.5, .48, 1.0),  (.5, .45, 1.04)),
     "shock":  (1, True,  (.5, .45, 1.02), (.53, .40, 1.18)),
-    "fry":    (1, True,  (.5, .5, 1.0),   (.55, .47, 1.09)),
+    "fry":    (1, True,  (.5, .5, 1.0),   (.5, .48, 1.05)),
     "calm":   (1, True,  (.5, .45, 1.05), (.5, .43, 1.12)),
     "win":    (1, True,  (.5, .45, 1.05), (.5, .43, 1.12)),
     "rivals": (1, False, (.5, .52, 1.05), (.5, .48, 1.22)),
@@ -41,8 +42,59 @@ SHOTS = {
     "balloon":  (1, False, (.5, .5, 1.0),   (.5, .47, 1.06)),
     "giant":    (1, True,  (.5, .6, 1.25),  (.5, .45, 1.0)),
     "heads":    (3, True,  (.5, .45, 1.2),  (.5, .5, 1.0)),
+    # places
+    "aerial":   (3, False, (.5, .5, 1.0),   (.5, .5, 1.0)),
+    "bedroom":  (1, True,  (.5, .5, 1.0),   (.54, .46, 1.16)),
+    "school":   (1, True,  (.5, .5, 1.0),   (.42, .44, 1.14)),
+    "shop":     (2, True,  (.5, .5, 1.0),   (.46, .46, 1.12)),
+    "cityhall": (1, True,  (.5, .5, 1.12),  (.5, .46, 1.0)),
+    "secret":   (1, True,  (.5, .5, 1.0),   (.5, .5, 1.2)),
+    "forest":   (1, True,  (.5, .5, 1.14),  (.5, .48, 1.0)),
+    "roof":     (2, True,  (.5, .5, 1.0),   (.54, .44, 1.12)),
+    "jail":     (1, True,  (.5, .5, 1.14),  (.5, .5, 1.0)),
+    "party":    (1, False, (.5, .56, 1.24), (.5, .5, 1.0)),
+    # other people talking
+    "chadsays":   (1, True,  (.5, .5, 1.0), (.5, .47, 1.1)),
+    "grannysays": (1, True,  (.5, .5, 1.0), (.5, .47, 1.1)),
+    "mayorsays":  (1, True,  (.5, .5, 1.0), (.5, .47, 1.1)),
+    "nohat":      (1, True,  (.5, .5, 1.18), (.5, .49, 1.0)),
+    "birdmayor":  (1, False, (.5, .5, 1.16), (.5, .48, 1.0)),
+    "pigeonsays": (1, False, (.5, .5, 1.0), (.5, .47, 1.14)),
 }
-CLIPS = {"crowd": 90, "race": 90, "balloon": 90}                           # real movement: this many frames, spread over the beat
+if HD:                                          # only drawn in the detailed look, so nothing else may offer them
+    SHOTS |= {
+        # the main street
+        "longstreet": (1, True,  (.5, .5, 1.0),  (.5, .46, 1.12)),
+        "behind":     (0, False, (.5, .5, 1.0),  (.52, .44, 1.14)),
+        "duo":        (0, False, (.5, .5, 1.12), (.5, .48, 1.0)),
+        "topdown":    (0, False, (.5, .5, 1.0),  (.5, .5, 1.14)),
+        "feet":       (0, False, (.5, .5, 1.0),  (.5, .5, 1.1)),
+        "heroface":   (0, True,  (.5, .5, 1.0),  (.5, .52, 1.14)),
+        "chadface":   (0, True,  (.5, .5, 1.0),  (.5, .52, 1.14)),
+        # known places from another side
+        "mayorlow":   (0, True,  (.5, .5, 1.0),  (.5, .5, 1.1)),
+        "schoolback": (1, False, (.5, .5, 1.0),  (.46, .42, 1.16)),
+        "roofback":   (0, False, (.5, .5, 1.12), (.5, .48, 1.0)),
+        "forestback": (0, False, (.5, .5, 1.0),  (.5, .46, 1.14)),
+        "jailback":   (0, False, (.5, .5, 1.0),  (.5, .48, 1.1)),
+        "awake":      (0, False, (.5, .5, 1.14), (.5, .48, 1.0)),
+        "crowdtop":   (0, False, (.5, .5, 1.14), (.5, .5, 1.0)),
+    }
+if HD:
+    SHOTS |= {
+        # things, filling the picture
+        "clock":        (0, False, (.5, .5, 1.0),  (.5, .4, 1.16)),
+        "bell":         (0, False, (.5, .5, 1.12), (.5, .5, 1.0)),
+        "chalkboard":   (1, False, (.5, .5, 1.0),  (.5, .44, 1.16)),
+        "redbutton":    (0, False, (.5, .5, 1.0),  (.5, .54, 1.16)),
+        "mayorhat":     (0, False, (.5, .5, 1.0),  (.5, .48, 1.14)),
+        "wantedposter": (1, False, (.5, .5, 1.14), (.5, .47, 1.0)),
+        "door":         (0, False, (.5, .5, 1.0),  (.54, .46, 1.18)),
+        "counter":      (1, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
+    }
+BARE = {"chalkboard": (240, 243, 232), "wantedposter": (58, 34, 20)}       # chalk and ink, no sign behind the words
+CLIPS = {"crowd": 90, "race": 90, "balloon": 90, "aerial": 90}                           # real movement: this many frames, spread over the beat
+HIS_SIGN = {"calm", "shock", "longstreet", "win", "fry", "overload", "plugged", "bedroom", "forest", "crowd", "wide", "roof", "heads", "race", "balloon"}      # first sign is the narrator's
 SFX = ("zap", "boom", "powerdown", "pop")
 
 
@@ -63,6 +115,8 @@ def check(ep):
         tags = b.get("tags", [])
         if len(tags) != SHOTS[b["shot"]][0]:
             raise ValueError(f"beat {n}: shot '{b['shot']}' needs {SHOTS[b['shot']][0]} tag(s)")
+        if not tags and (b.get("flip") or b.get("zoom") == "tag"):
+            raise ValueError(f"beat {n}: 'flip' and 'zoom' need a shot with a sign")
         for t in tags + ([b["flip"]] if b.get("flip") else []):
             if not 0 < len(str(t.get("text", ""))) <= 14 or t.get("color") not in COLORS:
                 raise ValueError(f"beat {n}: each tag needs 'text' (1-14 characters) and 'color' ({', '.join(COLORS)})")
@@ -78,8 +132,9 @@ def vote_beats(ep):
     v = ep.get("vote")
     if not v:
         return []
-    last = ep["beats"][-1]
-    sign = last.get("flip") or last["tags"][0]
+    # the popup sits under the narrator, so it needs the last sign that was his, not whoever spoke last
+    mine = [b.get("flip") or b["tags"][0] for b in ep["beats"] if b["shot"] in HIS_SIGN and b.get("tags")]
+    sign = (mine or [b.get("flip") or b["tags"][0] for b in ep["beats"] if b.get("tags")] or [{"text": "?", "color": "gold"}])[-1]
     lines = [(v.get("ask", "What should I do next?"), ""), (f"A. {v['a']}.", "a"), (f"Or B. {v['b']}.", "b"),
              ("Comment A, or B!", "ab")]
     return [{"say": say_, "shot": "calm", "tags": [{"text": sign["text"], "color": sign["color"]}], "vote": on}
@@ -149,7 +204,7 @@ def chunks_of(beat):
 
 @lru_cache(maxsize=None)
 def still(name):
-    im = cv2.imread(str(TOWN / "shots" / f"{name}.jpg"))
+    im = cv2.imread(str(TOWN / f"shots{HD}" / f"{name}.jpg"))
     if im is None:
         raise FileNotFoundError(f"missing shot image {name}.jpg (run town/render_shots.py)")
     return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
@@ -158,7 +213,7 @@ def still(name):
 class Loop:
     """A moving version of a shot (town/loops/<name>.mkv), read forwards and round again."""
     def __init__(self, name):
-        self.path = str(TOWN / "loops" / f"{name}.mkv")
+        self.path = str(TOWN / f"loops{HD}" / f"{name}.mkv")
         self.cap = cv2.VideoCapture(self.path)
         self.count = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
         self.at = 0                             # the next frame the reader will give
@@ -181,17 +236,17 @@ class Loop:
 @lru_cache(maxsize=None)
 def loop(name):
     """The Loop for this shot, or None when only the still exists."""
-    return Loop(name) if (TOWN / "loops" / f"{name}.mkv").exists() else None
+    return Loop(name) if (TOWN / f"loops{HD}" / f"{name}.mkv").exists() else None
 
 
 @lru_cache(maxsize=None)
 def layout():
-    return json.loads((TOWN / "shots" / "shots.json").read_text())
+    return json.loads((TOWN / f"shots{HD}" / "shots.json").read_text())
 
 
 @lru_cache(maxsize=None)
-def signs(rects, tags):
-    """Each sign as (picture, x, y). tags = ((text, color), ...)."""
+def signs(rects, tags, bare=None):
+    """Each sign as (picture, x, y). tags = ((text, color), ...). bare = write in this colour, with no sign behind it."""
     out = []
     for (x0, y0, x1, y1), (text, color) in zip(rects, tags):
         w, h, s = x1 - x0, y1 - y0, 3           # drawn at 3x, then shrunk, for clean edges
@@ -199,19 +254,43 @@ def signs(rects, tags):
         W_, H_ = (w + 2*pad) * s, (h + 2*pad) * s
         sign = Image.new("RGBA", (W_, H_))
         d = ImageDraw.Draw(sign)
-        rgb = COLORS[color]
-        d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), radius=H_ * 0.13, fill=rgb)
-        edge = H_ * 0.085
-        d.rounded_rectangle((edge, edge, W_ - edge, H_ - edge), radius=H_ * 0.07, fill=(29, 30, 36))
+        rgb = bare or COLORS[color]
+        if not bare:
+            d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), radius=H_ * 0.13, fill=rgb)
+            edge = H_ * 0.085
+            d.rounded_rectangle((edge, edge, W_ - edge, H_ - edge), radius=H_ * 0.07, fill=(29, 30, 36))
         size = int(H_ * 0.62)
         while size > 8 and ImageFont.truetype(FONT, size).getlength(text) > W_ * 0.82:
             size -= 2
         font = ImageFont.truetype(FONT, size)
-        d.text((W_/2, H_/2 + size*0.045), text, font=font, anchor="mm", fill=(8, 8, 10))   # drop shadow
+        if not bare:
+            d.text((W_/2, H_/2 + size*0.045), text, font=font, anchor="mm", fill=(8, 8, 10))   # drop shadow
         d.text((W_/2, H_/2), text, font=font, anchor="mm", fill=rgb)
         sign = sign.resize((w + 2*pad, h + 2*pad), Image.LANCZOS)
         out.append((sign, x0 - pad, y0 - pad))
     return out
+
+
+@lru_cache(maxsize=None)
+def track(name):
+    """Where the signs of a moving shot are, frame by frame, or None when they stay put. Eased, so a sign floats after a
+    nodding head and does not shake with it. The last frame leads back into the first."""
+    path = TOWN / f"loops{HD}" / f"{name}.json"
+    if not path.exists():
+        return None
+    a = np.array(json.loads(path.read_text()), float)              # frames, signs, (x0, y0, x1, y1)
+    n = len(a)
+    ease = np.exp(-0.5*(np.minimum(np.arange(n), n - np.arange(n))/3.5)**2)
+    a = np.stack([np.tensordot(np.roll(ease, i), a, 1) for i in range(n)])/ease.sum()
+    for j in range(a.shape[1]):                                     # neighbours whose signs would touch: one stays above the other all the way
+        for i in range(j):
+            p, q = a[:, i], a[:, j]
+            if ((q[:, 0] < p[:, 2] + 8) & (q[:, 2] > p[:, 0] - 8) & (q[:, 1] < p[:, 3] + 8) & (q[:, 3] > p[:, 1] - 8)).any():
+                a[:, j, 1::2] -= np.maximum(0, q[:, 3] - p[:, 1] + 24)[:, None]
+    a[..., (1, 3)] += (5*np.sin(2*np.pi*(np.arange(n)[:, None]/n + np.arange(a.shape[1])*0.3)))[..., None]      # a little float of its own
+    size = np.round(a[0, :, 2:] - a[0, :, :2])
+    top = np.round(a[..., :2])
+    return np.concatenate([top, top + size], -1).astype(int)
 
 
 def tagged(name, tags, k):
@@ -221,9 +300,17 @@ def tagged(name, tags, k):
     if base in CLIPS:
         moving, k = loop(base), int(last)
     else:
-        moving = loop({"rivals_a": "rivals_closed", "rivals_b": "rivals_closed"}.get(name, name))
+        film = {"rivals_a": "rivals_closed", "rivals_b": "rivals_closed"}.get(name, name)
+        moving, places = loop(film), track(film)
+        if moving and places is not None:
+            at = places[k % len(places)]
+            im = Image.fromarray(moving.frame(k))
+            for (sign, _, _), (x, y, _, y1) in zip(signs(tuple(map(tuple, places[0].tolist())), tags, BARE.get(base)), at.tolist()):
+                edge = round((y1 - y)*0.04)
+                im.paste(sign, (x - edge, y - edge), sign)
+            return np.array(im), places[0].tolist()
     im = Image.fromarray(moving.frame(k) if moving else still(name))
-    for sign, x, y in signs(tuple(map(tuple, rects)), tags):
+    for sign, x, y in signs(tuple(map(tuple, rects)), tags, BARE.get(base)):
         im.paste(sign, (x, y), sign)
     return np.array(im), rects
 
@@ -356,7 +443,7 @@ def build(ep, out, tmp):
         shot = b["shot"]
         _, has_mouth, c0, c1 = SHOTS[shot]
         flipped = i in flips and now >= flips[i]
-        tags = [(str(tg["text"]), tg["color"]) for tg in b["tags"]]
+        tags = [(str(tg["text"]), tg["color"]) for tg in b.get("tags", [])]
         if flipped:
             tags[0] = (str(b["flip"]["text"]), b["flip"]["color"])
         i0, i1 = i, i                           # beats in a row on one shot share it, so it never restarts
@@ -392,6 +479,11 @@ def build(ep, out, tmp):
             cx, cy = cx + amp*np.sin(n*2.4), cy + amp*0.6*np.sin(n*3.1 + 1)
         x0 = min(max(cx*W - W/z/2, 0), W - W/z)
         y0 = min(max(cy*H - H/z/2, 0), H - H/z)
+        if rects:                               # signs are never cut off: slide the view until they fit, with a margin
+            left, top, right = min(q[0] for q in rects) - 34, min(q[1] for q in rects) - 40, max(q[2] for q in rects) + 34
+            if right - left <= W/z:
+                x0 = min(max(min(x0, left), right - W/z, 0), W - W/z)
+            y0 = max(0, min(y0, top))
         img = cv2.warpAffine(frame, np.float32([[z, 0, -x0*z], [0, z, -y0*z]]), (W, H),
                              flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         if (flipped and now - flips[i] < 0.1) or (b.get("shake") and 0 <= now - hit < 0.07):

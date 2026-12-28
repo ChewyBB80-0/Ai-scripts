@@ -1,90 +1,333 @@
 {
- "title": "Banana number 2 put the whole town in reverse",
- "caption": "I un-ate my lunch. Do not eat the second banana 🍌⏪",
+ "title": "In this town, I sleep ten hours and wake up with nine percent",
+ "logic": "Because you freeze at five percent until somebody carries you to bed, a low battery is everybody's problem. But I sleep ten hours in the bed Chad gave me and still wake up with nine. So every year I freeze at Granny's birthday, and she carries me home and misses her own candles. But this year she turns ninety and wants to see them, so I eat the weird banana I saved for an emergency. But I sleep on it, so I wake up with nine and Chad wakes up with my four thousand. So I remember who gave me the bed, and find a cable under it sending my battery to Chad. So I turn the cable around, and when Chad takes his daily nap at three, it all comes back to me. So Granny finally blows out her candles, but that drains her, so I carry her home for once. Because the cable now empties Chad, he wakes up with nine, so I give him his own advice.",
+ "setups": [
+  {
+   "what": "frozen people stay frozen until somebody carries them to bed",
+   "shown": 2,
+   "matters": 28
+  },
+  {
+   "what": "a weird banana charges you to four thousand, and the narrator saved a second one",
+   "shown": 5,
+   "matters": 17
+  },
+  {
+   "what": "Chad naps every day at three",
+   "shown": 8,
+   "matters": 25
+  },
+  {
+   "what": "Chad gave the narrator his bed",
+   "shown": 9,
+   "matters": 22
+  },
+  {
+   "what": "Chad's advice is to try sleeping more",
+   "shown": 11,
+   "matters": 30
+  }
+ ],
+ "caption": "Never accept a free bed from a man who's always at 100% 😐 You pick what I do next.",
+ "refrain": "Try sleeping more.",
  "fx": true,
  "beats": [
   {
-   "say": "You picked banana number two. I regret everything.",
-   "shot": "fry",
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "grannysays",
    "tags": [
     {
-     "text": "4000%",
+     "text": "60%",
      "color": "gold"
     }
    ]
   },
   {
-   "say": "I took one bite. Nothing happened.",
-   "shot": "calm",
-   "tags": [
-    {
-     "text": "4000%",
-     "color": "gold"
-    }
-   ]
-  },
-  {
-   "say": "Then the jogger finished his step. Backwards.",
+   "say": "At five percent, you freeze until somebody carries you to bed.",
    "shot": "jogger",
    "tags": [
     {
-     "text": "-4%",
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He's been waiting since Monday.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Sleep charges you up.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "So did a weird banana last week. Four thousand percent!",
+   "shot": "overload",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "I saved another for emergencies.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad next door is always at a hundred.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He naps every day at three.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "He even gave me my bed.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I sleep ten hours, and wake up with nine percent.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad's advice? Try sleeping more.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So every year, I freeze at Granny's birthday.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She carries me home, and misses her candles.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, Granny said, I'm ninety tomorrow.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    },
+    {
+     "text": "60%",
+     "color": "gold"
+    },
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Just once, I'd like to see my candles.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "That was an emergency.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, eat banana number two.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "two",
+    "text": "4,000%",
+    "color": "gold"
+   },
+   "sfx": "zap"
+  },
+  {
+   "say": "I went to bed with four thousand.",
+   "shot": "awake",
+   "tags": []
+  },
+  {
+   "say": "I woke up with nine.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "9%",
      "color": "red"
     }
    ],
    "sfx": "powerdown"
   },
   {
-   "say": "Chad started talking in reverse. He made more sense.",
-   "shot": "rivals",
+   "say": "And Chad woke up with four thousand.",
+   "shot": "chadsays",
    "tags": [
     {
-     "text": "-100%",
-     "color": "red"
-    }
-   ]
-  },
-  {
-   "say": "The whole town's rewinding. I un-ate my lunch.",
-   "shot": "shock",
-   "tags": [
-    {
-     "text": "4000%",
-     "color": "gold"
-    }
-   ]
-  },
-  {
-   "say": "And my number? Minus four thousand!",
-   "shot": "overload",
-   "tags": [
-    {
-     "text": "4000%",
+     "text": "4,000%",
      "color": "gold"
     }
    ],
-   "sfx": "zap",
-   "shake": true,
-   "flip": {
-    "at": "Minus",
-    "text": "-4000%",
-    "color": "red"
-   }
+   "sfx": "boom",
+   "shake": true
   },
   {
-   "say": "So now I owe everyone electricity. Chad brought a receipt.",
-   "shot": "plugged",
+   "say": "He said, try sleeping more.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Then I remembered who gave me that bed.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Under it, a cable sent my battery to Chad's bed.",
+   "shot": "bedroom",
    "tags": [
     {
-     "text": "-4000%",
+     "text": "9%",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "So I turned the cable around.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "9%",
      "color": "red"
     }
    ]
+  },
+  {
+   "say": "At three, Chad napped.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "All four thousand came to me!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "thousand",
+    "text": "4,000%",
+    "color": "gold"
+   },
+   "sfx": "zap",
+   "shake": true
+  },
+  {
+   "say": "That night, Granny blew out ninety candles.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "GRANNY IS 90",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "It took her whole battery. So I carried her home.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "gold"
+    }
+   ],
+   "flip": {
+    "at": "battery",
+    "text": "5%",
+    "color": "red"
+   },
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Next morning, Chad woke up with nine.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, try sleeping more.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "gold"
+    }
+   ],
+   "zoom": "tag"
   }
  ],
  "vote": {
-  "ask": "What should I do next?",
-  "a": "Pay Chad in bananas",
-  "b": "Eat banana number 3"
+  "ask": "What do I do now?",
+  "a": "Sell Chad his naps back",
+  "b": "Plug Granny into Chad"
  }
 }

@@ -9,7 +9,7 @@
 - **The jogger:** blue shirt, ginger. Frozen mid-step since Monday, with a pigeon on his head.
 - **Granny:** pink shirt, white hair.
 
-**Running gags:** the pigeon, Chad's mailbox, Chad being polite, suspicious fruit.
+Use only the people a story needs. Nobody turns up just to be there.
 
 | # | File | What happened | Vote (A / B) | Winner |
 |---|---|---|---|---|

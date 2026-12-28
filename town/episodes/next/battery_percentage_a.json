@@ -1,87 +1,333 @@
 {
- "title": "I unplugged Chad and now a pigeon is in charge",
- "caption": "Chad was the off switch. CHAD WAS THE OFF SWITCH 🔌🐦",
+ "title": "In this town, Granny never plugs in, so why did she freeze?",
+ "logic": "Because I have the biggest battery in town, a hundred neighbours charge from me, and Chad takes the most. So they drain me down to twenty percent, and I unplug Chad, because he is already full and should be fine. But the next morning Granny freezes, even though she says she never plugs in. So I charge her myself, but that leaves me with six percent and her ninety-year-old battery is empty again by lunch. So I run to Chad for help, but he is frozen too. So I follow his second cable to Granny's door, and learn he had been giving her everything he had. Because Chad could share his charge, everybody can, so a hundred neighbours give one percent each and wake them both up. But Granny is proud, so Chad wants it kept secret. So now a hundred cables run under her door, and she still says she never plugs in.",
+ "setups": [
+  {
+   "what": "at five percent, you freeze",
+   "shown": 2,
+   "matters": 15
+  },
+  {
+   "what": "a hundred neighbours charge from the narrator",
+   "shown": 4,
+   "matters": 27
+  },
+  {
+   "what": "Granny says she never plugs in",
+   "shown": 5,
+   "matters": 31
+  },
+  {
+   "what": "Granny's battery is as old as she is",
+   "shown": 6,
+   "matters": 19
+  },
+  {
+   "what": "Chad has a second cable and won't say where it goes",
+   "shown": 9,
+   "matters": 22
+  }
+ ],
+ "caption": "Granny is ninety and runs on pure denial 🔌 You pick what I do next.",
+ "refrain": "I never plug in.",
  "fx": true,
  "beats": [
   {
-   "say": "You picked unplug Chad. So I pulled his cable mid-sentence.",
-   "shot": "plugged",
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "chadsays",
    "tags": [
     {
-     "text": "4000%",
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "At five percent, you freeze. That jogger's been there since Monday.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine's the biggest battery in town.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "4,000%",
      "color": "gold"
     }
    ]
   },
   {
-   "say": "He got out thank y, and froze. Rude.",
+   "say": "So a hundred neighbours plug into me.",
+   "shot": "plugged",
+   "tags": [
+    {
+     "text": "3,000%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Not Granny. She says, I never plug in.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "90%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She's ninety. So is her battery.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "90 YEARS OLD",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "She's the only one who asks if I'm tired.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "1,000%",
+     "color": "gold"
+    },
+    {
+     "text": "90%",
+     "color": "green"
+    },
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad takes the most. He has two cables.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "The second one? He says, mind your business.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, they'd drained me to twenty percent.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Everybody was full. Chad was still plugged in.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "You picked, unplug Chad. So I did.",
+   "shot": "duo",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "He had a hundred. He'd be fine.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I slept great.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Granny froze halfway through hello.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "How? She never plugs in!",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "So I charged her. She woke up.",
+   "shot": "plugged",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "That left me with six.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But by lunch, her old battery was empty.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad had plenty, so I ran to him.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "But Chad was frozen too.",
    "shot": "flamingo",
    "tags": [
     {
-     "text": "0%",
+     "text": "5%",
      "color": "red"
     }
    ],
    "sfx": "powerdown"
   },
   {
-   "say": "Turns out, Chad was the off switch.",
-   "shot": "calm",
-   "tags": [
-    {
-     "text": "4000%",
-     "color": "gold"
-    }
-   ]
+   "say": "So I followed his second cable.",
+   "shot": "feet",
+   "tags": []
   },
   {
-   "say": "Nine thousand percent! My eyebrows have Wi-Fi!",
-   "shot": "overload",
-   "tags": [
-    {
-     "text": "9000%",
-     "color": "gold"
-    }
-   ],
-   "sfx": "zap",
+   "say": "It went under Granny's door.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "boom",
    "shake": true
   },
   {
-   "say": "Granny's overcharged too. She's on lap eleven.",
-   "shot": "shock",
+   "say": "He'd been giving Granny everything he had.",
+   "shot": "flamingo",
    "tags": [
     {
-     "text": "9000%",
-     "color": "gold"
+     "text": "5%",
+     "color": "red"
     }
    ]
   },
   {
-   "say": "And the pigeon hit a hundred. It speaks English now.",
-   "shot": "jogger",
+   "say": "And I unplugged him.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "But if Chad could share, so could everybody.",
+   "shot": "aerial",
    "tags": [
     {
-     "text": "PIGEON 100%",
+     "text": "100%",
+     "color": "green"
+    },
+    {
+     "text": "100%",
+     "color": "green"
+    },
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So a hundred neighbours each gave one percent.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "1% EACH",
      "color": "green"
     }
    ],
-   "sfx": "pop"
+   "sfx": "zap"
   },
   {
-   "say": "It has demands.",
-   "shot": "shock",
+   "say": "That woke up Granny and Chad.",
+   "shot": "crowd",
    "tags": [
     {
-     "text": "9000%",
-     "color": "gold"
+     "text": "6%",
+     "color": "red"
+    },
+    {
+     "text": "50%",
+     "color": "green"
+    },
+    {
+     "text": "50%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, don't tell her. She's proud.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "50%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Now a hundred cables run under her door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Granny says, I never plug in.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
     }
    ],
-   "sfx": "boom"
+   "zoom": "tag"
   }
  ],
  "vote": {
-  "ask": "What should I do next?",
-  "a": "Obey the pigeon",
-  "b": "Plug Chad back in"
+  "ask": "What do I do now?",
+  "a": "Tell Granny the truth",
+  "b": "Send Granny the bill"
  }
 }

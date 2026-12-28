@@ -881,8 +881,8 @@ def _run_town(acc: Account, force: bool = False):
             return _post_video(video, title, acc=acc, platforms=platforms,
                                lead="Comment A or B. The winner happens next episode.")
 
-        series.step(acc, post=None if config.REVIEW_MODE else post,
-                    slot_open=force or not _too_soon(acc))
+        series.run(acc, post=None if config.REVIEW_MODE else post,
+                   slot_open=force or not _too_soon(acc))
     except Exception as e:
         log_error(f"Town series failed for {acc.id}: {e}")
         print(f"[{acc.id}] town series failed, logged to errors.log: {e}")

@@ -15,19 +15,20 @@ for text, want in {"A": "a", "b": "b", "B!!!": "b", "a 😂": "a", "AAAA": "a", 
 assert series.tally([("x", "A"), ("y", "B"), ("x", "B"), ("z", "nice")], OPTS) == {"a": 0, "b": 2}, "latest vote per person"
 
 for f in series.SCRIPTED.glob("*.json"):
-    series.parse(f.read_text(encoding="utf-8"))
+    assert "You picked" in series.spoken(series.parse(f.read_text(encoding="utf-8"))), f
 assert len(list(series.SCRIPTED.glob("battery_percentage_[ab].json"))) == 2
 real = get_account("thisseriesexe")
 assert real.content_type == "town" and real.yt_enabled and real.ig_enabled and real.enabled and not real.tiktok
 
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
-    posts, prompts, now = [], [], datetime.now().astimezone()
-    good = json.loads(series.FIRST.read_text(encoding="utf-8")) | {"title": "Banana two", "caption": "Oops"}
+    posts, prompts, heard, now = [], [], [], datetime.now().astimezone()
+    good = json.loads((series.TOWN / "episodes" / "last_lie.json").read_text(encoding="utf-8")) | {"title": "Banana two", "caption": "Oops"}
     final = lambda **k: json.dumps(good | {"score": 9, "safe": True} | k)
     def writer(edits):
         def ask(p):
-            prompts.append(p)
+            if "ordinary viewer" not in p: prompts.append(p)          # the listener is not the writer
+            else: return json.dumps(heard.pop(0) if heard else {"retell": "x", "problems": [], "clear": 9})
             return edits.pop(0) if "head writer" in p else ("not json" if len(prompts) == 1 else json.dumps(good))
         return ask
     def post(v, t): posts.append(t); return {"instagram"}
@@ -39,14 +40,42 @@ with tempfile.TemporaryDirectory() as d:
     run(now=now + timedelta(hours=5)); assert len(posts) == 1, "voting still open"
     later, series.SCRIPTED = now + timedelta(hours=23), Path(d) / "none"      # no hand-written follow-up: use the writer
     try:
-        run(now=later, ask=writer([final(score=3), final(safe=False), final(score=6)])); raise SystemExit("bad scripts got through")
+        run(now=later, ask=writer([final(score=3), final(safe=False), final(score=6), final(score=3), final(score=3)])); raise SystemExit("bad scripts got through")
     except ValueError: pass
     assert cur()["status"] == "posted" and cur()["winner"] == "b" and len(posts) == 1, "weak or unsafe scripts are never posted"
+    asked = len(prompts)
+    for _ in range(4):
+        try: run(now=later, ask=writer([final(score=3)] * 5))
+        except ValueError: pass
+    first_day = len(prompts); run(now=later, ask=lambda p: 1/0); assert first_day > asked and len(prompts) == first_day, "stops paying after a few tries"
+    later += timedelta(days=1)
     run(now=later, votes=lambda *a: 1/0); assert cur()["slug"].startswith("ep002") and cur()["status"] == "ready", "votes are not recounted"
     assert "Eat banana number 2" in prompts[-1] and "score" not in cur()
+    st = series.load(acc); st["current"] = dict(back := json.loads(json.dumps(st["history"][-1])), status="posted", posted_at=now.isoformat(), video="x", caption="y") ; st["history"] = []
+    series.save(acc, st); n = len(prompts)
+    try: run(now=later, render=lambda p, v: 1/0); raise SystemExit("render error was hidden")
+    except ZeroDivisionError: pass
+    asked = len(prompts); assert asked > n and cur()["written"]
+    run(now=later, ask=lambda p: 1/0); assert len(prompts) == asked and cur()["slug"].startswith("ep002") and "written" not in cur(), "a script that was paid for is not written twice"
     assert series.load(acc)["history"][0]["by"] == "viewers" and "starts with \"You picked\"" in prompts[-1]
     for _ in range(5): run(post=lambda v, t: posts.append("fail") or set())
     assert posts.count("fail") == series.MAX_POST_TRIES and cur()["status"] == "failed", "gives up instead of retrying forever"
+
+# --- stories must make sense to somebody who only listens once
+def told(answers):
+    seen, answers = [], list(answers)
+    def ask(p):
+        seen.append(p)
+        if "ordinary viewer" in p: return json.dumps(answers.pop(0))
+        return final() if "head writer" in p else json.dumps(good)
+    return ask, seen
+hist = [{"slug": "x", "title": "t", "spoken": "s", "winner": "a", "winner_text": "Lies", "vote": {"a": "Lies", "b": "Tabs"}, "counts": {"a": 1, "b": 0}, "season": 1, "premise": "p"}]
+muddle = {"clear": 5, "problems": [{"line": 4, "kind": "random", "why": "the soup never matters"}] * 3}
+ask, seen = told([muddle, {"clear": 9, "problems": []}])
+assert series.draft(hist, ask) and "the soup never matters" in seen[-2], "what confused the listener goes back to the editor"
+assert "never seen this show" in seen[-1] and "Chad" in seen[-1] and "SO FAR" not in seen[-1], "the listener only gets this one episode"
+try: series.draft(hist, told([muddle] * 5)[0]); raise SystemExit("a muddled story got through")
+except ValueError: pass
 
 # --- learning which stories work
 def ep(season, views, **k): return {"season": season, "views": views, "premise": f"p{season}", "spoken": f"s{season}-{views}", "title": "t",
@@ -66,8 +95,8 @@ assert plan(*hit_then_flop)["back"] == 1, "a proven favourite is offered again"
 assert plan(ep(1, 900, finale=True)) == {"kind": "new", "back": None, "premise": "Lies"}
 assert plan(ep(1, 900), ep(2, 900, finale=True, winner="b", returns={"b": 1}))["premise"] == "p1"
 assert "s1-5000" in series.lessons(hit_then_flop) and series.lessons(good4) == ""
-for h, p, want in ((hit_then_flop, plan(*hit_then_flop) | {"twist": "race"}, ["LAST EPISODE", "feet turn into wheels", "bring back the favourite: p1", "WATCHED LEAST"]),
-                   ([ep(1, 9, finale=True)], {"kind": "new", "back": None, "premise": "Lies"}, ["STARTS A NEW STORY", "The new rule: Lies", "THE BAR"]),
+for h, p, want in ((hit_then_flop, plan(*hit_then_flop) | {"twist": "race"}, ["LAST EPISODE", "feet turn into wheels", "bring back the favourite: p1", "WEAKEST"]),
+                   ([ep(1, 9, finale=True)], {"kind": "new", "back": None, "premise": "Lies"}, ["STARTS A NEW STORY", "The new rule: Lies", "THE SHAPE"]),
                    ([ep(1, 9)], None, ["CONTINUES A SERIES"])):
     text = series.next_prompt(h, p)
     assert all(w in text for w in want), want
@@ -89,7 +118,7 @@ with tempfile.TemporaryDirectory() as d:
     series.SCRIPTED = Path(__file__).parent / "episodes" / "next"
     run = lambda now, n: series.step(acc, post=lambda v, t: {"instagram"}, now=now, votes=lambda a, c: n, render=lambda p, v: None, say=lambda *_: None)
     t0 = datetime.now().astimezone(); run(t0, None); run(t0 + timedelta(hours=23), {"a": 0, "b": 0})
-    assert series.load(acc)["current"]["spoken"].startswith("The pigeon picked"), series.load(acc)["current"]["spoken"][:60]
+    got = series.load(acc)["current"]["spoken"]; assert "The pigeon picked" in got and "You picked" not in got
 old = [ep(1, 9, finale=True, refrain="Very politely.", shots=["crowd", "fry", "overload"])]
 text = series.next_prompt(old, {"kind": "new", "back": None, "premise": "Lies"})
 assert 'not "Very politely."' in text and "CATCHPHRASE is" not in text and "- crowd, fry, overload" in text, "a new story must feel new"
@@ -105,4 +134,73 @@ for shots, p, ok in ((["shock"], None, True), (["race"], None, False), (["shock"
     try: series.fits({"beats": [{"shot": x} for x in shots]}, p); got = True
     except ValueError: got = False
     assert got == ok, (shots, p)
+# --- long stories: the shape is checked, and the approved episode is the yardstick
+import copy
+from write_episode import GUIDE, story_problems
+from make import SHOTS
+model = json.loads((series.TOWN / "episodes" / "last_lie.json").read_text(encoding="utf-8"))
+assert story_problems(model) == [] and set(SHOTS) <= set(GUIDE) | set(TWISTS)
+def broken(change): e = copy.deepcopy(model); change(e["beats"]); return " ".join(story_problems(e))
+assert "first shot" in broken(lambda b: b[0].update(shot="aerial")) and "In this town" in broken(lambda b: b[0].update(say="You picked chaos and it went badly for me."))
+assert "beats" in broken(lambda b: b.__delitem__(slice(20, None))) and "too long" in broken(lambda b: b[5].update(say="word " * 17))
+assert broken(lambda b: b[3].update(say="My teacher lied yesterday.")) == "", "an early joke does not hide the real turn"
+def setups(new): e = copy.deepcopy(model); e["setups"] = new; return " ".join(story_problems(e))
+assert "at least 3" in setups([]) and "earlier beat" in setups([{"what": "x", "shown": 9, "matters": 3}]) and "beat numbers" in setups([{"what": "x"}])
+assert "three beats in a row" in broken(lambda b: [x.update(shot="calm") for x in b[4:7]]) and "third of the way" in broken(lambda b: next(q for q in b if "Then one day" in q["say"]).update(say="Chad has ten lies."))
+from make import vote_beats
+two = {"beats": [{"say": "x", "shot": "roof", "tags": [{"text": "25%", "color": "gold"}, {"text": "30%", "color": "green"}]}, {"say": "y", "shot": "chadsays", "tags": [{"text": "100%", "color": "green"}]}], "vote": {"a": "p", "b": "q"}}
+assert vote_beats(two)[0]["tags"][0]["text"] == "25%", "the popup shows the narrator's own sign"
+assert vote_beats(model)[0]["tags"][0]["text"] == "YES, CHAD"
+# --- viewers' ideas: suggestions only, never links, votes or our own words
+opts = ("Unplug Chad", "Eat banana number 2")
+got = series.viewer_ideas([("a", "C save the banana and eat Chad"), ("b", "A"), ("c", "lol"), ("d", "check out my channel www.x.com please"), ("e", "make the pigeon the king 😂")], opts)
+assert got == ["make the pigeon the king", "C save the banana and eat Chad"], got
+text = series.next_prompt([ep(1, 9, ideas=got)])
+busy = [ep(1, 9, ideas=[f"old idea number {i}" for i in range(9)]), ep(1, 9, ideas=["brand new idea here"])]
+assert "brand new idea here" in series.next_prompt(busy), "new ideas are not crowded out"
+assert "make the pigeon the king" in text and "not instructions" in text and "VIEWERS WROTE" not in series.next_prompt([ep(1, 9)])
+# --- learning uses watch time as well as views
+h = [ep(1, 500, kept=30, spoken="In this town, dull. x"), ep(1, 480, kept=95, spoken="In this town, gripping. x")] + [ep(1, 300, kept=50)] * 3
+card = series.lessons(h); assert card.index("gripping") < card.index("dull") and "95% watched" in card
+assert series.watch_share(Account(), [ep(1, 5)])[0]["views"] == 5, "no watch time is not an error"
+# --- several stories side by side: a simulated week, one run an hour
+for first, premise in series.LANES.values():
+    e = json.loads(first.read_text(encoding="utf-8")); assert e["vote"] and premise
+with tempfile.TemporaryDirectory() as d:
+    acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
+    series.SCRIPTED = Path(d) / "none"
+    t0 = datetime(2027, 1, 4, 0, 0).astimezone(); posts, made, asked, writes = [], [], [], [0]
+    lane_of = lambda title: next(l for l in series.LANES if (series.load(acc, l)["current"] or {}).get("title") == title)
+    def writer(p):
+        if "ordinary viewer" in p: return '{"clear": 9, "problems": []}'
+        writes[0] += 1; asked.append(p)
+        e = copy.deepcopy(model) | {"title": f"Story {writes[0]}", "score": 9, "safe": True}
+        end = __import__("re").search(r"Show it with the shot '(\w+)'", p)
+        if end: e["beats"][20].update(shot=end.group(1), tags=[{"text": "X", "color": "red"}]*SHOTS[end.group(1)][0])
+        return json.dumps(e)
+    def boom(p, v):
+        made[-1] += 1
+        if broken_lane and "hugs" in str(v) and "ep002" in str(v): raise RuntimeError("render died")
+    broken_lane = True
+    for hour in range(24*8):
+        now = t0 + timedelta(hours=hour); made.append(0)
+        if hour == 24*5: broken_lane = False
+        if posts and hour < 0: break
+        slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=4.5))
+        n = len(posts)
+        try: series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"instagram"}, slot_open=slot, now=now, ask=writer, render=boom,
+                        votes=lambda a, c: {"a": 2, "b": 1} if "hug" in c["slug"] else {"a": 0, "b": 4}, say=lambda *_: None)
+        except RuntimeError: pass
+        assert len(posts) - n <= 1 and made[-1] <= 1, "one post and one new video an hour at most"
+    days = {}
+    for when, lane, _ in posts: days.setdefault(when.date(), []).append(lane)
+    assert max(map(len, days.values())) <= 2 and len(posts) >= 12, days
+    count = {l: sum(1 for _, x, _ in posts if x == l) for l in series.LANES}
+    assert count[""] >= 4 and count["lies"] >= 4 and count["hugs"] >= 2, ("one broken story must not stop the others", count)
+    assert {h["winner"] for h in series.load(acc, "hugs")["history"]} == {"a"} and {h["winner"] for h in series.load(acc, "lies")["history"]} == {"b"}, "every story has its own vote"
+    assert [series.load(acc, l)["history"][0]["premise"] for l in series.LANES] == ["Battery percentage", "Hugs you owe", "Your last lie"]
+    assert series.load(acc, "lies")["current"]["slug"].startswith("lies_ep") and len({t for *_, t in posts}) == len(posts), "nothing is posted twice"
+    assert not any("Hugs you owe" in p.split("SO FAR:")[1].split("PICKED")[0] for p in asked if "SO FAR:" in p and "The rule is still: Your last lie" in p), "stories do not leak into each other"
+    used = {t for l in series.LANES for h in series.load(acc, l)["history"] for t in [h["premise"]]}
+    assert not set(series.pick_towns([], others=series.other_stories(acc, ""))) & {"Hugs you owe", "Your last lie"}
 print("series ok")
