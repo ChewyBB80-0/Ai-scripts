@@ -506,6 +506,12 @@ SYSTEM = (
     "run_once() rebinds. Calling bot._post_video directly logs to whichever account was "
     "last set (default: ParkourFlux), so a second channel's post would eat the story "
     "channel's daily quota. Rebind bot.POST_LOG = Path(acc.post_log) first.\n\n"
+    'CHANGES 2026-12-24 (car channel):\n'
+    '- Christmas art is live: Rusty is a rusty orange Chevelle with a Santa hat, Sparky a teal bubble car with antlers. TEMPORARY: branding/carveteran/restore_faces.sh (cron) puts the normal art back from 2026-12-26.\n'
+    '- Rusty now faces right, towards Sparky, in both the Christmas and the normal art. Unflipped originals: branding/carveteran/faces_original_unflipped/.\n'
+    '- Background rotation is four folders with equal odds, one per video: gameplay (owned), gameplay_cc (CC GTA), road (Pexels), gta6_cc (16 GTA VI driving clips, CC-BY tagged, credit in CREDIT.txt).\n'
+    "- Rockstar's fan policy covers non-commercial use only. If a GTA VI video is claimed or struck, rename gta6_cc to _gta6_cc to pull it from rotation.\n"
+    '\n'
     "SECOND CHANNEL -- carveteran (@thecarveteran) -- LIVE since 2026-08-09:\n"
     "- ** IT IS NOT A REDDIT-STORY CHANNEL. ** Two characters -- Rusty, a grizzled veteran "
     "muscle car, and Sparky, a naive rookie -- in two-voice dialogue teaching money-saving "

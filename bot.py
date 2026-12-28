@@ -445,7 +445,7 @@ def _post_video(path: str | Path, title: str, acc: Account,
     # Queue for TikTok behind the approval gate -- the Discord bot DMs a
     # preview and only publishes once the owner taps Approve. Never blocks or
     # affects the YouTube/Instagram posts above.
-    if getattr(config, "TIKTOK_APPROVAL_GATE", False) and not publish_at:
+    if getattr(config, "TIKTOK_APPROVAL_GATE", False) and getattr(acc, "tiktok", False) and not publish_at:
         try:
             import tiktok_queue
             capf = Path(f"{acc.out_dir}/{base}_caption.txt")

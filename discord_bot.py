@@ -113,7 +113,7 @@ async def _send_approval(user: discord.User, row: dict):
     """DM one queued video: preview + Approve/Skip."""
     video = Path(row["video"])
     mode = ("posts straight to TikTok" if tiktok_queue.can_direct_post()
-            else "goes to your TikTok drafts (direct posting unlocks after the audit)")
+            else "drafts only -- no TikTok session on the playbox (copy cookies/account.json from the PC)")
     body = (f"**TikTok approval**\n{row['title']}\n"
             f"`{video.name}` · approving {mode}.")
     files = []

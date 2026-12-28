@@ -18,6 +18,7 @@ Queue lives in output/tiktok_queue.json. Statuses: pending -> posted / skipped
 """
 
 import json
+import re
 import subprocess
 import time
 import uuid
@@ -88,22 +89,31 @@ def _set(qid: str, status: str, note: str = ""):
     _save(rows)
 
 
-_direct_ok: bool | None = None
+def _tk_paths():
+    """Import the browser uploader. It lives under uploader/ and imports its own
+    conf/utils modules, so uploader/ has to be on sys.path for the import to work."""
+    import sys
+    updir = str(ROOT / "uploader")
+    if updir not in sys.path:
+        sys.path.append(updir)
+    from uploader.tk_uploader.main_chrome import TiktokVideo
+    return TiktokVideo
+
+
+def cookie_file() -> Path:
+    """TikTok web session (storage_state). Synced to cookies/account.json; the
+    repo default location is cookies/tk_uploader/account.json."""
+    for p in (ROOT / "uploader" / "cookies" / "tk_uploader" / "account.json",
+              ROOT / "uploader" / "cookies" / "account.json"):
+        if p.exists():
+            return p
+    return ROOT / "uploader" / "cookies" / "account.json"
 
 
 def can_direct_post(refresh: bool = False) -> bool:
-    """True once TikTok will actually let us publish without a manual tap --
-    i.e. the video.publish scope is granted. Cached; the answer only changes
-    when the audit lands and the user re-auths."""
-    global _direct_ok
-    if _direct_ok is None or refresh:
-        try:
-            import tiktok_upload
-            info = tiktok_upload.creator_info()
-            _direct_ok = bool((info.get("data") or {}).get("privacy_level_options"))
-        except Exception:
-            _direct_ok = False
-    return _direct_ok
+    """True when approving publishes straight to TikTok with no manual tap.
+    With the browser session that is always the case -- no API scope involved."""
+    return cookie_file().exists()
 
 
 def thumbnail(video_path: str | Path) -> Path | None:
@@ -127,32 +137,72 @@ def thumbnail(video_path: str | Path) -> Path | None:
         return None
 
 
+def _video_path(row: dict) -> Path:
+    """Absolute patath to a queued render. Rows created on the PC carry Windows
+    backslashes and relative paths; rebuild them against ROOT so they resolve
+    on the playbox."""
+    raw = str(row.get("video", "")).replace("\\", "/")
+    p = Path(raw)
+    return p if p.is_absolute() else (ROOT / p)
+
+
+def _tags_from_caption(caption: str) -> list[str]:
+    """Hashtags live in the caption text; the browser uploader types the title
+    as plain text and appends each tag as '#tag ', so split them out. Returned
+    without the leading '#' (the uploader adds it back)."""
+    return [w[1:] for w in (caption or "").split() if w.startswith("#") and len(w) > 1]
+
+
+def _caption_title(row: dict) -> tuple[str, list[str]]:
+    """Title text for the TikTok caption box + its hashtags. The queue stores the
+    full caption the channel wrote for the post (paragraphs + trailing hashtags).
+    Strip the standalone hashtag tokens, keep the line structure intact."""
+    caption = (row.get("caption") or "").strip()
+    if not caption:
+        return row.get("title", ""), []
+    tags = _tags_from_caption(caption)
+    paras = []
+    for para in re.split(r"\n\s*\n", caption):
+        words = [w for w in para.split() if not (w.startswith("#") and len(w) > 1)]
+        if words:
+            paras.append(" ".join(words))
+    return ("\n\n".join(paras) or row.get("title", "")), tags
+
+
 def approve(qid: str) -> str:
-    """Publish an approved video. Direct-posts if the scope allows, otherwise
-    sends it to the TikTok draft inbox. Returns a human-readable result."""
+    """Publish an approved video through the logged-in TikTok web session.
+    Blocks while the browser uploads and posts. Returns a human-readable result."""
     row = get(qid)
     if not row:
         return "That video is no longer in the queue."
     if row["status"] != "pending":
         return f"Already {row['status']} — nothing to do."
-    path = Path(row["video"])
+    path = _video_path(row)
     if not path.exists():
         _set(qid, "failed", "file deleted")
         return f"The render is gone ({path.name}) — it was probably cleaned up."
-    import tiktok_upload
+    cookie = cookie_file()
+    if not cookie.exists():
+        _set(qid, "failed", "no TikTok session")
+        return ("No TikTok web session on the playbox — log in on the PC and "
+                "copy cookies/account.json across.")
+    import asyncio
     try:
-        if can_direct_post():
-            pid = tiktok_upload.post_direct(path, title=row.get("title", ""))
-            how = f"Posted to TikTok — {row['title']}"
-        else:
-            pid = tiktok_upload.post_to_drafts(path)
-            how = (f"Sent to your TikTok drafts — {row['title']}. Open the app "
-                   "and tap Post (direct posting turns on once the audit lands).")
+        TiktokVideo = _tk_paths()
+        title, tags = _caption_title(row)
+        app = TiktokVideo(title=title, file_path=str(path), tags=tags,
+                          publish_date=0, account_file=str(cookie))
+        res = asyncio.run(app.main())
     except Exception as e:
-        _set(qid, "failed", str(e))
+        _set(qid, "failed", str(e)[:300])
         return f"TikTok upload failed: {e}"
-    _set(qid, "posted", pid)
-    return how
+    if not (res or {}).get("published"):
+        _set(qid, "failed", "browser did not confirm publish")
+        return (f"TikTok didn't confirm the post for {row['title']} — check "
+                "TikTok Studio, then re-approve if it's missing.")
+    vid = res.get("video_id") or ""
+    _set(qid, "posted", vid or "posted (no video id)")
+    return f"Posted to TikTok — {row['title']}" + (f" (video {vid})" if vid else "")
 
 
 def skip(qid: str) -> str:
