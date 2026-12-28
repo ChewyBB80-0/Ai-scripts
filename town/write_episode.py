@@ -21,6 +21,12 @@ TWISTS = {
 
 EPISODES = Path(__file__).resolve().parent / "episodes"
 
+# Town rules to try while nobody is voting yet. Each is what floats over your head, 24 characters at most.
+TOWNS = ("Your last lie", "Open browser tabs", "Your last web search", "Days since you showered", "Your screen time",
+         "Hours you slept", "Your worst fear", "Your unread texts", "What you're thinking", "Your secret talent",
+         "Your grandma's rating", "Times you said sorry", "Your real age inside", "How hungry you are", "Your theme song",
+         "Snacks you ate today", "How lost you are", "Your last excuse", "Your villain level", "Money you owe friends")
+
 
 def prompt(topic):
     used = [json.loads(p.read_text(encoding="utf-8"))["title"] for p in sorted(EPISODES.glob("*.json"))]

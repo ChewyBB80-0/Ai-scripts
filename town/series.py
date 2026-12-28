@@ -24,6 +24,8 @@ MAX_POST_TRIES = 3
 # One "season" is one town rule. Views are compared at the same age (when votes are counted), so an old
 # episode is not favoured for having had longer to collect them.
 SEASON_MIN, SEASON_MAX, SEASON_HIT_MAX = 3, 7, 14      # one episode a day: a story is a week, a hit gets two
+QUIET_LENGTHS = (3, 4, 5)  # until people vote, stories are short and random, to find out what catches on
+AWAKE = 5                  # votes over the last two episodes that count as an audience
 FLOP, HIT = 0.6, 1.3       # against the channel's usual day-one views
 ENOUGH_VIEWS = 100         # below this, differences are luck, so views decide nothing
 MIN_SCORE = 7              # the editor pass scores its own final version; below this it is reworked
@@ -157,6 +159,10 @@ def seasons(history):
     return out
 
 
+def awake(history):
+    return sum(sum((h.get("counts") or {}).values()) for h in history[-2:]) >= AWAKE
+
+
 def plan_next(history):
     """What the next episode is: {"kind": "continue"}, {"kind": "finale", ...} or {"kind": "new", ...}."""
     last, by = history[-1], seasons(history)
@@ -169,13 +175,22 @@ def plan_next(history):
     known = len(recent) == 2 and usual >= ENOUGH_VIEWS
     flop = known and len(here) >= SEASON_MIN and statistics.mean(recent) < FLOP * usual
     hit = known and statistics.mean(recent) >= HIT * usual
-    if not flop and len(here) + 1 < (SEASON_HIT_MAX if hit else SEASON_MAX):
+    quiet = random.Random(str(here[0].get("slug"))).choice(QUIET_LENGTHS)      # fixed for the whole story
+    if not flop and len(here) + 1 < (SEASON_HIT_MAX if hit else SEASON_MAX if awake(history) else quiet):
         return {"kind": "continue"}
     # Offer a proven favourite again, when there is one that is not this story.
     everyone = _views(history)
     best = max(((statistics.median(_views(e)), n) for n, e in by.items() if n != last.get("season", 1) and len(_views(e)) >= 2), default=None)
     back = best[1] if best and best[0] >= max(ENOUGH_VIEWS, HIT * statistics.median(everyone)) else None
     return {"kind": "finale", "back": back, "why": "views dropped" if flop else "long enough"}
+
+
+def pick_towns(history, rng=random):
+    """Two random rules nobody has seen yet, offered while there is no audience to ask."""
+    from write_episode import TOWNS
+    seen = {h.get("premise") for h in history} | {t for h in history if h.get("finale") for t in h["vote"].values()}
+    fresh = [t for t in TOWNS if t not in seen]
+    return rng.sample(fresh if len(fresh) >= 2 else list(TOWNS), 2)
 
 
 def pick_twist(history, rng=random):
@@ -214,23 +229,31 @@ def next_prompt(history, plan=None):
     from write_episode import TWISTS
     last = history[-1]
     cast = (TOWN / "STORY.md").read_text(encoding="utf-8").split("| # |")[0]
-    past = "\n".join(f"- {h['title']}: {h['spoken']} Viewers then picked: {h['winner_text']}." for h in history[-4:])
+    past = "\n".join(f"- {h['title']}: {h['spoken']} {'Viewers' if h.get('by', 'viewers') == 'viewers' else 'The pigeon'} then picked: {h['winner_text']}." for h in history[-4:])
+    used = [h["shots"] for h in history[-3:] if h.get("shots")]
+    orders = ("Recent episodes ran in this order of shots, so use a clearly different order, and a different cause for the disaster:\n"
+              + "\n".join("- " + ", ".join(s) for s in used) + "\n") if used else ""
     bar = "\n".join(f"- {spoken(_read(p, None))}" for p in sorted(SCRIPTED.glob("*.json")))
     plan = plan or {"kind": "continue"}
     if plan["kind"] == "new":
         old = "\n".join(f"- {spoken_}" for spoken_ in (h["spoken"] for h in seasons(history).get(plan["back"], [])[-4:]))
         opening = (
-            f"\n\nTHIS EPISODE STARTS A NEW STORY in the same town with the same cast. The new rule, picked by viewers: "
-            f"{plan['premise']}. The first beat starts with \"In this town\" and explains the rule in one short line, so a "
+            f"\n\nTHIS EPISODE STARTS A NEW STORY in the same town with the same cast. The new rule: "
+            f"{plan['premise']}. It must work for someone who has never seen this channel, with the sound off: the first beat uses "
+            "'crowd' or 'wide', where three signs show the rule at a glance. Everyone else copes with the rule; the narrator is the one "
+            "exception, or has it worst. Give the story a catchphrase of 2 to 5 words the narrator says once, and add it as \"refrain\". It must be new" + "".join(f", not \"{r}\"" for r in sorted({h["refrain"] for h in history if h.get("refrain")})) + ". "
+            f" The first beat starts with \"In this town\" and explains the rule in one short line, so a "
             "first-time viewer gets it. Every sign now shows the new thing, not the old one. The old story is over, so do not mention it.\n"
             + (f"It is a sequel to an old favourite. What happened then:\n{old}\n" if old else ""))
     else:
         opening = None
     extra = (
-        "\n\nTHIS EPISODE CONTINUES A SERIES, which changes two rules above: the first beat starts with \"You picked\" "
-        "and names what the viewers chose, not \"In this town\", and the 'title' is a short funny line about this "
+        "\n\nTHIS EPISODE CONTINUES A SERIES, which changes two rules above: the first beat starts with "
+        + ("\"You picked\" and names what the viewers chose" if last.get("by", "viewers") == "viewers" else
+           "\"The pigeon picked\" and names what was chosen. Nobody voted, so the pigeon decides. Never say viewers picked") +
+        ", not \"In this town\", and the 'title' is a short funny line about this "
         "episode, not \"In this town\".\n"
-        f"{cast}\nSO FAR:\n{past}\n\nVIEWERS PICKED: {last['winner_text']}. Do exactly that, and it must backfire in a "
+        f"{cast}\nSO FAR:\n{past}\n\n{'VIEWERS' if last.get('by', 'viewers') == 'viewers' else 'THE PIGEON'} PICKED: {last['winner_text']}. Do exactly that, and it must backfire in a "
         "surprising way that makes both new vote options tempting.\n"
         f"THE BAR. These were written by hand. Match how clear and how funny they are, but reuse none of the jokes:\n{bar}\n"
         "What makes them work: one strange cause, then concrete effects you can picture, each worse than the last. "
@@ -238,6 +261,11 @@ def next_prompt(history, plan=None):
         "WHOSE SIGN IS IT: in calm, shock, fry, win, overload and plugged it is the narrator's own number. In rivals and "
         "flamingo it is Chad's. In jogger it is the jogger's or his pigeon's. crowd and wide show three signs: the narrator, "
         "then two others (crowd: Granny, Chad. wide: Chad, Brad). Keep each number consistent from beat to beat.\n"
+        "HOW IT IS BUILT. Give one small example with a number, then a huge one. Early on, show one ordinary little detail; "
+        "the twist comes from that detail, so a second watch pays off. The line before the vote is a punchline that leaves the "
+        "problem wide open, so the two options feel urgent. Do not explain, sum up, or ask for likes.\n"
+        + (f"THIS STORY'S CATCHPHRASE is \"{last['refrain']}\" Use it once, at the best moment.\n" if last.get("refrain") and plan["kind"] != "new" else "") +
+        orders +
         "Be funny and weird. Specific beats generic (\"since Monday\", \"to his mailbox\"). Most sentences under 10 "
         "words. Every line must match what its shot shows, because no other pictures exist. Use at least five "
         "different shots. Harmless only: nobody licks sockets, eats batteries or gets hurt, because kids watch.\n"
@@ -256,6 +284,7 @@ def next_prompt(history, plan=None):
             "floats over everyone's head, for example \"Your last lie\" or \"Open browser tabs\". Pick rules that are easy to picture, "
             "embarrassing, and fit on a small sign. Never one already used: "
             + ", ".join(sorted({h.get("premise", "Battery percentage") for h in history})) + "."
+            + (f" Use exactly these two: a is \"{plan['towns'][0]}\", b is \"{plan['towns'][1]}\"." if plan.get("towns") else "")
             + (f" Except option b, which must bring back the favourite: {seasons(history)[plan['back']][0].get('premise')}." if plan.get("back") else ""))
     extra += lessons(history)
     return write_episode.prompt("continue the series") + extra
@@ -329,7 +358,7 @@ def draft(history, ask=None, plan=None):
         raise ValueError(f"no usable draft: {problem}")
     request = EDITOR.format(n=len(drafts), rules=rules,
                             must=(f"It starts a new story about this rule: {plan['premise']}." if plan and plan["kind"] == "new"
-                                  else f"It must do what the viewers picked: {history[-1]['winner_text']}."),
+                                  else f"It must do what was picked: {history[-1]['winner_text']}."),
                             drafts="\n\n".join(json.dumps(d, ensure_ascii=False) for d in drafts))
     fix = ""
     for _ in range(3):
@@ -365,7 +394,7 @@ def prepare(acc, ep, slug, render=None):
     render(path, video)
     caption = caption_for(acc, ep)
     (out / f"{video.stem}_caption.txt").write_text(caption, encoding="utf-8")
-    return {"slug": slug, "status": "ready", "title": ep["title"], "spoken": spoken(ep),
+    return {"slug": slug, "status": "ready", "title": ep["title"], "spoken": spoken(ep), "shots": [b["shot"] for b in ep["beats"]],
             "vote": {"a": ep["vote"]["a"], "b": ep["vote"]["b"]}, "caption": caption, "video": str(video), "tries": 0}
 
 
@@ -404,28 +433,37 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
             return say(f"[{acc.id}] voting is open for {left.total_seconds()/3600:.0f} more hour(s)")
         n = votes(acc, cur)
         cur["counts"], cur["winner"] = n, random.choice("ab") if n["a"] == n["b"] else max("ab", key=n.get)
+        cur["by"] = "viewers" if n["a"] != n["b"] else "the pigeon"      # no votes, or a tie
         cur["winner_text"] = cur["vote"][cur["winner"]]
         cur["views"] = day_one(acc, cur)
         save(acc, state)                      # saved first: a failed write must not re-count or re-flip a tie
-    done = history + [{k: cur[k] for k in ("slug", "title", "spoken", "vote", "counts", "winner", "winner_text", "views")}
+    done = history + [{k: cur[k] for k in ("slug", "title", "spoken", "vote", "counts", "winner", "winner_text", "views", "by")}
                       | {"season": cur.get("season", 1), "premise": cur.get("premise", "Battery percentage"),
-                         "finale": cur.get("finale", False), "returns": cur.get("returns"), "twist": cur.get("twist")}]
+                         "finale": cur.get("finale", False), "returns": cur.get("returns"), "twist": cur.get("twist"), "refrain": cur.get("refrain"), "shots": cur.get("shots")}]
     plan = plan_next(done)
     if plan["kind"] == "finale":
         plan["twist"] = pick_twist(done)
+        if not awake(done):
+            plan["towns"] = pick_towns(done)
     scripted = SCRIPTED / f"{cur['slug']}_{cur['winner']}.json"
     ep = parse(scripted.read_text(encoding="utf-8")) if scripted.exists() else draft(done, ask, plan)
     if scripted.exists():
         plan = {"kind": "continue"}
+        if cur["by"] != "viewers":
+            first = ep["beats"][0]
+            first["say"] = first["say"].replace("You picked", "The pigeon picked", 1)
+    if plan.get("towns"):
+        ep["vote"].update(zip("ab", plan["towns"]))
     slug = f"ep{len(done) + 1:03d}_" + re.sub(r"[^a-z0-9]+", "_", ep["title"].lower()).strip("_")[:40]
     new = plan["kind"] == "new"
     state["current"] = prepare(acc, ep, slug, render) | {
         "season": max(seasons(done)) + 1 if new else done[-1]["season"],
+        "refrain": ep.get("refrain") if new else done[-1].get("refrain"),
         "premise": plan["premise"] if new else done[-1]["premise"],
         "finale": plan["kind"] == "finale", "twist": plan.get("twist"), "returns": {"b": plan["back"]} if plan.get("back") and not new else None}
     state["history"] = done
     save(acc, state)
-    say(f"[{acc.id}] {cur['winner'].upper()} won {cur['counts']['a']}-{cur['counts']['b']}. {cur['views']} views. Next: "
+    say(f"[{acc.id}] {cur['winner'].upper()} won (chosen by {cur['by']}) {cur['counts']['a']}-{cur['counts']['b']}. {cur['views']} views. Next: "
         f"{ {'continue': 'the story goes on', 'finale': 'last one of this story', 'new': 'a new story'}[plan['kind']]}")
 
 

@@ -69,8 +69,15 @@ An account with `"content_type": "town"` runs itself (`series.py`), one step per
    editor pass picks one, punches it up, and refuses anything unfunny or unsafe for kids.
 4. Render it, ready for the next slot.
 
+**While nobody votes.** With no votes, or a tie, the pigeon picks at random and the episode opens with "The pigeon
+picked", never "You picked". Until the last two episodes have 5 votes between them, stories last a random 3 to 5
+episodes and "Which town next?" offers two random rules from `TOWNS` in `write_episode.py`. Votes always win when there are any.
+
+**Endings.** Every episode ends on a punchline with the problem still open, then the vote. The last episode of a
+story adds one random whole-town disaster (`TWISTS`), and none repeats until all have been used.
+
 **Stories.** One story is one town rule. Each episode's views are noted when its votes are counted, so all
-episodes are compared at the same age. A story ends after 8 episodes (15 if it is well above usual), or from
+episodes are compared at the same age. Once people vote, a story ends after 7 episodes (14 if it is well above usual), or from
 episode 4 if its last two fall under 60% of usual. Its last episode asks "Which town next?", and a past hit is offered
 again. The writer is shown the most and least watched episodes once five have numbers. Under 100 usual views
 nothing is judged, because the differences are luck. The limits are at the top of `series.py`.

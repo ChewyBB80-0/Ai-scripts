@@ -44,12 +44,13 @@ with tempfile.TemporaryDirectory() as d:
     assert cur()["status"] == "posted" and cur()["winner"] == "b" and len(posts) == 1, "weak or unsafe scripts are never posted"
     run(now=later, votes=lambda *a: 1/0); assert cur()["slug"].startswith("ep002") and cur()["status"] == "ready", "votes are not recounted"
     assert "Eat banana number 2" in prompts[-1] and "score" not in cur()
+    assert series.load(acc)["history"][0]["by"] == "viewers" and "starts with \"You picked\"" in prompts[-1]
     for _ in range(5): run(post=lambda v, t: posts.append("fail") or set())
     assert posts.count("fail") == series.MAX_POST_TRIES and cur()["status"] == "failed", "gives up instead of retrying forever"
 
 # --- learning which stories work
 def ep(season, views, **k): return {"season": season, "views": views, "premise": f"p{season}", "spoken": f"s{season}-{views}", "title": "t",
-                                    "winner": "a", "winner_text": "Lies", "vote": {"a": "Lies", "b": "Tabs"}} | k
+                                    "winner": "a", "winner_text": "Lies", "vote": {"a": "Lies", "b": "Tabs"}, "counts": {"a": 9, "b": 2}, "slug": f"x{season}"} | k
 plan = lambda *h: series.plan_next(list(h))
 good4 = [ep(1, 1000)] * 4
 assert plan(ep(1, 5))["kind"] == "continue" and plan(*good4)["kind"] == "continue"
@@ -66,11 +67,33 @@ assert plan(ep(1, 900, finale=True)) == {"kind": "new", "back": None, "premise":
 assert plan(ep(1, 900), ep(2, 900, finale=True, winner="b", returns={"b": 1}))["premise"] == "p1"
 assert "s1-5000" in series.lessons(hit_then_flop) and series.lessons(good4) == ""
 for h, p, want in ((hit_then_flop, plan(*hit_then_flop) | {"twist": "race"}, ["LAST EPISODE", "feet turn into wheels", "bring back the favourite: p1", "WATCHED LEAST"]),
-                   ([ep(1, 9, finale=True)], {"kind": "new", "back": None, "premise": "Lies"}, ["STARTS A NEW STORY", "picked by viewers: Lies", "THE BAR"]),
+                   ([ep(1, 9, finale=True)], {"kind": "new", "back": None, "premise": "Lies"}, ["STARTS A NEW STORY", "The new rule: Lies", "THE BAR"]),
                    ([ep(1, 9)], None, ["CONTINUES A SERIES"])):
     text = series.next_prompt(h, p)
     assert all(w in text for w in want), want
     assert ("CONTINUES A SERIES" in text) == (p is None or p["kind"] != "new")
+# --- nobody votes yet: never claim they did, keep stories short and random, offer random towns
+import random as rnd
+from write_episode import TOWNS
+quiet = lambda n, slug: [ep(1, 50, counts={"a": 0, "b": 0}, slug=slug, by="the pigeon")] * n
+lengths = {next(n for n in range(1, 9) if plan(*quiet(n, f"s{i}"))["kind"] == "finale") + 1 for i in range(40)}
+assert lengths == {3, 4, 5}, lengths
+assert plan(*quiet(4, "s1"), ep(1, 50, slug="s1", counts={"a": 3, "b": 2}))["kind"] == "continue", "votes wake it up to a full week"
+text = series.next_prompt(quiet(1, "s1"))
+assert "The pigeon picked" in text and "starts with \"You picked\"" not in text and "VIEWERS PICKED" not in text
+assert all(0 < len(t) <= 24 for t in TOWNS) and len(set(TOWNS)) == len(TOWNS)
+past = [ep(1, 5, premise=TOWNS[0]), ep(1, 5, finale=True, vote={"a": TOWNS[1], "b": TOWNS[2]})]
+for _ in range(50): assert not set(series.pick_towns(past)) & set(TOWNS[:3]), "towns do not repeat"
+with tempfile.TemporaryDirectory() as d:
+    acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
+    series.SCRIPTED = Path(__file__).parent / "episodes" / "next"
+    run = lambda now, n: series.step(acc, post=lambda v, t: {"instagram"}, now=now, votes=lambda a, c: n, render=lambda p, v: None, say=lambda *_: None)
+    t0 = datetime.now().astimezone(); run(t0, None); run(t0 + timedelta(hours=23), {"a": 0, "b": 0})
+    assert series.load(acc)["current"]["spoken"].startswith("The pigeon picked"), series.load(acc)["current"]["spoken"][:60]
+old = [ep(1, 9, finale=True, refrain="Very politely.", shots=["crowd", "fry", "overload"])]
+text = series.next_prompt(old, {"kind": "new", "back": None, "premise": "Lies"})
+assert 'not "Very politely."' in text and "CATCHPHRASE is" not in text and "- crowd, fry, overload" in text, "a new story must feel new"
+assert 'CATCHPHRASE is "Very politely."' in series.next_prompt([ep(1, 9, refrain="Very politely.")])
 # --- the wacky ending: random, never the same twice in a row, all used before any repeats, finale only
 from write_episode import TWISTS, prompt
 seen = []
