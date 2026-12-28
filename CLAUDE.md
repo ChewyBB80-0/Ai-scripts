@@ -152,3 +152,9 @@ reviewed and posted without issues.
 | `tiktok_upload.py` / `tiktok_queue.py` | TikTok posting + the Discord tap-to-approve gate |
 | `output/pending_review/` | Videos waiting for your approval |
 | `output/post_log.csv` | Record of everything actually posted |
+
+## CHANGES 2026-12-24 (car channel):
+
+- Rusty now faces right, towards Sparky. Unflipped originals: branding/carveteran/faces_original_unflipped/.
+- Background rotation is four folders with equal odds, one per video: gameplay (owned), gameplay_cc (CC GTA), road (Pexels), gta6_cc (16 GTA VI driving clips, CC-BY tagged, credit in CREDIT.txt).
+- Rockstar's fan policy covers non-commercial use only. If a GTA VI video is claimed or struck, rename gta6_cc to _gta6_cc to pull it from rotation.

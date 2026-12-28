@@ -471,14 +471,15 @@ def _weighted_set_choice(sets: list[Path], rng) -> Path:
     scaled up ~1.78x and then cropped to the middle ~32% of its width, so it
     lands visibly softer and loses whatever was at the sides.
 
-    Portrait sets are therefore weighted 2:1. This also keeps hand-captured
+    Was weighted 2:1 toward portrait until 2026-12-24; now equal. The 2:1 also kept hand-captured
     footage prominent after a large borrowed set is added -- 54 CC clips
     arriving next to 15 owned ones would otherwise have pushed the owned ones
     from half the videos down to a third, which is backwards.
     """
     if len(sets) < 2:
         return sets[0]
-    weights = [2 if _is_vertical_set(d) else 1 for d in sets]
+    # Equal odds since 2026-12-24: Krish wants more footage in rotation than his own.
+    weights = [1 for _ in sets]
     return rng.choices(sets, weights=weights, k=1)[0]
 
 

@@ -119,7 +119,7 @@
     "yt_token": "token_bonus_mammoth.json",
     "footage_dir": "footage/bonus_mammoth",
     "logo": "branding/logo.png",
-    "daily_target": 1,
+    "daily_target": 5,
     "ig_enabled": false,
     "tiktok": false,
     "content_type": "anime",
@@ -142,7 +142,21 @@
     "yt_channel_id": "UC6y42q3Q90GpXqqM57nZPZA",
     "yt_daily_upload_limit": 15,
     "min_gap_hours": 1,
-    "trend_enabled": false
+    "trend_enabled": true
+  },
+  {
+    "id": "storypulseofficial",
+    "name": "StoryPulseOfficial",
+    "enabled": true,
+    "handle": "@StorysPulse",
+    "yt_token": "token_storypulseofficial.json",
+    "yt_channel_id": "UCIMxYnxg4UDrPRj-x5zNxFA",
+    "footage_dir": "footage/storypulseofficial",
+    "ig_enabled": false,
+    "tiktok": false,
+    "daily_target": 5,
+    "trend_enabled": true,
+    "content_type": "story"
   },
   {
     "id": "thisseriesexe",
