@@ -60,11 +60,15 @@
   },
   {
    "say": "I froze so often, my neighbour Granny always carried me home.",
-   "shot": "grannysays",
+   "shot": "grannycarry",
    "tags": [
     {
      "text": "60%",
      "color": "green"
+    },
+    {
+     "text": "5%",
+     "color": "red"
     }
    ]
   },
@@ -158,7 +162,7 @@
   },
   {
    "say": "He had a second cable. I followed it.",
-   "shot": "behind",
+   "shot": "cable",
    "tags": []
   },
   {

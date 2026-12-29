@@ -86,19 +86,15 @@
   },
   {
    "say": "So I ran a cable from Chad to Granny.",
-   "shot": "feet",
+   "shot": "cable",
    "tags": []
   },
   {
    "say": "At three, Chad fell asleep.",
-   "shot": "tuckin",
+   "shot": "chadsleep",
    "tags": [
     {
      "text": "100%",
-     "color": "green"
-    },
-    {
-     "text": "60%",
      "color": "green"
     }
    ]
@@ -268,8 +264,13 @@
   },
   {
    "say": "She went for a run. On Tuesday.",
-   "shot": "behind",
-   "tags": []
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
   },
   {
    "say": "I got tired just watching her.",

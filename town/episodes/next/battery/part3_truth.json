@@ -55,7 +55,7 @@
   },
   {
    "say": "But a hundred cables run under her door.",
-   "shot": "door",
+   "shot": "cable",
    "tags": []
   },
   {
@@ -249,9 +249,14 @@
    "sfx": "boom"
   },
   {
-   "say": "She jumped up, and she was gone.",
-   "shot": "behind",
-   "tags": []
+   "say": "She jumped up, and ran straight past him.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
   },
   {
    "say": "She says, I never sit down.",

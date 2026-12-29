@@ -486,7 +486,7 @@ for m in MOUTHS:
 exec(compile((Path(__file__).resolve().parent / "places.py").read_text(encoding="utf-8"), "places.py", "exec"))
 TICKS = []         # a shot adds functions f(t), t from 0 to 1, for things that move by themselves (clock hands); f(0) and f(1) must match
 if DETAILED:
-    for extra in ("angles.py", "objects.py", "actions.py", "actions2.py"):
+    for extra in ("angles.py", "objects.py", "actions.py", "actions2.py", "actions3.py"):
         extra = Path(__file__).resolve().parent / extra
         if extra.exists(): exec(compile(extra.read_text(encoding="utf-8"), extra.name, "exec"))
 

@@ -114,6 +114,12 @@ if HD:
         "argue":        (2, False, (.5, .5, 1.0),  (.5, .46, 1.14)),
         "whisper":      (2, False, (.5, .5, 1.0),  (.5, .45, 1.12)),
         "eat":          (1, False, (.5, .5, 1.0),  (.5, .47, 1.12)),
+        "grannyrun":    (1, False, (.5, .5, 1.0),  (.5, .46, 1.14)),
+        "grannycarry":  (2, False, (.5, .5, 1.0),  (.5, .47, 1.12)),
+        "grannynod":    (1, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
+        "chadsleep":    (1, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
+        "cable":        (0, False, (.5, .5, 1.0),  (.52, .46, 1.14)),
+        "soup":         (2, False, (.5, .5, 1.0),  (.5, .46, 1.12)),
     }
 BARE = {"chalkboard": (240, 243, 232), "wantedposter": (58, 34, 20)}       # chalk and ink, no sign behind the words
 CLIPS = {"crowd": 90, "race": 90, "balloon": 90, "aerial": 90}                           # real movement: this many frames, spread over the beat

@@ -55,7 +55,7 @@
   },
   {
    "say": "She does. A hundred cables run under her door.",
-   "shot": "door",
+   "shot": "cable",
    "tags": []
   },
   {
@@ -70,8 +70,12 @@
   },
   {
    "say": "And she gives us free soup. Every bowl fills you up one percent.",
-   "shot": "eat",
+   "shot": "soup",
    "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    },
     {
      "text": "20%",
      "color": "gold"
@@ -229,11 +233,11 @@
   },
   {
    "say": "The jogger's still frozen. She's passed him nine times today.",
-   "shot": "jogger",
+   "shot": "grannyrun",
    "tags": [
     {
-     "text": "5%",
-     "color": "red"
+     "text": "4,000%",
+     "color": "green"
     }
    ]
   },
