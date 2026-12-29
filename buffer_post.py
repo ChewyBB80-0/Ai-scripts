@@ -15,6 +15,7 @@ posts waiting at a time.
 import base64
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -86,9 +87,9 @@ def _upload(path, organization):
 
 
 def fit(caption):
-    """The caption, cut at a word if it is longer than TikTok allows."""
+    """The caption for TikTok: without Instagram's own tag, and cut at a word if it is longer than allowed."""
     units = lambda s: len(s.encode("utf-16-le")) // 2
-    caption = caption.strip()
+    caption = re.sub(r"#reels\b[ \t]*", "", caption, flags=re.I).strip()
     while units(caption) > MAX_CAPTION:
         caption = caption[:-1].rsplit(None, 1)[0]
     return caption

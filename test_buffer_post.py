@@ -5,6 +5,8 @@ from unittest import mock
 import buffer_post as bp
 from accounts import Account, all_accounts
 
+assert bp.fit("Hi\n\n#reels #fyp #reelsmith") == "Hi\n\n#fyp #reelsmith"
+names = [a.buffer_tiktok for a in all_accounts() if a.buffer_tiktok]; assert len(names) == len(set(names)) <= 3, "one TikTok each, and three on the free plan"
 assert all(isinstance(a.buffer_tiktok, str) for a in all_accounts())
 assert bp.fit("a b") == "a b" and len(bp.fit("word " * 900)) <= 2200 and bp.fit("word " * 900).endswith("word")
 assert len(bp.fit("😬 " * 1500).encode("utf-16-le")) // 2 <= 2200, "emoji count double"

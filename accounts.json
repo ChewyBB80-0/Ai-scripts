@@ -108,6 +108,7 @@
     "promo_ig": "",
     "promo_yt": "",
     "tiktok": true,
+    "buffer_tiktok": "thecarveteran",
     "yt_channel_id": "UCyGNZ-B_EFH3330JLgCdSrg",
     "trend_enabled": true
   },
@@ -170,6 +171,7 @@
     "daily_target": 3,
     "ig_enabled": true,
     "tiktok": false,
+    "buffer_tiktok": "this_series.exe",
     "content_type": "town",
     "yt_tags": ["shorts", "in this town", "animation", "comedy", "storytime", "you decide"],
     "yt_hashtags": "#shorts #inthistown #animation #comedy #youdecide",
