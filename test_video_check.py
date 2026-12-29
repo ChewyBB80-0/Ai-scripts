@@ -83,7 +83,9 @@ with tempfile.TemporaryDirectory() as t:
         # a platform the channel does not use is not "missing", unless it was asked for by name
         acc.yt_enabled = True; errors.clear()
         assert bot._post_video(t / "quiet.mp4", "x", acc) == {"youtube"} and not errors, errors
-        assert bot._post_video(t / "quiet.mp4", "x", acc, "both") == {"youtube"} and "Partial post" in errors[0], errors
+        assert bot._post_video(t / "quiet.mp4", "x", acc, "both") == {"youtube"} and not errors, errors      # what the hourly run sends
+        assert bot._post_video(t / "quiet.mp4", "x", acc, ["instagram", "youtube"]) == {"youtube"} and not errors, errors      # a stored part 2
+        assert bot._post_video(t / "quiet.mp4", "x", acc, "instagram") == set() and "Partial post" in errors[0], errors
     import coverage_check as cov
     with mock.patch.multiple(cov, ACCOUNT=acc, platform_start=lambda: {}, coverage=lambda days=None: {"v": {"youtube": True, "instagram": False, "when": 0}}):
         assert cov.gaps(check_deleted=False) == []

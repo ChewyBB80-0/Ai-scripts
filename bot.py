@@ -325,12 +325,12 @@ def _post_video(path: str | Path, title: str, acc: Account,
             "_post_video requires an account. Defaulting silently published "
             "one channel's video under another channel's credentials.")
     base = Path(path).stem
-    asked = platforms
     platforms = _norm_platforms(platforms)
-    if asked is None:
-        # "Everywhere" means everywhere this channel is. Counting a platform it
-        # does not use as missing sent a false alarm for every single video.
-        # A platform that was asked for by name still gets reported.
+    if len(platforms) > 1:
+        # "Both" means everywhere this channel is; the hourly run always asks for
+        # both. Counting a platform the channel does not use as missing sent a
+        # false alarm for every single video. One platform asked for by itself
+        # still gets reported.
         platforms -= {p for p, on in (("youtube", acc.yt_enabled), ("instagram", acc.ig_enabled)) if not on}
     _assert_may_post()
     # What actually went out, as opposed to what was asked for. Both platform
