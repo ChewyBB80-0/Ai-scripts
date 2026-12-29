@@ -1,0 +1,283 @@
+{
+ "title": "In this town, Chad was stealing my sleep for a good reason",
+ "follows": "Sell Chad his naps back",
+ "logic": "Because sleep charges you up, I should be full, but I always wake up with nine percent and freeze, so Granny has to carry me home. So when I find a cable sending my sleep to Chad, I turn it around and get all of it back. But now Chad is the tired one, so I offer to sell him his naps for an answer. So he shows me that he gave my sleep to Granny, so that she was strong enough to carry me home. But I only froze because he took my sleep. So I give him his naps back and give Granny my four thousand directly. So she starts jogging, and Chad gives me his usual advice.",
+ "setups": [
+  {
+   "what": "Granny always had to carry the narrator home",
+   "shown": 5,
+   "matters": 18
+  },
+  {
+   "what": "Chad's advice is try sleeping more",
+   "shown": 4,
+   "matters": 26
+  },
+  {
+   "what": "a cable took the narrator's sleep",
+   "shown": 7,
+   "matters": 19
+  }
+ ],
+ "caption": "Chad stole my sleep. The reason is so dumb it's sweet 😴 You pick what I do next.",
+ "refrain": "Try sleeping more.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Sleep charges you up. At five percent, you freeze.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I slept ten hours a night, and woke up with nine.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad's advice? Try sleeping more.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "I froze so often, my neighbour Granny always carried me home.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I looked under my bed.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "There was a cable. It sent my sleep to Chad!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "So I turned it around. Now I get Chad's sleep.",
+   "shot": "feet",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "He naps all day. By Friday, I had four thousand!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "four",
+    "text": "4,000%",
+    "color": "green"
+   },
+   "sfx": "pop"
+  },
+  {
+   "say": "And Chad had nine.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, sell Chad his naps back.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I said, one nap costs one answer.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "1 NAP = 1 WHY",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Why did you steal my sleep?",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    },
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, it wasn't for me.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He had a second cable. I followed it.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "It went under Granny's door.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "He'd been giving my sleep to Granny!",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So she'd be strong enough to carry me home.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "But I only froze because he took my sleep!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "I said, that's the dumbest thing I've ever heard.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    },
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, I know. I was tired.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I gave him back his naps. For free.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    },
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But I'd saved up four thousand. So I gave it to Granny.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "FOR GRANNY",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "She says, I may never sit down again.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "And I'm back at nine.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad walked by. He said, see? Try sleeping more.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ],
+   "zoom": "tag"
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Race Granny",
+  "b": "Unplug Granny"
+ }
+}

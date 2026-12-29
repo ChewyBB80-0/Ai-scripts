@@ -1,0 +1,296 @@
+{
+ "title": "In this town, I moved the clock and nobody complained",
+ "follows": "Mess with Chad's clock",
+ "logic": "Because Granny was the only one who voted for Chad, he thanks her every morning at six. But her sign says she loves it, so she hates it, so I turn the clock back six hours. Because everybody uses that clock, the whole town sleeps until noon and loves it. But Chad sees that the sun is too high, so I tell him the clock is fine, and that lie floats over my head. So for once he looks up, and he knows. So I tell him about Granny, and she says she kept quiet because he looked happy. But the town wants whoever moved the clock to be mayor, so Chad and Granny both say it was them, and both of them run.",
+ "setups": [
+  {
+   "what": "whatever a sign says is not true",
+   "shown": 2,
+   "matters": 19
+  },
+  {
+   "what": "Chad never looks at other people's signs",
+   "shown": 7,
+   "matters": 18
+  },
+  {
+   "what": "Granny hates six o'clock",
+   "shown": 6,
+   "matters": 20
+  },
+  {
+   "what": "Chad wanted to be mayor",
+   "shown": 3,
+   "matters": 24
+  }
+ ],
+ "caption": "I broke the town clock and accidentally fixed the town 🕕 You pick who gets my vote.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So whatever it says, it isn't true.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "SIGN = LIE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad ran for mayor, and lost to a pigeon.",
+   "shot": "birdmayor",
+   "tags": [
+    {
+     "text": "MAYOR PIGEON",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Only Granny voted for him.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD FANS: 1",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "So he thanks her. Every morning at six.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Her sign says, I love it. So she hates it.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Chad never looks at other people's signs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one morning, she fell asleep in the middle of hello.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, mess with Chad's clock.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "But Chad's clock is the town clock. Everybody uses it.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "That night, I turned it back six hours.",
+   "shot": "clock",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "The whole town slept until noon.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "ZZZ",
+     "color": "white"
+    },
+    {
+     "text": "ZZZ",
+     "color": "white"
+    },
+    {
+     "text": "ZZZ",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Even the school opened after lunch.",
+   "shot": "schoolback",
+   "tags": [
+    {
+     "text": "NO MORNINGS",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Best day ever.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "NO MORNINGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But Chad looked at the sun, and then at the clock.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He asked me, is that clock right?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, the clock is fine.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "fine",
+    "text": "CLOCK IS FINE",
+    "color": "red"
+   },
+   "sfx": "zap"
+  },
+  {
+   "say": "And for once, Chad read my sign.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "CLOCK IS FINE",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "He said, signs are lies. You broke it!",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "CLOCK IS FINE",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "So I told him. Granny hates six o'clock.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "He asked her, why didn't you say so?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said, you looked so happy.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then the whole town showed up.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "They said, whoever moved that clock should be mayor!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "CLOCK IS FINE",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "Granny said, it was me! Chad said, no, it was me!",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "CLOCK IS FINE",
+     "color": "red"
+    },
+    {
+     "text": "IT WAS ME",
+     "color": "red"
+    },
+    {
+     "text": "IT WAS ME",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "So now they're both running for mayor.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD vs GRANNY",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  }
+ ],
+ "vote": {
+  "ask": "Who gets my vote?",
+  "a": "Vote for Chad",
+  "b": "Vote for Granny"
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "title": "In this town, I hid Granny and the whole town went looking",
+ "follows": "Hide Granny at my place",
+ "logic": "Because Granny was the only one who voted for Chad, he thanks her every morning at six. But her sign says she loves it, so she hates it, so I hide her at my place. But then Chad asks me where she is, so I lie, and the lie floats over my head. Because he is so worried, he gets the whole town to search the woods, and I have to help with my sign on. But I can't stand how sad he is, so I tell him to look up. Because signs are lies, he knows she is at my place. So Granny tells him the truth, and he moves his thank you to noon. Because the town saw how much he cares, it wants a new vote, but Granny runs too, so that she can ban six o'clock.",
+ "setups": [
+  {
+   "what": "whatever a sign says is not true",
+   "shown": 2,
+   "matters": 20
+  },
+  {
+   "what": "Chad never looks at other people's signs",
+   "shown": 7,
+   "matters": 19
+  },
+  {
+   "what": "Chad lost the vote for mayor",
+   "shown": 3,
+   "matters": 26
+  },
+  {
+   "what": "Granny hates six o'clock",
+   "shown": 6,
+   "matters": 27
+  }
+ ],
+ "caption": "I hid a ninety year old. It went downhill fast 👵 You pick who gets my vote.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So whatever it says, it isn't true.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "SIGN = LIE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad ran for mayor, and lost to a pigeon.",
+   "shot": "birdmayor",
+   "tags": [
+    {
+     "text": "MAYOR PIGEON",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Only Granny voted for him.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD FANS: 1",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "So he thanks her. Every morning at six.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Her sign says, I love it. So she hates it.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Chad never looks at other people's signs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, he came at five.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, hide Granny at my place.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I carried her over, and she finally slept.",
+   "shot": "carry",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At six, Chad knocked on my door.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "He asked, have you seen Granny?",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "I said, no Granny here.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "here",
+    "text": "NO GRANNY HERE",
+    "color": "red"
+   },
+   "sfx": "zap"
+  },
+  {
+   "say": "Chad got so worried, he woke up the whole town.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "They searched every house. I said I'd check mine.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "EMPTY",
+     "color": "white"
+    },
+    {
+     "text": "EMPTY",
+     "color": "white"
+    },
+    {
+     "text": "EMPTY",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Then they searched the woods.",
+   "shot": "forestback",
+   "tags": []
+  },
+  {
+   "say": "And I had to help. With this over my head.",
+   "shot": "forest",
+   "tags": [
+    {
+     "text": "NO GRANNY HERE",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "Chad said, what if she's scared?",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "I couldn't take it. I said, Chad, look up.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "NO GRANNY HERE",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He read it. He said, signs are lies.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So she's at your place!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "NO GRANNY HERE",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Granny told him, I hate six o'clock.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He asked, why didn't you say so?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said, you looked so happy.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Now he thanks her at noon.",
+   "shot": "clock",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And the town said, Chad really cares. Let's vote again!",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "NEW VOTE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, then I'm running too. To ban six o'clock.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  }
+ ],
+ "vote": {
+  "ask": "Who gets my vote?",
+  "a": "Vote for Chad",
+  "b": "Vote for Granny"
+ }
+}

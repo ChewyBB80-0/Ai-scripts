@@ -1,0 +1,270 @@
+{
+ "title": "In this town, somebody leaves blankets at night and I caught him",
+ "follows": "Catch Chad being nice",
+ "logic": "Because I owe a hundred hugs, my door rejects me and I sleep in my car, but I always wake up under a blanket. But nobody knows who brings it, and everybody thinks Chad is mean, because he never hugs anybody. So when they leave him out of the party, I stay awake to prove it is him. But he runs, and when I follow him he leaves a blanket at every house. So that is why the whole town says thank you, whoever you are. So I tell everybody, and they are all nice to Chad back. But that means that he owes a hundred hugs, and he doesn't do hugs.",
+ "setups": [
+  {
+   "what": "everybody in town thanks somebody they never saw",
+   "shown": 6,
+   "matters": 19
+  },
+  {
+   "what": "the narrator wakes up under a blanket",
+   "shown": 4,
+   "matters": 16
+  },
+  {
+   "what": "nobody invited Chad to the party",
+   "shown": 9,
+   "matters": 23
+  }
+ ],
+ "caption": "I caught Chad doing something terrible: being nice 🫣 You pick what I do next.",
+ "refrain": "Thank you, whoever you are.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Somebody's nice to you? You owe them a hug.",
+   "shot": "hugall",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I owe a hundred, so my own door rejects me.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I sleep in my car. But I wake up under a blanket.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I never see who. I say, thank you, whoever you are.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Everybody here says it. Every morning. Weird.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "It's not my friend Chad. He says, I don't do hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Everybody thinks he's mean.",
+   "shot": "rivals",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, they didn't invite him to the party.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "NO CHADS",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "But he looked really tired. Every single day.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "You picked, catch Chad being nice.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "That night, I only pretended to sleep.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon kept watch from the roof.",
+   "shot": "roof",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    },
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "At midnight, the pigeon went, coo!",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I opened my eyes. It was Chad!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He put a blanket on me, and ran.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So I followed him.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He left one at Granny's. Then next door. Then everywhere.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "BLANKET",
+     "color": "gold"
+    },
+    {
+     "text": "BLANKET",
+     "color": "gold"
+    },
+    {
+     "text": "BLANKET",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "That's why everybody says, thank you, whoever you are!",
+   "shot": "crowdtop",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "I said, why don't you tell them?",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He said, then they'd be nice back.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I told them anyway.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So they threw Chad a party. All hundred of them.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "THANK YOU CHAD",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Now Chad owes a hundred hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "zoom": "tag"
+  },
+  {
+   "say": "And Chad doesn't do hugs.",
+   "shot": "chadface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Teach Chad to hug",
+  "b": "Hide Chad in my car"
+ }
+}

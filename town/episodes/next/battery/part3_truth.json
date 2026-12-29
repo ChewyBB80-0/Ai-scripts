@@ -1,0 +1,273 @@
+{
+ "title": "In this town, I told Granny who's really charging her",
+ "follows": "Tell Granny the truth",
+ "logic": "Because Granny is ninety and too proud to plug in, a hundred of us secretly charge her. But every day she needs more, so I drop to six percent and tell her the truth. But she already knows, because she is passing it on to the jogger, who used up his battery carrying her shopping. But he runs one lap every morning and freezes before he gets home, so it never ends. So I push him home to his own plug. Because Granny no longer has to feed him, everything the town gives her stays, so after four days she has four thousand percent and starts running herself.",
+ "setups": [
+  {
+   "what": "the same jogger is frozen every morning",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "a hundred cables charge Granny",
+   "shown": 4,
+   "matters": 21
+  },
+  {
+   "what": "Granny says I never plug in",
+   "shown": 3,
+   "matters": 25
+  }
+ ],
+ "caption": "I told Granny our secret. She had a bigger one 🔋 You pick what I do next.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "At five percent, you freeze. Every morning, this jogger's frozen in the same spot.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny's ninety, and she says, I never plug in.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But a hundred cables run under her door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "We each give her one percent. It's a secret, because she's proud.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "1% EACH",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, she needed two percent each.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "2%",
+     "color": "gold"
+    },
+    {
+     "text": "2%",
+     "color": "gold"
+    },
+    {
+     "text": "2%",
+     "color": "gold"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "By Friday, it was ten.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "10% EACH",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I was down to six.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Where was it all going?",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, tell Granny the truth.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I said, the whole town is charging you.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    },
+    {
+     "text": "100%",
+     "color": "green"
+    },
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "She said, I know. And I charge the jogger.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "She had her own cable. It ran to him.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "He used up his battery carrying her shopping.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So every night, she charges him back up.",
+   "shot": "bell",
+   "tags": []
+  },
+  {
+   "say": "Every morning, he runs one lap, and freezes again.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "He never makes it home to his own plug!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "So I put him in my car, and pushed.",
+   "shot": "push",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He's home! He plugged in!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Now Granny had nobody to charge.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But nobody told the town to stop.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "10%",
+     "color": "gold"
+    },
+    {
+     "text": "10%",
+     "color": "gold"
+    },
+    {
+     "text": "10%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "A hundred neighbours, ten percent each, every day.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Four days later, Granny hit four thousand.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "She jumped up, and she was gone.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "She says, I never sit down.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "zoom": "tag"
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Race Granny",
+  "b": "Unplug Granny"
+ }
+}

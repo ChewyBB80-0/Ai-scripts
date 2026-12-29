@@ -1,0 +1,249 @@
+{
+ "title": "In this town, I tried to hug a hundred people at once",
+ "follows": "Hug all 100 at once",
+ "logic": "Because the whole town was nice to me, I owe a hundred hugs, and my door won't open. But every time I pay one, that person is nice to me again, so my number never goes down. So I ring the bell and hug everybody at once, before anybody can be nice. Because it all happens in one second, I drop to zero and finally get home. But Chad was standing next to me in that hug, and nobody owed him one. Because a hug for no reason means you owe one back, he now owes one to all hundred people.",
+ "setups": [
+  {
+   "what": "a hug for no reason means you owe one back",
+   "shown": 3,
+   "matters": 22
+  },
+  {
+   "what": "everybody is nice again after a hug",
+   "shown": 7,
+   "matters": 16
+  },
+  {
+   "what": "the narrator wants his bed",
+   "shown": 5,
+   "matters": 18
+  }
+ ],
+ "caption": "I found a loophole in hugging. Chad found the other end of it 😬 You pick what I do next.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Somebody's nice to you? You owe them a hug.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Somebody hugs you for no reason? You owe one back.",
+   "shot": "hugall",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your own door rejects you.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I owe a hundred. I just want my bed.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I hug Granny. She says, how sweet, and gives me soup.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "99 HUGS",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "soup",
+    "text": "100 HUGS",
+    "color": "red"
+   }
+  },
+  {
+   "say": "So I owe her again.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "They all do it. Hug, soup. Hug, soup.",
+   "shot": "hugall",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one night, I'd hugged for nine hours.",
+   "shot": "clock",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "I still owed a hundred.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, hug all hundred at once.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I rang the town bell.",
+   "shot": "bell",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And the whole town came running.",
+   "shot": "chase",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I yelled, everybody hug!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One hug. A hundred people.",
+   "shot": "grouphug",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "people",
+    "text": "0 HUGS",
+    "color": "green"
+   },
+   "sfx": "pop"
+  },
+  {
+   "say": "And nobody had time to make soup.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I ran home before anyone could be nice.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "My door opened! I slept in my bed!",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Next morning, Chad was at my door.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "He said, I was next to you in that hug.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So everybody hugged him too. For no reason.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "And if you get hugged for no reason, you owe one back!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "Now Chad owes a hundred hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "And Chad doesn't do hugs.",
+   "shot": "chadface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Teach Chad to hug",
+  "b": "Hide Chad in my car"
+ }
+}

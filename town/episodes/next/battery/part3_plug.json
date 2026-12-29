@@ -1,0 +1,296 @@
+{
+ "title": "In this town, Chad's only job is to sleep",
+ "follows": "Plug Granny into Chad",
+ "logic": "Because sleep charges you up and Chad naps like a champion, he always has battery to spare. But Granny is ninety and runs out by lunch, so I run a cable from Chad to her. So whenever Chad sleeps, Granny gets up. But when he wakes up to dance, she stops. So the whole town helps him sleep longer by staying silent. Because he sleeps for a whole week, everything he doesn't need goes to Granny. So she hits four thousand and starts jogging, and Chad gives me his usual advice.",
+ "setups": [
+  {
+   "what": "sleep charges you up",
+   "shown": 3,
+   "matters": 21
+  },
+  {
+   "what": "Chad's advice is try sleeping more",
+   "shown": 5,
+   "matters": 28
+  },
+  {
+   "what": "Granny is empty by lunch",
+   "shown": 6,
+   "matters": 23
+  }
+ ],
+ "caption": "We put Chad to bed for a week. For science 😴 You pick what I do next.",
+ "refrain": "Try sleeping more.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "At five percent, you freeze.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Sleep charges you up.",
+   "shot": "awake",
+   "tags": []
+  },
+  {
+   "say": "Nobody sleeps like Chad. He naps every day at three.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad's advice for everything? Try sleeping more.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "But Granny's ninety. She's always empty by lunch.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "90 YEARS OLD",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, she froze in the middle of her favourite song.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, plug Granny into Chad.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I ran a cable from Chad to Granny.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "At three, Chad fell asleep.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    },
+    {
+     "text": "60%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And Granny got up!",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "She sang so loud, Chad woke up and danced with us.",
+   "shot": "dance",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "green"
+    },
+    {
+     "text": "100%",
+     "color": "green"
+    },
+    {
+     "text": "60%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Wait. If Chad's dancing, who's sleeping?",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Nobody. So Granny froze again.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "So Chad had to go back to sleep.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "green"
+    },
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And this time, the whole town helped.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "I tucked him in.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    },
+    {
+     "text": "60%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Nobody was allowed to make a sound.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "SHH",
+     "color": "white"
+    },
+    {
+     "text": "SHH",
+     "color": "white"
+    },
+    {
+     "text": "SHH",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Even the pigeon whispered.",
+   "shot": "whisper",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "green"
+    },
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "One day passed. Then two. Then seven.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "That's a whole week of sleep.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "7 DAYS",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Everything Chad didn't need went down the cable.",
+   "shot": "feet",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Granny hit four thousand percent.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Chad finally woke up. Best week of his life.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He asked, where's Granny?",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "She went for a run. On Tuesday.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "I got tired just watching her.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "He said, try sleeping more.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ],
+   "zoom": "tag"
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Race Granny",
+  "b": "Unplug Granny"
+ }
+}

@@ -1,11 +1,11 @@
 {
  "title": "In this town, I blamed a pigeon to keep my best friend",
- "logic": "Because your last lie floats over your head, mine says I voted for Chad, and I didn't. But Chad counts his votes and one is missing, so he asks where mine is. Because the pigeon steals things, I blame him, so the whole town wants him. But he is innocent as far as I know, so I take it back. But Chad sees that my sign never changed, and a new lie always makes a new sign, so what I made up was true. So we look under the hat and find a stolen vote for Chad. Because Granny's sign is a lie, the vote must be hers. But now Chad knows I never voted for him, so I say he is my only friend, and because my sign stays the same, he knows it is true. So now he thanks Granny every morning at six.",
+ "logic": "Because your last lie floats over your head, mine says I voted for Chad, and I didn't. But Chad counts his votes and one is missing, so he asks where mine is. Because the pigeon steals things, I blame him, so the whole town wants him. But I think he is innocent, so I take it back. But Chad saw that my sign never changed when I blamed the pigeon, and a new lie always makes a new sign, so it was true. So we look under the hat and find a stolen vote for Chad. Because Granny's sign is a lie, the vote must be hers. But now Chad knows I never voted for him, so I say he is my only friend, and because my sign stays the same, he knows it is true. So now he thanks Granny every morning at six.",
  "setups": [
   {
    "what": "a new lie always makes a new sign",
    "shown": 4,
-   "matters": 20
+   "matters": 18
   },
   {
    "what": "Granny's sign says she voted for the pigeon, and signs are lies",
@@ -68,7 +68,7 @@
    ]
   },
   {
-   "say": "A pigeon won. He's the mayor.",
+   "say": "The pigeon won. He's the mayor.",
    "shot": "birdmayor",
    "tags": [
     {
@@ -89,7 +89,7 @@
    ]
   },
   {
-   "say": "But I told him I voted for him too.",
+   "say": "But I told him he had mine too.",
    "shot": "duo",
    "tags": []
   },
@@ -100,7 +100,7 @@
    "sfx": "powerdown"
   },
   {
-   "say": "He asked me, where's your vote?",
+   "say": "He asked, where's your vote?",
    "shot": "chadsays",
    "tags": [
     {
@@ -125,7 +125,7 @@
    ]
   },
   {
-   "say": "He steals things. Like that hat.",
+   "say": "He steals things. Like the mayor's hat.",
    "shot": "mayorhat",
    "tags": []
   },
@@ -161,8 +161,13 @@
   },
   {
    "say": "He looked so innocent.",
-   "shot": "heroface",
-   "tags": []
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ]
   },
   {
    "say": "So I told Chad, I made that up.",
@@ -179,7 +184,7 @@
    ]
   },
   {
-   "say": "He said, then why is your sign the same?",
+   "say": "He said, but when you blamed him, your sign never changed.",
    "shot": "chadsays",
    "tags": [
     {
@@ -189,7 +194,7 @@
    ]
   },
   {
-   "say": "It still said, I voted for Chad.",
+   "say": "So I looked up. Same sign!",
    "shot": "shock",
    "tags": [
     {
@@ -200,14 +205,9 @@
    "zoom": "tag"
   },
   {
-   "say": "No new sign? Then it wasn't a lie.",
-   "shot": "chalkboard",
-   "tags": [
-    {
-     "text": "LIE = NEW SIGN",
-     "color": "white"
-    }
-   ]
+   "say": "So blaming him wasn't a lie!",
+   "shot": "heroface",
+   "tags": []
   },
   {
    "say": "The pigeon really stole a vote!",
@@ -227,7 +227,7 @@
    "tags": []
   },
   {
-   "say": "And there was one more vote for Chad.",
+   "say": "There was one more vote for Chad.",
    "shot": "counter",
    "tags": [
     {
@@ -272,7 +272,7 @@
    "sfx": "boom"
   },
   {
-   "say": "Then Chad looked at mine. So you didn't?",
+   "say": "Then Chad read my sign. So you didn't?",
    "shot": "chadface",
    "tags": []
   },
@@ -291,7 +291,7 @@
    ]
   },
   {
-   "say": "And my sign didn't change.",
+   "say": "My sign didn't change. So he knew it was true.",
    "shot": "hug",
    "tags": [
     {
@@ -305,12 +305,12 @@
    ]
   },
   {
-   "say": "Now he thanks Granny. Every morning at six.",
+   "say": "Now he thanks Granny for it. Every morning at six.",
    "shot": "clock",
    "tags": []
   },
   {
-   "say": "Her new sign says, I love it.",
+   "say": "Her new sign says, I love it. Poor Granny.",
    "shot": "grannysays",
    "tags": [
     {

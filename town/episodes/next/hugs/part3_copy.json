@@ -1,0 +1,282 @@
+{
+ "title": "In this town, I copied Chad for one day and he hated it",
+ "follows": "Copy Chad for a day",
+ "logic": "Because Chad doesn't do hugs, he never pays me back for tucking him in, so his door stays locked, so I have to tuck him in again. But he is the coolest guy in town, so I copy him for a day. But cool people don't tuck anybody in, so at midnight Chad comes to my door. So I understand that he could have paid me back any time, but he likes being tucked in. So I say his own line back to him, and he has to hug me to get it. But Granny sees it and tells everybody, so the whole town tucks him in. So now he owes a hundred hugs, and he doesn't do hugs.",
+ "setups": [
+  {
+   "what": "Chad owes a hug because the narrator tucks him in",
+   "shown": 6,
+   "matters": 17
+  },
+  {
+   "what": "Chad's line is I don't do hugs",
+   "shown": 4,
+   "matters": 19
+  },
+  {
+   "what": "a nice thing means you owe a hug",
+   "shown": 2,
+   "matters": 25
+  }
+ ],
+ "caption": "I acted like Chad for one day. He did NOT like it 😎 You pick what I do next.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Somebody's nice to you? You owe them a hug.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door won't open.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad owes me one. But he says, I don't do hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So he sleeps in his car. And I tuck him in.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "What does he owe me for? For tucking him in.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "But he's the coolest guy in town.",
+   "shot": "rivals",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I thought, what if I were cool too?",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You picked, copy Chad for a day.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Granny said, good morning!",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I said, I don't do mornings, bro. I felt amazing.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "That night, I went straight to bed.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Cool people don't tuck anybody in.",
+   "shot": "awake",
+   "tags": []
+  },
+  {
+   "say": "At midnight, somebody knocked.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It was Chad. He said, you forgot something.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, what? He looked at his car.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "He wanted to be tucked in!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "He could've paid me back any time. He just likes it.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I said, I don't do tucking, bro.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, fine. One hug.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Best hug of my life.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But Granny saw everything.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She told the whole town what Chad likes.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "So the next night, they all came to tuck him in.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "GOODNIGHT CHAD",
+     "color": "white"
+    },
+    {
+     "text": "GOODNIGHT CHAD",
+     "color": "white"
+    },
+    {
+     "text": "GOODNIGHT CHAD",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "That's a hundred nice things.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Now Chad owes a hundred hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "And Chad doesn't do hugs.",
+   "shot": "chadface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Teach Chad to hug",
+  "b": "Hide Chad in my car"
+ }
+}

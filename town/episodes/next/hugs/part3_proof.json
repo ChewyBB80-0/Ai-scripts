@@ -1,0 +1,302 @@
+{
+ "title": "In this town, I set a trap to prove Chad hugged me",
+ "follows": "Prove the hug happened",
+ "logic": "Because everybody copies Chad and Chad says he doesn't do hugs, nobody pays their hugs, so the whole town gets locked out. But Chad did hug me once, so if I can prove it, everybody will copy that instead. But the only witness is a pigeon, so I need to catch Chad being nice. Because he always brings a blanket to somebody who is cold, I wait in my car without one. So he comes at midnight, I owe him a hug, and I pay it in front of the whole town. So everybody copies him and every door opens. But they copy the blanket too, so Chad gets a hundred blankets and owes a hundred hugs.",
+ "setups": [
+  {
+   "what": "a nice thing means you owe a hug",
+   "shown": 2,
+   "matters": 25
+  },
+  {
+   "what": "everybody copies Chad",
+   "shown": 4,
+   "matters": 21
+  },
+  {
+   "what": "the whole town is locked out",
+   "shown": 6,
+   "matters": 22
+  },
+  {
+   "what": "Chad brings a blanket to anybody who is cold",
+   "shown": 12,
+   "matters": 15
+  }
+ ],
+ "caption": "I set a trap for the nicest man in town 🪤 You pick what I do next.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Somebody's nice to you? You owe them a hug.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door won't open.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Everybody copies Chad. And Chad says, I don't do hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one night, nobody would hug anybody.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "The whole town was locked out.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Chad hugged me once! He says it never happened.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "If I prove it, they'll all copy that.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, prove the hug happened.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "The pigeon saw it. But all he says is coo.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "So I needed to catch Chad being nice.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "If somebody's cold, he secretly brings them a blanket.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So I sat in my car with no blanket, and waited.",
+   "shot": "heroshiver",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Midnight.",
+   "shot": "bell",
+   "tags": []
+  },
+  {
+   "say": "Somebody put a blanket on me!",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "flip": {
+    "at": "me",
+    "text": "1 HUG",
+    "color": "red"
+   },
+   "sfx": "pop"
+  },
+  {
+   "say": "I yelled, got you!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "It was Chad. He said, I was just walking by.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "With a blanket?",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Now I owed him one. He sighed, and said, fine.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So we hugged. In front of the whole town.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "flip": {
+    "at": "town",
+    "text": "0 HUGS",
+    "color": "green"
+   }
+  },
+  {
+   "say": "And they all copied him.",
+   "shot": "grouphug",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Every door opened.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "OPEN",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But then they copied the blanket, too.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "They each brought Chad one.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "100 BLANKETS",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "That's a hundred nice things.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Now Chad owes a hundred hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "And Chad doesn't do hugs.",
+   "shot": "chadface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Teach Chad to hug",
+  "b": "Hide Chad in my car"
+ }
+}

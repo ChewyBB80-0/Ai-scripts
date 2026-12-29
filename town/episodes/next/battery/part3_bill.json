@@ -1,0 +1,257 @@
+{
+ "title": "In this town, I sent Granny a bill and she sent one back",
+ "follows": "Send Granny the bill",
+ "logic": "Because Granny is ninety and too proud to plug in, a hundred of us secretly give her one percent a day. So when I drop to six percent, I blame her and send a bill for forty percent. But her soup charges you one percent a bowl, and I have had forty bowls, so she sends me a bill too. But everybody in town eats her soup, so everybody gets one. Because a hundred neighbours owe forty percent each, that is four thousand percent. So we pay it back over a month, and Granny saves it all up. So now she runs past the jogger and never sits down.",
+ "setups": [
+  {
+   "what": "Granny's free soup fills you up one percent a bowl",
+   "shown": 6,
+   "matters": 14
+  },
+  {
+   "what": "a hundred neighbours secretly charge Granny",
+   "shown": 4,
+   "matters": 18
+  },
+  {
+   "what": "Granny says I never plug in",
+   "shown": 3,
+   "matters": 24
+  }
+ ],
+ "caption": "I sent a ninety year old a bill. Big mistake 🍲 You pick what I do next.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "At five percent, you freeze.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny's ninety, and she says, I never plug in.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She does. A hundred cables run under her door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "We each give her one percent a day, in secret.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "1% EACH",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And she gives us free soup. Every bowl fills you up one percent.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I gave my one percent, and dropped to six.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "I thought, she's draining me!",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, send Granny the bill.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "It said, forty days, one percent a day. You owe me forty.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "YOU OWE: 40%",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "I pushed it under her door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "I felt great about it.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Next morning, there was a bill for me.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "It said, soup. Forty bowls.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "YOU OWE: 40%",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Everybody in town got one.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "40 BOWLS",
+     "color": "red"
+    },
+    {
+     "text": "40 BOWLS",
+     "color": "red"
+    },
+    {
+     "text": "40 BOWLS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, but that soup was free!",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "She said, so was my battery.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "She knew the whole time.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "A hundred neighbours. We each owe her forty percent.",
+   "shot": "schoolback",
+   "tags": [
+    {
+     "text": "100 x 40%",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "That's four thousand percent.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So we paid her back, a little after every nap.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And Granny saved up every bit.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "The jogger's still frozen. She's passed him nine times today.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She says, I never sit down.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "zoom": "tag"
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Race Granny",
+  "b": "Unplug Granny"
+ }
+}
