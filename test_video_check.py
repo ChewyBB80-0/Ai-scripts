@@ -80,6 +80,14 @@ with tempfile.TemporaryDirectory() as t:
          mock.patch.object(youtube_upload, "upload_video", return_value="abc") as up, mock.patch.dict(sys.modules, {"discord_notify": mock.Mock()}):
         assert bot._post_video(t / "black.mp4", "x", acc, {"youtube"}) == set() and not up.called and "NOT posted" in errors[0], errors
         assert bot._post_video(t / "quiet.mp4", "x", acc, {"youtube"}) == {"youtube"} and up.called
+        # a platform the channel does not use is not "missing", unless it was asked for by name
+        acc.yt_enabled = True; errors.clear()
+        assert bot._post_video(t / "quiet.mp4", "x", acc) == {"youtube"} and not errors, errors
+        assert bot._post_video(t / "quiet.mp4", "x", acc, "both") == {"youtube"} and "Partial post" in errors[0], errors
+    import coverage_check as cov
+    with mock.patch.multiple(cov, ACCOUNT=acc, platform_start=lambda: {}, coverage=lambda days=None: {"v": {"youtube": True, "instagram": False, "when": 0}}):
+        assert cov.gaps(check_deleted=False) == []
+        acc.ig_enabled = True; assert cov.gaps(check_deleted=False) == [("v", "instagram")]
     with mock.patch.object(youtube_upload, "get_authenticated_service", side_effect=AssertionError("tried to upload")):
         try:
             youtube_upload.upload_video(str(t / "black.mp4"), "x"); raise SystemExit("black video uploaded")

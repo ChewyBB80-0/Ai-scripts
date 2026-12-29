@@ -127,7 +127,7 @@ def _channel_block(acc, bot, cov) -> tuple[list[str], int, int]:
     # this account's before asking. Without this the car channel could sit
     # half-posted indefinitely and the report would never mention it.
     try:
-        cov.LOG = ROOT / acc.post_log
+        cov.LOG, cov.ACCOUNT = ROOT / acc.post_log, acc
         g = cov.gaps(7)
         if g:
             lines.append("┃ ⚠️ " + f"{len(g)} coverage gap(s) — "
