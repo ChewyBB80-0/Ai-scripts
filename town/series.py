@@ -23,7 +23,11 @@ FIRST = TOWN / "episodes" / "battery_percentage.json"
 LANES = {"": (FIRST, "Battery percentage"),
          "hugs": (TOWN / "episodes" / "hugs_you_owe.json", "Hugs you owe"),
          "lies": (TOWN / "episodes" / "last_lie.json", "Your last lie")}
-SCRIPTED = TOWN / "episodes" / "next"      # <slug>_<winner>.json: a hand-written follow-up, used instead of the AI writer
+# Parts written ahead by the owner and Claude. They are used first; the AI writer is only the backup. Two ways to name one:
+#   <slug>_<winner>.json          follows that one episode
+#   <story>/<anything>.json       "follows": the vote option it answers, word for word. "last": true ends the story (its two vote options are
+#                                 the next town rules), and "rule": "..." starts a new story with that rule.
+SCRIPTED = TOWN / "episodes" / "next"
 VOTE_HOURS = 14            # an evening post closes by mid-morning, so every story has its next part ready at noon the next day
 MAX_POST_TRIES = 3
 MAX_WRITES_A_DAY = 3       # each try is several paid AI calls, so a bad day must not turn into one every hour
@@ -621,6 +625,44 @@ def prepare(acc, ep, slug, render=None):
             "vote": {"a": ep["vote"]["a"], "b": ep["vote"]["b"]}, "caption": caption, "video": str(video), "tries": 0}
 
 
+def _same(a, b):
+    plain = lambda t: re.sub(r"[^a-z0-9]+", " ", str(t).lower()).strip()
+    return plain(a) == plain(b) != ""
+
+
+def prepped(lane, slug, winner, picked, used=(), say=print):
+    """The part written ahead for what was just picked, or None. used: titles already posted. A broken file is skipped, not fatal."""
+    folder = SCRIPTED / (lane or "battery")
+    for f in [SCRIPTED / f"{slug}_{winner}.json", *sorted(folder.glob("*.json"))]:
+        if not f.exists():
+            continue
+        try:
+            text = f.read_text(encoding="utf-8")
+            if f.parent == folder and not _same(json.loads(text).get("follows"), picked):
+                continue
+            ep = parse(text)
+        except (ValueError, AttributeError) as e:
+            say(f"[town] {f.name} cannot be used: {e}")
+            continue
+        if ep["title"] not in used:
+            return ep
+    return None
+
+
+def ahead(acc, lane=""):
+    """How many more parts of a story are written, whichever way every vote goes."""
+    state = load(acc, lane)
+    cur = state["current"] or {"slug": LANES[lane][0].stem, "title": "", "vote": json.loads(LANES[lane][0].read_text(encoding="utf-8"))["vote"]}
+    def deep(slug, vote, used, winners="ab"):
+        least = None
+        for w in winners:
+            ep = prepped(lane, slug, w, vote[w], used, lambda _: None)
+            n = 1 + deep("", ep["vote"], used | {ep["title"]}) if ep else 0
+            least = n if least is None else min(least, n)
+        return least
+    return deep(cur["slug"], cur["vote"], {h["title"] for h in state["history"]} | {cur["title"]}, cur.get("winner") or "ab")
+
+
 def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, render=None, say=print, lane=""):
     """Move one story on by one stage. post(video, title) -> set of platforms, or None to never post."""
     now = now or datetime.now().astimezone()
@@ -669,16 +711,17 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
                       | {"season": cur.get("season", 1), "premise": cur.get("premise", first_premise),
                          "finale": cur.get("finale", False), "returns": cur.get("returns"), "twist": cur.get("twist"), "refrain": cur.get("refrain"), "shots": cur.get("shots")}]
     kept = cur.get("written")                 # finished last hour, but the run was cut off before the video was
-    plan = kept["plan"] if kept else plan_next(done)
-    if plan["kind"] == "finale" and not kept:
+    ready = None if kept else prepped(lane, cur["slug"], cur["winner"], cur["winner_text"], {h["title"] for h in done}, say)
+    if ready:
+        plan = {"kind": "new", "premise": ready["rule"]} if ready.get("rule") else {"kind": "finale" if ready.get("last") else "continue"}
+    else:
+        plan = kept["plan"] if kept else plan_next(done)
+    if plan["kind"] == "finale" and not kept and not ready:
         plan["twist"] = pick_twist(done)
         if not awake(done):
             plan["towns"] = pick_towns(done, others=others)
-    scripted = SCRIPTED / f"{cur['slug']}_{cur['winner']}.json"
-    if kept:
-        ep = kept["episode"]
-    elif scripted.exists():
-        ep = parse(scripted.read_text(encoding="utf-8"))
+    if kept or ready:
+        ep = ready or kept["episode"]
     else:
         today = now.date().isoformat()
         tries = cur.get("writes", {}).get(today, 0)
@@ -690,11 +733,9 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
         ep = draft(done, ask, plan, others, better)
         cur["written"] = {"episode": ep, "plan": plan, "improve": better}
         save(acc, state, lane)
-    if scripted.exists():
-        plan = {"kind": "continue"}
-        if cur["by"] != "viewers":
-            for b in ep["beats"]:
-                b["say"] = b["say"].replace("You picked", "The pigeon picked")
+    if ready and cur["by"] != "viewers":
+        for b in ep["beats"]:
+            b["say"] = b["say"].replace("You picked", "The pigeon picked")
     if plan.get("towns"):
         ep["vote"].update(zip("ab", plan["towns"]))
     slug = f"{lane}{'_' if lane else ''}ep{len(done) + 1:03d}_" + re.sub(r"[^a-z0-9]+", "_", ep["title"].lower()).strip("_")[:40]

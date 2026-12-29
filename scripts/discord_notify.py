@@ -112,6 +112,17 @@ def _channel_block(acc, bot, cov) -> tuple[list[str], int, int]:
         f"┃ Top · {top['p']} {str(top['t'])[:52]} ({top['v']:,})",
     ]
 
+    # The town show is written ahead by hand; without a new batch the paid AI writer takes over.
+    if acc.content_type == "town":
+        try:
+            sys.path.insert(0, str(ROOT / "town"))
+            import series
+            left = {lane or "battery": series.ahead(acc, lane) for lane in series.LANES}
+            lines.append("┃ " + ("⚠️ " if min(left.values()) < 2 else "") + "Scripts ready · " + ", ".join(f"{k} {n}" for k, n in left.items())
+                         + (" · time to write more" if min(left.values()) < 2 else ""))
+        except Exception:
+            pass
+
     # Coverage gaps are per-channel: the module reads one log, so point it at
     # this account's before asking. Without this the car channel could sit
     # half-posted indefinitely and the report would never mention it.

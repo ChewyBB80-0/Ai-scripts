@@ -55,7 +55,10 @@ own vote and state file, taking turns: at most one post and one new video per ho
 
 1. Post the ready episode in the account's posting window.
 2. 14 hours later, count A and B comments (one vote per person, a tie is a coin flip).
-3. Use `episodes/next/<slug>_<winner>.json` if it exists. Otherwise the AI writes three drafts and an
+3. Use a part written ahead if one fits the vote: `episodes/next/<slug>_<winner>.json`, or any file in `episodes/next/<story>/` (`battery`,
+   `hugs`, `lies`) whose `"follows"` is the winning vote option. `"last": true` ends a story, `"rule"` starts a new one. Write an A and a B
+   version of each part that end in the same place with the same vote, so the next part fits either. The daily report says how many parts are
+   left. `python town/storybook.py --account thisseriesexe` prints every story, its numbers and what is still unwritten. Otherwise the paid AI writes three drafts and an
    editor pass picks one, punches it up, and refuses anything unfunny or unsafe for kids.
 4. Render it, ready for the next slot.
 

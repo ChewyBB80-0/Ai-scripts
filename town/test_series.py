@@ -239,4 +239,42 @@ assert series.tried(h) == [("Open on a face.", "helped"), ("Tell it backwards.",
 text = series.next_prompt(h); assert "Open on a face." in text and "Tell it backwards." not in text
 assert series.tried([ep(1, 20, improve={"try": "x"})])[0][1] == "too early to say"
 for answer in ("no json", '{"weakness": "x"}', '{"try": "short"}'): assert series.improvement(h, [], lambda p: answer) is None
+# --- parts written ahead are used first, follow the vote, and are never posted twice
+import storybook
+with tempfile.TemporaryDirectory() as d:
+    acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
+    series.SCRIPTED = Path(d) / "next"; folder = series.SCRIPTED / "lies"; folder.mkdir(parents=True)
+    def script(name, title, a, b, **k): (folder / f"{name}.json").write_text(json.dumps(copy.deepcopy(model) | {"title": title, "vote": {"ask": "What now?", "a": a, "b": b}} | k), encoding="utf-8")
+    # both versions of part 2 end on the same vote, so part 3 fits either one
+    script("2a", "Truth told", "Run away", "Stay put", follows="Tell Chad the truth"); script("2b", "Pigeon blamed", "Run away", "Stay put", follows="blame the pigeon!")
+    script("3a", "The end A", "Ducks", "Bread", follows="Run away", last=True); script("3b", "The end B", "Ducks", "Bread", follows="Stay put", last=True)
+    script("4a", "Duck town", "Feed one", "Feed all", follows="Ducks", rule="Ducks following you")
+    now, pick = datetime(2027, 1, 4, 12).astimezone(), {"a": 0, "b": 3}
+    go = lambda ask=lambda p: 1/0: series.step(acc, post=lambda v, t: {"instagram"}, now=now, ask=ask, render=lambda p, v: None, votes=lambda a, c: dict(pick), say=lambda *_: None, lane="lies")
+    cur = lambda: series.load(acc, "lies")["current"]
+    def turn():
+        global now
+        go(); now += timedelta(hours=20); go()
+    assert series.ahead(acc, "lies") == 2, "Bread has no script, so only two parts are safe"
+    go(); assert cur()["status"] == "posted"; now += timedelta(hours=20); go()
+    assert cur()["title"] == "Pigeon blamed" and series.ahead(acc, "lies") == 1 and not cur()["finale"]
+    turn(); assert cur()["title"] == "The end B" and cur()["finale"] and cur()["season"] == 1
+    page = storybook.book(acc); assert "Pigeon blamed" in page and "Duck town" in page and "Not written yet" in page and "**B won** (0 to 3)" in page and "Truth told" not in page
+    pick = {"a": 2, "b": 0}; turn(); assert cur()["title"] == "Duck town" and cur()["season"] == 2 and cur()["premise"] == "Ducks following you"
+    asked = []
+    def backup(p):
+        asked.append(p)
+        if "ordinary viewer" in p: return '{"clear": 9, "problems": []}'
+        return json.dumps(copy.deepcopy(model) | {"title": "By the backup", "score": 9, "safe": True, "try": "Open on the trouble itself."})
+    script("5a", "Broken", "x", "y", follows="Feed one", beats=[])
+    go(); now += timedelta(hours=20); go(backup)
+    assert asked and cur()["title"] == "By the backup" and cur()["season"] == 2, "nothing usable is written: the AI writer takes over"
+    assert series.ahead(acc, "lies") == 0
+    assert series.prepped("lies", "x", "b", "Blame the pigeon", {"Pigeon blamed"}, lambda _: None) is None, "a posted part is never used again"
+    assert storybook.book(acc).count("finished") == 1
+# --- every script in the repo that is written ahead can be used, and says what it follows
+real_next = series.TOWN / "episodes" / "next"
+for f in real_next.rglob("*.json"):
+    e = series.parse(f.read_text(encoding="utf-8")); assert f.parent == real_next or e.get("follows"), f
+    assert "You picked" in series.spoken(e) or e.get("rule"), f
 print("series ok")
