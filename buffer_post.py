@@ -151,6 +151,27 @@ def check(acc, say):
                     say(f"TikTok did not publish {r['video']}: {(p.get('error') or {}).get('message')}")
 
 
+def comments(acc, base):
+    """Viewers' comments on one of our TikToks: [(when, username, text)]. Empty if it never went to TikTok."""
+    pid = next((r["id"] for r in sent(acc) if r["video"] == base and r.get("id")), None)
+    if not pid:
+        return []
+    org, out, after = channel_for(acc)["organization"], [], None
+    for _ in range(10):
+        page = _ask("""query($org: OrganizationId!, $ids: [PostId!]!, $after: String) {
+            engagementInboxByPostIds(input: {organizationId: $org, postIds: $ids, engagementType: comment}, first: 100, after: $after) {
+              pageInfo { hasNextPage endCursor }
+              edges { node { ... on Comment { id text publishedAt isOwnEngagement parentId author { username } } } } } }""",
+                    org=org, ids=[pid], after=after)["engagementInboxByPostIds"]
+        for c in (e["node"] for e in page["edges"]):
+            if c and not c["isOwnEngagement"] and not c.get("parentId"):
+                out.append((c.get("publishedAt") or "", (c.get("author") or {}).get("username") or c["id"], c.get("text") or ""))
+        after = page["pageInfo"]["endCursor"]
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+    return out
+
+
 if __name__ == "__main__":
     import argparse
     import env_file

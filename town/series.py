@@ -158,6 +158,18 @@ def youtube_comments(acc, stem):
     return [(u, t) for _, u, t in sorted(out)]
 
 
+def tiktok_comments(acc, stem):
+    """Through Buffer, whose comment feature is still marked experimental, so a problem there never stops the vote."""
+    if not getattr(acc, "buffer_tiktok", ""):
+        return []
+    try:
+        import buffer_post
+        return [("tt:" + user, text) for _, user, text in sorted(buffer_post.comments(acc, stem))]
+    except Exception as e:
+        print(f"[{acc.id}] TikTok votes could not be read, counting the others: {type(e).__name__}: {e}")
+        return []
+
+
 def viewer_ideas(comments, options, most=8):
     """Short comments that are not votes. They are only ever shown to the writer as suggestions."""
     out = []
@@ -170,7 +182,8 @@ def viewer_ideas(comments, options, most=8):
 
 def count_votes(acc, cur):
     opts = (cur["vote"]["a"], cur["vote"]["b"])
-    comments = instagram_comments(acc, cur["caption"]) + youtube_comments(acc, Path(cur["video"]).stem)
+    stem = Path(cur["video"]).stem
+    comments = instagram_comments(acc, cur["caption"]) + youtube_comments(acc, stem) + tiktok_comments(acc, stem)
     return tally(comments, opts) | {"ideas": viewer_ideas(comments, opts)}
 
 

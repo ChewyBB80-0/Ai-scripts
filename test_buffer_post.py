@@ -21,6 +21,12 @@ class Buffer:
             self.uploads.append(len(data.read())); assert headers["Upload-Length"] == str(self.uploads[-1])
             return answer(201, {"id": f"asset{len(self.uploads)}", "status": "ready"})
         q = json["query"]
+        if "engagementInboxByPostIds" in q:
+            if self.lost: raise ConnectionError("lost")
+            assert json["variables"]["ids"] == ["p2"]; n = 0 if json["variables"]["after"] is None else 1
+            c = lambda i, who, text, own=False, parent=None: {"node": {"id": i, "text": text, "publishedAt": f"2027-01-01T0{i}", "isOwnEngagement": own, "parentId": parent, "author": {"username": who}}}
+            return answer(200, {"data": {"engagementInboxByPostIds": {"pageInfo": {"hasNextPage": n == 0, "endCursor": "x"}, "edges":
+                [[c("5", "ann", "B"), c("4", "us", "A", own=True), c("3", "bob", "a!!")], [c("2", "ann", "A"), c("1", "cat", "A", parent="3")]][n]}}})
         if "organizations" in q: return answer(200, {"data": {"account": {"organizations": [{"id": "o"}]}}})
         if "channels(" in q: return answer(200, {"data": {"channels": [{"id": "c1", "name": "this_series.exe", "displayName": "", "service": "tiktok"},
                                                                        {"id": "c2", "name": "thecarveteran", "displayName": "Car", "service": "tiktok"},
@@ -53,6 +59,14 @@ with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"BUFFER_AP
         said = []; bp.check(acc, said.append); assert not said; fake.status = "error"; bp.check(acc, said.append); bp.check(acc, said.append)
         assert len(said) == 1 and "too long" in said[0], ("a failure is told once", said)
         acc.buffer_tiktok = "somebody_else"; n = len(fake.uploads); fails(lambda: bp.post(acc, v[3], "x"), "0 TikTok channels"); assert len(fake.uploads) == n, "an unknown channel uploads nothing"
+        # TikTok comments are votes too: the latest one per person, never our own, never replies to others
+        acc.buffer_tiktok = "this_series.exe"; sys.path.insert(0, "town"); import series
+        cur = {"video": str(v[0]), "caption": "x", "vote": {"a": "Run", "b": "Hide"}}
+        with mock.patch.multiple(series, instagram_comments=lambda *a: [("ig:zed", "A")], youtube_comments=lambda *a: []):
+            got = series.count_votes(acc, cur); assert (got["a"], got["b"]) == (2, 1), got
+            assert bp.comments(acc, "never sent") == []
+            fake.lost = True; got = series.count_votes(acc, cur); fake.lost = False; assert (got["a"], got["b"]) == (1, 0), "a Buffer problem must not stop the vote"
+            acc.buffer_tiktok, keep = "", acc.buffer_tiktok; got = series.count_votes(acc, cur); acc.buffer_tiktok = keep; assert (got["a"], got["b"]) == (1, 0)
         # inside the bot: only channels with a Buffer name use it, and it cannot hurt the other posts
         import bot, video_check, youtube_upload
         acc.buffer_tiktok, acc.tiktok, acc.ig_enabled = "this_series.exe", True, False; errors, queue = [], mock.Mock()
