@@ -778,6 +778,22 @@ def _used_topics(acc: Account | None = None, limit: int = 250) -> list[str]:
     return out[-limit:]
 
 
+def _trend_topic(acc: Account) -> str:
+    """The next approved trend topic for a trend_enabled channel, marked used; "" if none. Ask only once a video is
+    certain to be made: asking any earlier used up the topic on runs that then stopped because no post was due."""
+    if not getattr(acc, "trend_enabled", False):
+        return ""
+    try:
+        from trend_spotter import pop_approved_trend
+        topic = pop_approved_trend(acc.id)
+    except Exception as e:
+        log_error(f"Trend queue pop failed (continuing): {e}")
+        return ""
+    if topic:
+        print(f"[{acc.id}] Using approved trend: {topic}")
+    return topic
+
+
 def _run_dialogue(acc: Account, topic_hint: str = "", force: bool = False,
                   platforms=None):
     """One pass for a two-voice dialogue channel: write, render, post.
@@ -812,6 +828,7 @@ def _run_dialogue(acc: Account, topic_hint: str = "", force: bool = False,
         return
     print(f"[{acc.id}] footage pool: {len(clips)} clip(s)")
 
+    topic_hint = topic_hint or _trend_topic(acc)
     avoid = _used_topics(acc)
     script = dialogue_video.write_episode(topic=topic_hint, avoid=avoid, acc=acc)
     print(f"[{acc.id}] {script['title']}")
@@ -906,20 +923,6 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     if not force and video_check.on_hold(acc.out_dir):
         print(f"[{acc.id}] on hold: {video_check.MAX_BLOCKS_A_DAY} broken videos in the last day. See output/errors.log")
         return
-    # Approved trend queue: a channel with "trend_enabled" in accounts.json
-    # gets its topic from a human-approved entry staged by trend_spotter.py
-    # instead of the generic topic flow.
-    trend_hint_used = False
-    if not topic_hint and getattr(acc, "trend_enabled", False):
-        try:
-            from trend_spotter import pop_approved_trend
-            _trend = pop_approved_trend(acc.id)
-            if _trend:
-                topic_hint = _trend
-                trend_hint_used = True
-                print(f"[{acc.id}] Using approved trend: {topic_hint}")
-        except Exception as e:
-            log_error(f"Trend queue pop failed (continuing): {e}")
     # Route to the pipeline this channel actually uses. Everything below this
     # point generates Reddit-style narrated stories; a channel that makes
     # something else gets its own renderer and its own parameters, rather than
@@ -1010,6 +1013,10 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     # otherwise fall back to the local story bank so the bot still runs.
     # Never post the same story twice.
     already = posted_titles()
+    trend_hint_used = False
+    if not topic_hint and not story_title:
+        topic_hint = _trend_topic(acc)
+        trend_hint_used = bool(topic_hint)
     # Provenance for video_attrs: which of these paths produced the story, and
     # whether the topic hint was auto-discovered or handed in. Recorded per
     # video so hinted and unhinted cohorts can be compared later -- right now

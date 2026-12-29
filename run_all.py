@@ -32,6 +32,7 @@ STEPS = [
     # themselves inside their own clients; Instagram had nothing, which made it
     # the one platform with a scheduled outage.
     ["ig_token.py"],
+    ["trend_spotter.py", "sort"],    # once per daily trend report: sorts it to channels
     ["bot.py"],
     ["comment_replies.py"],          # no-op until ENABLE_COMMENT_REPLIES=True
     ["coverage_check.py"],           # report-only: flags half-posted videos
