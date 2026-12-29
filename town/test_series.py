@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as d:
         return ask
     def post(v, t): posts.append(t); return {"instagram"}
     run = lambda **k: series.step(acc, **({"post": post, "now": now, "ask": writer([final()]), "say": lambda *_: None,
-                                           "render": lambda p, v: None, "votes": lambda a, c: {"a": 1, "b": 5}} | k))
+                                           "render": lambda p, v: None, "votes": lambda a, c: {"a": 1, "b": 5}, "trends": lambda say: []} | k))
     cur = lambda: series.load(acc)["current"]
     run(post=None); run(slot_open=False); assert not posts and cur()["status"] == "ready", "review mode / outside the slot"
     run(); assert len(posts) == 1 and cur()["status"] == "posted"
@@ -61,6 +61,29 @@ with tempfile.TemporaryDirectory() as d:
     assert series.load(acc)["history"][0]["by"] == "viewers" and "starts with \"You picked\"" in prompts[-1]
     for _ in range(5): run(post=lambda v, t: posts.append("fail") or set())
     assert posts.count("fail") == series.MAX_POST_TRIES and cur()["status"] == "failed", "gives up instead of retrying forever"
+
+# --- trend ideas reach the writer only as cleaned suggestions
+h=[{"slug": "x", "title": "t", "spoken": "s", "winner": "a", "winner_text": "Lies", "vote": {"a": "Lies", "b": "Tabs"}, "season": 1, "premise": "p"}]
+assert "TREND IDEAS" not in series.next_prompt(h) and "A baker hides a chant" in series.next_prompt(h, trends=["A baker hides a chant"])
+
+# --- the trend report: only today's lines, only from the trend webhook, never a reason to fail
+import os, requests
+def answer(hours=1, hook=series.TREND_WEBHOOK, lines=("A baker finds everyone chanting at the bread", "Win a prize at www.bad.example today")):
+    msg = {"webhook_id": hook, "timestamp": (datetime.now().astimezone() - timedelta(hours=hours)).isoformat(),
+           "embeds": [{"title": "Worth trying", "description": "\n".join(f" - {x}" for x in lines)}]}
+    return lambda *a, **k: type("R", (), {"raise_for_status": lambda self: None, "json": lambda self: [msg]})()
+real_get, token = requests.get, os.environ.get("DISCORD_BOT_TOKEN")
+quiet = lambda *_: None
+try:
+    os.environ["DISCORD_BOT_TOKEN"] = "x"
+    requests.get = answer(); assert series.trend_ideas(quiet) == ["A baker finds everyone chanting at the bread"]
+    requests.get = answer(hours=40); assert series.trend_ideas(quiet) == [], "old report"
+    assert series.trend_ideas(quiet, hours=168, latest=False) == ["A baker finds everyone chanting at the bread"], "a week back"
+    requests.get = answer(hook="1"); assert series.trend_ideas(quiet) == [], "another webhook"
+    requests.get = answer(); os.environ.pop("DISCORD_BOT_TOKEN"); assert series.trend_ideas(quiet) == [], "no token"
+finally:
+    requests.get = real_get
+    if token: os.environ["DISCORD_BOT_TOKEN"] = token
 
 # --- stories must make sense to somebody who only listens once
 def told(answers):
@@ -200,6 +223,7 @@ with tempfile.TemporaryDirectory() as d:
         if "how it did" in p: critics.append(p); return json.dumps({"weakness": f"weak spot {len(critics)}", "try": f"Fix weak spot number {len(critics)}."})
         writes[0] += 1; asked.append(p)
         e = copy.deepcopy(model) | {"title": f"Story {writes[0]}", "score": 9, "safe": True}
+        if "TREND IDEAS" in p: e["trend"] = 1
         end = __import__("re").search(r"Show it with the shot '(\w+)'", p)
         if end: e["beats"][20].update(shot=end.group(1), tags=[{"text": "X", "color": "red"}]*SHOTS[end.group(1)][0])
         return json.dumps(e)
@@ -207,18 +231,22 @@ with tempfile.TemporaryDirectory() as d:
         made[-1] += 1
         if broken_lane and "hugs" in str(v) and "ep002" in str(v): raise RuntimeError("render died")
     broken_lane = True
+    TREND = "A baker finds everyone chanting at the bread"
     for hour in range(24*8):
         now = t0 + timedelta(hours=hour); made.append(0)
         if hour == 24*5: broken_lane = False
         if posts and hour < 0: break
         slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=3))
         n = len(posts)
-        try: series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"instagram"}, slot_open=slot, now=now, ask=writer, render=boom,
+        try: series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"instagram"}, slot_open=slot, now=now, ask=writer, render=boom, trends=lambda say: [TREND],
                         votes=lambda a, c: {"a": 2, "b": 1} if "hug" in c["slug"] else {"a": 0, "b": 4}, say=lambda *_: None)
         except RuntimeError: pass
         assert len(posts) - n <= 1 and made[-1] <= 1, "one post and one new video an hour at most"
     days = {}
     for when, lane, _ in posts: days.setdefault(when.date(), []).append(lane)
+    told_it = [e for l in series.LANES for st in [series.load(acc, l)] for e in st["history"] + [st["current"] or {}] if e.get("trend") == TREND]
+    assert len(told_it) == 1, f"one idea, one story: {len(told_it)}"
+    assert sum("TREND IDEAS" in p for p in asked) < len(asked) / 2, "a used idea is not offered again"
     assert max(map(len, days.values())) <= 3 and len(posts) >= 16, days
     whole = [d for d in sorted(days)[1:] if d > (t0 + timedelta(days=5)).date()]
     assert whole and all(sorted(days[d]) == sorted(series.LANES) for d in whole), ("each story gets its next part every day", days)
@@ -259,7 +287,9 @@ with tempfile.TemporaryDirectory() as d:
     go(); assert cur()["status"] == "posted"; now += timedelta(hours=20); go()
     assert cur()["title"] == "Pigeon blamed" and series.ahead(acc, "lies") == 1 and not cur()["finale"]
     turn(); assert cur()["title"] == "The end B" and cur()["finale"] and cur()["season"] == 1
-    page = storybook.book(acc); assert "Pigeon blamed" in page and "Duck town" in page and "Not written yet" in page and "**B won** (0 to 3)" in page and "Truth told" not in page
+    page = storybook.book(acc, trends=lambda *a, **k: []); assert "Pigeon blamed" in page and "Duck town" in page and "Not written yet" in page and "**B won** (0 to 3)" in page and "Truth told" not in page
+    assert "Trend ideas this week" not in page and "- A duck joins the bank" in storybook.book(acc, trends=lambda *a, **k: ["A duck joins the bank"])
+    assert "Could not be read (no trend ideas this time: KeyError)" in storybook.book(acc, trends=lambda say, **k: say("no trend ideas this time: KeyError") or [])
     pick = {"a": 2, "b": 0}; turn(); assert cur()["title"] == "Duck town" and cur()["season"] == 2 and cur()["premise"] == "Ducks following you"
     asked = []
     def backup(p):
@@ -271,7 +301,7 @@ with tempfile.TemporaryDirectory() as d:
     assert asked and cur()["title"] == "By the backup" and cur()["season"] == 2, "nothing usable is written: the AI writer takes over"
     assert series.ahead(acc, "lies") == 0
     assert series.prepped("lies", "x", "b", "Blame the pigeon", {"Pigeon blamed"}, lambda _: None) is None, "a posted part is never used again"
-    assert storybook.book(acc).count("finished") == 1
+    assert storybook.book(acc, trends=lambda *a, **k: []).count("finished") == 1
 # --- every script in the repo that is written ahead can be used, and says what it follows
 real_next = series.TOWN / "episodes" / "next"
 for f in real_next.rglob("*.json"):

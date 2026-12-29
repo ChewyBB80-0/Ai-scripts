@@ -42,7 +42,7 @@ def written(lane, slug, vote, used, number, winners="ab", seen=None):
     return out
 
 
-def book(acc, now=None):
+def book(acc, now=None, trends=series.trend_ideas):
     stats = series._read(series.TOWN.parent / acc.out_dir / "channel_stats.json", {})
     top = [f"# In This Town: every story\n\nUpdated {(now or datetime.now()):%Y-%m-%d %H:%M}\n",
            "| Story | Parts posted | Views | Votes | Parts ready | Long video? |", "|---|---|---|---|---|---|"]
@@ -75,6 +75,13 @@ def book(acc, now=None):
                         body.append(f"## Part {n}, if \"{follows}\" wins\n\n⚠️ Not written yet\n")
                     else:
                         body.append(f"## Part {n}, if \"{follows}\" wins: {ep['title']}\n\nWritten, not posted\n\n{series.spoken(ep)}\n\n**Vote:** A) {ep['vote']['a']} · B) {ep['vote']['b']}\n")
+    failed = []
+    ideas = trends(failed.append, most=10, hours=24 * 7, latest=False)         # to use when writing the next parts
+    if failed:
+        body.append(f"\n---\n\n# Trend ideas this week\n\nCould not be read ({failed[-1]}).")
+    elif ideas:
+        body.append("\n---\n\n# Trend ideas this week\n\nFrom an automatic web scrape. Use one only if it belongs in a story; "
+                    "a part that does can say so with a \"trend\" line in its file.\n\n" + "\n".join(f"- {i}" for i in ideas))
     return "\n".join(top + body) + "\n"
 
 
@@ -84,4 +91,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--account", required=True)
     sys.stdout.reconfigure(encoding="utf-8")
+    import env_file
+    env_file.load()                       # a run by hand has no credentials otherwise
     print(book(get_account(ap.parse_args().account)))
