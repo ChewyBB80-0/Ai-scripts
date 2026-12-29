@@ -1,0 +1,64 @@
+"""python test_buffer_post.py -- posts to a pretend Buffer. Touches no network and no real account."""
+import json, os, sys, tempfile
+from pathlib import Path
+from unittest import mock
+import buffer_post as bp
+from accounts import Account, all_accounts
+
+assert all(isinstance(a.buffer_tiktok, str) for a in all_accounts())
+assert bp.fit("a b") == "a b" and len(bp.fit("word " * 900)) <= 2200 and bp.fit("word " * 900).endswith("word")
+assert len(bp.fit("😬 " * 1500).encode("utf-16-le")) // 2 <= 2200, "emoji count double"
+
+class Buffer:
+    """Answers like Buffer's API."""
+    def __init__(self): self.posts, self.uploads, self.refuse, self.lost, self.status = [], [], None, False, "sending"
+    def post(self, url, headers=None, json=None, data=None, timeout=None):
+        assert headers["Authorization"] == "Bearer k"
+        def answer(code, body): return mock.Mock(status_code=code, text=str(body), json=lambda: body)
+        if url == bp.UPLOADS:
+            self.uploads.append(len(data.read())); assert headers["Upload-Length"] == str(self.uploads[-1])
+            return answer(201, {"id": f"asset{len(self.uploads)}", "status": "ready"})
+        q = json["query"]
+        if "organizations" in q: return answer(200, {"data": {"account": {"organizations": [{"id": "o"}]}}})
+        if "channels(" in q: return answer(200, {"data": {"channels": [{"id": "c1", "name": "this_series.exe", "displayName": "", "service": "tiktok"},
+                                                                       {"id": "c2", "name": "thecarveteran", "displayName": "Car", "service": "tiktok"},
+                                                                       {"id": "c3", "name": "this_series.exe", "displayName": "", "service": "instagram"}]}})
+        if "createPost" in q:
+            if self.refuse: return answer(200, {"data": {"createPost": {"message": self.refuse}}})
+            self.posts.append(json["variables"]["input"])
+            if self.lost: raise ConnectionError("lost")
+            return answer(200, {"data": {"createPost": {"post": {"id": f"p{len(self.posts)}", "status": "sending"}}}})
+        return answer(200, {"data": {"post": {"status": self.status, "externalLink": None, "error": {"message": "too long"} if self.status == "error" else None}}})
+
+def fails(call, words):
+    try: call()
+    except bp.BufferError as e: assert words in str(e), e
+    else: raise AssertionError(f"expected: {words}")
+
+with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"BUFFER_API_KEY": "k"}):
+    fake, d = Buffer(), Path(d); acc = Account(); acc.id, acc.out_dir, acc.buffer_tiktok = "x", str(d), "@this_series.exe"
+    v = [d / f"v{n}.mp4" for n in range(6)]; [p.write_bytes(b"x" * 10) for p in v]
+    with mock.patch("requests.post", fake.post):
+        bp.post(acc, v[0], "draft", draft=True); assert fake.posts[0]["saveToDraft"] is True and fake.posts[0]["mode"] != "shareNow" and bp.sent(acc) == []
+        bp.post(acc, v[0], "Hi #x"); p = fake.posts[1]
+        assert p["channelId"] == "c1" and p["mode"] == "shareNow" and p["saveToDraft"] is False and p["schedulingType"] == "automatic" and p["metadata"]["tiktok"]["isAiGenerated"] is True
+        fails(lambda: bp.post(acc, v[0], "again"), "already sent"); assert len(fake.posts) == 2, "never twice"
+        fake.lost = True
+        try: bp.post(acc, v[1], "x")
+        except ConnectionError: pass
+        fake.lost = False; fails(lambda: bp.post(acc, v[1], "x"), "already sent")
+        fake.refuse = "limit reached"; fails(lambda: bp.post(acc, v[2], "x"), "limit reached"); fake.refuse = None
+        said = []; bp.check(acc, said.append); assert not said; fake.status = "error"; bp.check(acc, said.append); bp.check(acc, said.append)
+        assert len(said) == 1 and "too long" in said[0], ("a failure is told once", said)
+        acc.buffer_tiktok = "somebody_else"; n = len(fake.uploads); fails(lambda: bp.post(acc, v[3], "x"), "0 TikTok channels"); assert len(fake.uploads) == n, "an unknown channel uploads nothing"
+        # inside the bot: only channels with a Buffer name use it, and it cannot hurt the other posts
+        import bot, video_check, youtube_upload
+        acc.buffer_tiktok, acc.tiktok, acc.ig_enabled = "this_series.exe", True, False; errors, queue = [], mock.Mock()
+        with mock.patch.multiple(bot, log_error=errors.append, log_post=mock.Mock(), _assert_may_post=mock.Mock(), _yt_posted=lambda: set(), _ig_posted=lambda: set()), \
+             mock.patch.object(video_check, "prepare"), mock.patch.object(youtube_upload, "upload_video", return_value="abc"), mock.patch.dict(sys.modules, {"tiktok_queue": queue, "discord_notify": mock.Mock()}), \
+             mock.patch.object(bot.config, "TIKTOK_APPROVAL_GATE", True):
+            n = len(fake.posts); assert bot._post_video(v[4], "x", acc) == {"youtube"} and len(fake.posts) == n + 1 and not queue.add.called
+            fake.refuse = "no"; assert bot._post_video(v[5], "x", acc) == {"youtube"} and any("Buffer" in e and "no" in e for e in errors); fake.refuse = None
+            acc.buffer_tiktok = ""; n = len(fake.posts); bot._post_video(v[3], "x", acc); assert len(fake.posts) == n and queue.add.called, "without Buffer the Approve button stays"
+    with mock.patch.dict(os.environ, {"BUFFER_API_KEY": ""}): fails(bp.channels, "BUFFER_API_KEY")
+print("buffer ok")

@@ -463,7 +463,22 @@ def _post_video(path: str | Path, title: str, acc: Account,
     # Queue for TikTok behind the approval gate -- the Discord bot DMs a
     # preview and only publishes once the owner taps Approve. Never blocks or
     # affects the YouTube/Instagram posts above.
-    if getattr(config, "TIKTOK_APPROVAL_GATE", False) and getattr(acc, "tiktok", False) and not publish_at:
+    # A channel connected to Buffer goes to TikTok through it instead. A failure is logged and never touches the
+    # YouTube/Instagram posts above.
+    if getattr(acc, "buffer_tiktok", "") and not publish_at and _did:
+        import buffer_post
+        try:
+            capf = Path(f"{acc.out_dir}/{base}_caption.txt")
+            buffer_post.post(acc, path, capf.read_text(encoding="utf-8") if capf.exists() else title)
+            print(f"Sent to TikTok through Buffer: {base}")
+        except Exception as e:
+            log_error(f"TikTok (Buffer) failed for {base}: {e}")
+            print(f"TikTok through Buffer failed (other posts unaffected): {e}")
+        try:
+            buffer_post.check(acc, log_error)
+        except Exception as e:
+            print(f"(could not check earlier TikTok posts: {e})")
+    elif getattr(config, "TIKTOK_APPROVAL_GATE", False) and getattr(acc, "tiktok", False) and not publish_at:
         try:
             import tiktok_queue
             capf = Path(f"{acc.out_dir}/{base}_caption.txt")

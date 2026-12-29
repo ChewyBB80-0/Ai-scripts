@@ -60,6 +60,9 @@ class Account:
     # duke_biscuit to carveteran on 2026-08-19; approval is still pending,
     # so this says which channel OWNS the integration, not that it works.
     tiktok: bool = False
+    # Name of this channel's TikTok in Buffer. Set = every video also goes to
+    # TikTok through buffer_post.py, without the Approve tap. Empty = it does not.
+    buffer_tiktok: str = ""
     # When true, this channel takes its video topics from the
     # human-approved trend queue (output/trend_queue.json,  staged by
     # trend_spotter.py) instead of the generic topic flow. The flag

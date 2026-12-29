@@ -74,7 +74,7 @@ with tempfile.TemporaryDirectory() as t:
 
     # the posting code: a broken video reaches neither platform, a good one goes on as before
     import bot, youtube_upload
-    acc = mock.Mock(out_dir=str(t / "chan2"), yt_hashtags="", yt_tags=[], yt_token="x", content_type="town", ig_enabled=False, ig_token="", tiktok=False, promo_yt="", handle="@t")
+    acc = mock.Mock(out_dir=str(t / "chan2"), yt_hashtags="", yt_tags=[], yt_token="x", content_type="town", ig_enabled=False, ig_token="", tiktok=False, buffer_tiktok="", promo_yt="", handle="@t")
     acc.name = "Test"; errors = []
     with mock.patch.multiple(bot, log_error=errors.append, log_post=mock.Mock(), _assert_may_post=mock.Mock(), _yt_posted=lambda: set(), _ig_posted=lambda: set()), \
          mock.patch.object(youtube_upload, "upload_video", return_value="abc") as up, mock.patch.dict(sys.modules, {"discord_notify": mock.Mock()}):
