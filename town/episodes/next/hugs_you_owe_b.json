@@ -1,0 +1,322 @@
+{
+ "title": "In this town, I faked crying to get one hug",
+ "logic": "Because Chad and I each gave the other a blanket, we each owe one hug, so we are both locked out and stuck in my car. But Chad doesn't do hugs, even though one hug would get us both home. So when a night gets so cold that he shivers through his blanket, I pretend to cry to trick him into a hug. But he only pats me, and the whole town sees me and is nice to me, so I owe a hundred hugs and my door rejects me again. But Chad points out that a hundred people were nice to me, so I realise his one hug is the only proof anybody was ever nice to him. So I promise to be nice again tomorrow, which gives him another one, and he lets me hug him. Because he now owes nothing, he gets home, but I still owe ninety-nine and I'm freezing. But I wake up under a blanket owing a hundred, because Chad came back.",
+ "setups": [
+  {
+   "what": "owing a hug at night means your own door rejects you",
+   "shown": 2,
+   "matters": 17
+  },
+  {
+   "what": "Chad gave the narrator a blanket, and that made him owe a hug",
+   "shown": 4,
+   "matters": 26
+  },
+  {
+   "what": "Chad owes just one hug, and it is for the narrator's blanket",
+   "shown": 5,
+   "matters": 19
+  },
+  {
+   "what": "Chad mumbles thank you, whoever you are",
+   "shown": 7,
+   "matters": 27
+  },
+  {
+   "what": "Chad says he doesn't do hugs",
+   "shown": 9,
+   "matters": 20
+  }
+ ],
+ "caption": "I cried for one hug and now I owe a hundred 😭 You pick what I do next.",
+ "refrain": "Thank you, whoever you are.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your own door rejects you.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine rejects me every night. I want my bed.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Chad gave me his blanket, so I owe him.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I gave him one, so he owes me.",
+   "shot": "giveblanket",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Now he's locked out too, in my car.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He mumbles, thank you, whoever you are.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One hug would get us both home.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "But Chad says, I don't do hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one night, Chad shivered right through his blanket.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked: trick Chad into a hug.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Next morning, I pretended to cry. Chad gave me one pat.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Granny saw.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then the whole town chased me, being nice.",
+   "shot": "chase",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "nice",
+    "text": "100 HUGS",
+    "color": "red"
+   },
+   "sfx": "zap",
+   "shake": true
+  },
+  {
+   "say": "By bedtime, I owed a hundred hugs.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "Granny went first. Granny hugs slowly.",
+   "shot": "hugall",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My door rejected me again.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Chad said, a hundred people were nice to you.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "His sign said one. That was me.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "So that's why he doesn't hug. He'd have zero.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I said, I'll be nice again tomorrow. You'll get another.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So Chad let me hug him.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "99 HUGS",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, thank you. I know who you are.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He owed nothing, so he got home. With both blankets.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "I still owed ninety-nine.",
+   "shot": "heroshiver",
+   "tags": [
+    {
+     "text": "99 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But I woke up under a blanket, owing a hundred.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "99 HUGS",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "hundred",
+    "text": "100 HUGS",
+    "color": "red"
+   },
+   "zoom": "tag",
+   "sfx": "pop"
+  },
+  {
+   "say": "Thank you, whoever you are.",
+   "shot": "chadface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Hug all 100 at once",
+  "b": "Catch Chad being nice"
+ }
+}

@@ -464,26 +464,84 @@ Each line is what the narrator says, then what the picture shows. In this show v
 
 Be strict and literal. You do not know anything that is not written above.
 1. Retell the story in 3 or 4 sentences, using only what was actually said.
-2. List every line that is random (it has nothing to do with the story, or is mentioned and never matters), confusing (you cannot tell who, what
-   or why), a jump (a step is missing), a line where the picture shows something else than what is said or does not show the action, or that breaks the town's own rule. Two or three opening examples of how the rule works are fine if
-   they are clear. Do not list matters of taste.
-3. Say how clear the whole thing was, from 1 to 10. 8 means a tired ten-year-old could retell it.
+2. List every line with a STORY problem: random (it has nothing to do with the story, or is mentioned and never matters), confusing (you cannot tell
+   who, what or why), jump (a step is missing), or rule (what happens breaks the town's own rule). Two or three opening examples of how the rule
+   works are fine if they are clear. Do not list matters of taste, and never list a picture here. Say for each whether it is big: true when it made you
+   lose the story, or when what it mentions never matters at all; false when you only had to think for a moment, or the next lines cleared it up.
+3. List every line with a PICTURE problem: it says that somebody does something you could see, or points at a person or a sign, and the picture
+   clearly shows something else, or a sign shows something the story has already changed. A thought, a feeling, a fact, or what somebody says is fine
+   over any picture of the people or the place it is about.
+4. Say how clear the story was to somebody who only listened, from 1 to 10, leaving the pictures out of it. 8 means a tired ten-year-old could retell it.
 
-Reply with JSON only: {{"retell": "...", "problems": [{{"line": number, "kind": "random, confusing, jump, picture or rule", "why": "..."}}], "clear": number}}"""
+Reply with JSON only: {{"retell": "...", "problems": [{{"line": number, "kind": "random, confusing, jump or rule", "big": true or false, "why": "..."}}],
+"pictures": [{{"line": number, "why": "..."}}], "clear": number}}"""
+
+
+def _shown(b):
+    from write_episode import GUIDE, TWISTS
+    return ((GUIDE | TWISTS).get(b["shot"], b["shot"]) + (f" Signs: {', '.join(t['text'] for t in b['tags'])}" if b.get("tags") else "")
+            + (f", changing to {b['flip']['text']}" if b.get("flip") else ""))
 
 
 def listen(ep, ask):
-    """What a first-time viewer does not understand: (how clear it was, [problems])."""
-    from write_episode import GUIDE, TWISTS
-    show = lambda b: (GUIDE | TWISTS).get(b["shot"], b["shot"]) + (f" Signs: {', '.join(t['text'] for t in b['tags'])}" if b.get("tags") else "") + (f", changing to {b['flip']['text']}" if b.get("flip") else "")
-    lines = "\n".join(f"{n}. \"{b['say']}\" ({show(b)})" for n, b in enumerate(ep["beats"], 1))
+    """What a first-time viewer thinks: (how clear the story was, [story problems, the ones that lose the viewer marked BIG], [picture problems])."""
+    lines = "\n".join(f"{n}. \"{b['say']}\" ({_shown(b)})" for n, b in enumerate(ep["beats"], 1))
     raw = ask(LISTENER.format(lines=lines))
     try:
         heard = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
-        found = [f"line {p.get('line')} is {p.get('kind')}: {p.get('why')}" for p in heard.get("problems") or []]
-        return float(heard.get("clear") or 0), found
+        story = [("BIG: " if p.get("big") is not False or "random" in str(p.get("kind")) else "") + f"line {p.get('line')} is {p.get('kind')}: {p.get('why')}"
+                 for p in heard.get("problems") or []]
+        return float(heard.get("clear") or 0), sorted(story, key=lambda x: not x.startswith("BIG")), [f"line {p.get('line')}: {p.get('why')}" for p in heard.get("pictures") or []]
     except (AttributeError, TypeError, ValueError):
         raise ValueError("the listener's answer could not be read") from None
+
+
+PICTURES = """You choose the pictures for a finished story. The words are final: do not change, add or remove any. These lines have a picture or a sign that
+does not match what is said:
+{wrong}
+
+THE STORY, line by line, with the picture each line has now:
+{lines}
+
+THE PICTURES YOU CAN USE. Nothing else exists:
+{shots}
+
+For each line listed as wrong, choose the picture that shows what is said, with the right people in it, and signs that fit the story at that moment. If
+no picture shows it exactly, use a close picture of the person the line is about. You may change a neighbouring line too when that keeps a sign
+consistent. Never use the same picture for three lines in a row, or more than 4 times in all. The first line must stay on somebody's face.
+{special}Tags: exactly as many as the picture needs, in the order its description names them, text of 1 to 14 characters, colours {colors}.
+
+Reply with JSON only: {{"changes": [{{"line": number, "shot": "name", "tags": [{{"text": "...", "color": "..."}}]}}]}}"""
+
+
+def repicture(ep, wrong, ask, plan=None):
+    """The same words with better pictures. Raises ValueError when the answer cannot be used."""
+    from make import COLORS, SHOTS
+    from write_episode import GUIDE, TWISTS
+    shots = "\n".join(f"- {name} ({v[0]} tags): {GUIDE[name]}" for name, v in SHOTS.items() if name in GUIDE and name not in TWISTS)
+    special = f"Leave every line that uses '{plan['twist']}' as it is.\n" if plan and plan["kind"] == "finale" else ""
+    raw = ask(PICTURES.format(wrong="\n".join(f"- {w}" for w in wrong), shots=shots, special=special, colors=", ".join(COLORS),
+                              lines="\n".join(f"{n}. \"{b['say']}\" [{b['shot']}] ({_shown(b)})" for n, b in enumerate(ep["beats"], 1))))
+    new = json.loads(json.dumps(ep))
+    try:
+        for c in json.loads(re.search(r"\{.*\}", raw, re.S).group(0))["changes"]:
+            n = int(c["line"])
+            if not 1 <= n <= len(new["beats"]):
+                raise ValueError("no such line")
+            b = new["beats"][n - 1]
+            if b["shot"] != c["shot"] or b.get("tags", []) != c.get("tags", []):
+                b.pop("flip", None)
+                b.pop("zoom", None)
+            b.update(shot=c["shot"], tags=c.get("tags") or [])
+    except (AttributeError, KeyError, TypeError) as e:
+        raise ValueError(f"the picture answer could not be read: {e!r}") from e
+    return fits(parse(json.dumps(new)), plan)
+
+
+def makes_sense(clear, found):
+    """Checked on 2026-12-28 against episodes the owner liked (8 out of 10, no big problems, up to 3 small ones) and the same
+    episodes with random lines put in or steps taken out (6 or 7, with 2 or 3 big problems)."""
+    return clear >= CLEAR and not any(x.startswith("BIG") for x in found) and len(found) <= 4
 
 
 def draft(history, ask=None, plan=None, others=(), better=None):
@@ -516,14 +574,27 @@ def draft(history, ask=None, plan=None, others=(), better=None):
         if float(ep.pop("score", 0) or 0) < MIN_SCORE:
             fix = f"\n\nYour last version was not good enough. Rework it from scratch:\n{spoken(ep)}"
             continue
-        clear, found = listen(ep, ask)
-        if clear >= CLEAR and len(found) <= 1:
+        clear, found, pictures = listen(ep, ask)
+        # A good story with a few wrong pictures keeps its words and gets new pictures.
+        for _ in range(2):
+            if not makes_sense(clear, found) or len(pictures) <= 1:
+                break
+            try:
+                redone = repicture(ep, pictures, ask, plan)
+                c, f, p = listen(redone, ask)
+            except ValueError:
+                continue
+            if len(p) < len(pictures) and makes_sense(c, f):
+                ep, clear, found, pictures = redone, c, f, p
+        if makes_sense(clear, found) and len(pictures) <= 3:
             return ep
-        if best is None or (len(found), -clear) < best[0]:
-            best = ((len(found), -clear), ep)
-        fix = (f"\n\nSomebody who had never seen the show listened to your last version, and gave it {clear:g} out of 10 for making sense. Fix every point, by cutting the line or by "
-               "making the reason clear earlier, and keep what worked:\n" + "\n".join(f"- {x}" for x in found) + f"\n\nYour last version:\n{json.dumps(ep, ensure_ascii=False)}")
-    if best and best[0][0] <= 2 and -best[0][1] >= CLEAR:
+        if makes_sense(clear, found) and (best is None or len(pictures) < best[0]):
+            best = (len(pictures), ep)
+        fix = (f"\n\nSomebody who had never seen the show listened to your last version, and gave it {clear:g} out of 10 for making sense. Fix every point marked BIG, by cutting the line or by "
+               "making the reason clear earlier. Fix the others only if it costs no extra explaining. Keep everything that worked, word for word:\n" + "\n".join(f"- {x}" for x in found)
+               + ("\nThese pictures or signs did not match what was said:\n" + "\n".join(f"- {x}" for x in pictures) if pictures else "")
+               + f"\n\nYour last version:\n{json.dumps(ep, ensure_ascii=False)}")
+    if best and best[0] <= 5:                 # the story is right; a few loose pictures are better than no episode
         return best[1]
     raise ValueError("no version was good and clear enough")
 

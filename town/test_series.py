@@ -77,6 +77,29 @@ assert series.draft(hist, ask) and "the soup never matters" in seen[-2], "what c
 assert "never seen this show" in seen[-1] and "Chad" in seen[-1] and "SO FAR" not in seen[-1], "the listener only gets this one episode"
 try: series.draft(hist, told([muddle] * 5)[0]); raise SystemExit("a muddled story got through")
 except ValueError: pass
+small = {"line": 7, "kind": "confusing", "big": False, "why": "took a moment"}
+assert series.makes_sense(*series.listen(good, lambda p: json.dumps({"clear": 8, "problems": [small]*3}))[:2]), "small doubts are fine, the owner's favourites have them too"
+for heard_ in ({"clear": 8, "problems": [small | {"big": True}]}, {"clear": 8, "problems": [small | {"kind": "random"}]}, {"clear": 7, "problems": []}, {"clear": 9, "problems": [small]*5}):
+    assert not series.makes_sense(*series.listen(good, lambda p: json.dumps(heard_))[:2]), heard_
+# a clear story with wrong pictures keeps every word and only gets new pictures
+def with_pictures(answers, changes):
+    seen, answers = [], list(answers)
+    def ask(p):
+        seen.append(p)
+        if "You choose the pictures" in p: return changes
+        if "ordinary viewer" in p: return json.dumps(answers.pop(0))
+        return final() if "head writer" in p else json.dumps(good)
+    return ask, seen
+off = lambda n: {"clear": 9, "problems": [], "pictures": [{"line": k + 2, "why": "the picture shows somebody else"} for k in range(n)]}
+swap = json.dumps({"changes": [{"line": 2, "shot": "argue", "tags": [{"text": "A", "color": "red"}, {"text": "B", "color": "red"}]}]})
+ask, seen = with_pictures([off(3), off(0)], swap); ep_ = series.draft(hist, ask)
+assert series.spoken(ep_) == series.spoken(good) and ep_["beats"][1]["shot"] == "argue" and sum("head writer" in p for p in seen) == 1, "only the pictures change"
+ask, seen = with_pictures([off(3)] * 3, "no json"); assert series.spoken(series.draft(hist, ask)) == series.spoken(good), "a few picture slips do not cost the episode"
+for bad in ('{"changes": [{"line": 99, "shot": "argue"}]}', '{"changes": [{"line": 2, "shot": "nowhere", "tags": []}]}', '{"changes": [{"line": 2, "shot": "argue", "tags": []}]}'):
+    try: series.repicture(good, ["line 2: x"], lambda p: bad); raise SystemExit("a bad picture answer was used")
+    except ValueError: pass
+try: series.draft(hist, with_pictures([off(8)] * 30, swap)[0]); raise SystemExit("a story with eight wrong pictures got through")
+except ValueError: pass
 
 # --- learning which stories work
 def ep(season, views, **k): return {"season": season, "views": views, "premise": f"p{season}", "spoken": f"s{season}-{views}", "title": "t",

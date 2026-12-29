@@ -1,0 +1,389 @@
+{
+ "title": "In this town, everybody copies the guy who won't hug",
+ "logic": "Because I owed Granny a hug, my house locked me out, and Chad froze to give me his only blanket. So I paid my hugs and bought him a new one, but now he owes me, and Chad doesn't do hugs. So he is locked out, and I tuck him in his car. Because the car hurts his neck and he froze for me, I buy him a pillow. But everybody copies Chad, and now his car looks comfy, so the whole town stops hugging and gets locked out. So I have to tuck everybody in, because Chad won't give the one hug they would all copy. So I tuck until I fall over, and Chad secretly gives me his blanket again. Because he is freezing, he finally agrees to one hug, so everybody copies him and every door opens. But Chad says the hug never happened, so Granny copies that too.",
+ "setups": [
+  {
+   "what": "if you owe a hug, your house locks you out",
+   "shown": 2,
+   "matters": 16
+  },
+  {
+   "what": "Chad gave the narrator his only blanket and froze",
+   "shown": 4,
+   "matters": 23
+  },
+  {
+   "what": "everybody copies Chad",
+   "shown": 9,
+   "matters": 26
+  },
+  {
+   "what": "Granny copies how Chad talks",
+   "shown": 10,
+   "matters": 29
+  },
+  {
+   "what": "nobody copies sleeping in the car, because it hurts his neck",
+   "shown": 11,
+   "matters": 14
+  }
+ ],
+ "caption": "I bought one pillow and the whole town moved into their cars, bro. You pick what I do next.",
+ "refrain": "Thank you, whoever you are.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, hugs you owe float over your head.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "OWES 1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I owed Granny one for soup, so my house locked me out.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "OWES 1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "I slept in my car, under Chad's blanket.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "OWES 2 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It was his only one, so he froze.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I paid my hugs, then bought him a new blanket.",
+   "shot": "giveblanket",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Now he owes me. But Chad doesn't do hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So he's locked out, and I tuck him in his car.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    },
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Half asleep, he says, thank you, whoever you are.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    },
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad's so cool, everybody copies him.",
+   "shot": "rivals",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Even Granny calls me bro.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But nobody copies sleeping in a car. It hurts his neck.",
+   "shot": "wide",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    },
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He froze for me, so I had to help.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, buy Chad a pillow too.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "PILLOWS",
+     "color": "gold"
+    },
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Now his car looked really comfy.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    },
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So Granny said, I don't do hugs, bro.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Soon the whole town was locked out.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "So I had to tuck in Granny.",
+   "shot": "grannyblanket",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    },
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "One down. Two hundred to go.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "200 TO GO",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "If Chad hugged me, they'd all copy him. He said no.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I tucked until I fell over.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "I woke up under a blanket.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "OWES 1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, thank you, whoever you are.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "It was Chad's. He was shivering.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, fine. One hug. For the heat.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWES HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Best hug of my life.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "OWES 1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ],
+   "flip": {
+    "at": "hug",
+    "text": "OWES 0 HUGS",
+    "color": "green"
+   },
+   "sfx": "pop"
+  },
+  {
+   "say": "So everybody copied Chad.",
+   "shot": "grouphug",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Every door opened.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "CHAD'S: OPEN",
+     "color": "gold"
+    },
+    {
+     "text": "OPEN",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad said, that hug never happened.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, what hug, bro?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "OWES 0 HUGS",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Copy Chad for a day",
+  "b": "Prove the hug happened"
+ }
+}

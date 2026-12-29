@@ -1,0 +1,331 @@
+{
+ "title": "In this town, nobody will admit they voted for Chad",
+ "logic": "Because your last lie floats over your head, mine says I voted for Chad, and I didn't. But Chad thinks his one real vote was mine, so he thanks me every morning at six. Because somebody else really did believe in him, I tell him it wasn't me. But when he asks everyone, nobody owns up, so I beg the whole town to say it was them. But they are lying, so their signs change, and Chad ends our friendship because I made them lie to him. But Granny said it too, and her sign never changed, so what she told Chad was true and the pigeon was the lie. So I carry Chad's real voter to him. Because my sign stays the same when I say he's my only friend, Chad knows I mean it. So now he thanks Granny at six instead, and she needs a new lie.",
+ "setups": [
+  {
+   "what": "whatever floats over your head is a lie",
+   "shown": 1,
+   "matters": 21
+  },
+  {
+   "what": "Chad got one vote besides his own, and thinks it was the narrator's",
+   "shown": 6,
+   "matters": 22
+  },
+  {
+   "what": "Chad thanks his voter every morning at six",
+   "shown": 8,
+   "matters": 28
+  },
+  {
+   "what": "a true sentence leaves your sign the same",
+   "shown": 12,
+   "matters": 27
+  },
+  {
+   "what": "Granny's sign says she voted for the pigeon",
+   "shown": 15,
+   "matters": 20
+  }
+ ],
+ "caption": "Somebody in this town voted for Chad and would rather blame a pigeon 😬",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine says, I voted for Chad. I didn't.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "If Chad finds out, I lose my only friend.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Luckily, Chad only reads his own.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He lost the mayor election to a pigeon.",
+   "shot": "birdmayor",
+   "tags": [
+    {
+     "text": "MAYOR PIGEON",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "He got two votes. One was his.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD: 2 VOTES",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "He thinks the other was mine.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So he thanks me every morning at six.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "One day he said, nobody else believed in me.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But somebody did.",
+   "shot": "awake",
+   "tags": []
+  },
+  {
+   "say": "You picked, tell Chad the truth.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I said, it wasn't me. True, so my sign stayed.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad asked everyone. Nobody owned up.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "To cheer him up, I begged everyone, say it was you.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny's said, I voted for the pigeon.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I VOTED PIGEON",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Even she told Chad, I voted for you.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I VOTED PIGEON",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So did everyone else. Their signs changed.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Chad looked up. He said, a lie is a lie.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He told me, you made them lie. We're done.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Granny's never changed. I voted for the pigeon.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I VOTED PIGEON",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So the pigeon was the lie.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Granny voted for Chad!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "I carried her to Chad.",
+   "shot": "carry",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I VOTED PIGEON",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said, I hid it. He thanks people.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I VOTED PIGEON",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then Chad asked me, why did you lie?",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "I said, you're my only friend.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "My sign didn't change.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "I VOTED CHAD",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Now he thanks Granny. At six.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Her new sign says, I love it.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I VOTED PIGEON",
+     "color": "red"
+    }
+   ],
+   "flip": {
+    "at": "love",
+    "text": "I LOVE IT",
+    "color": "red"
+   },
+   "zoom": "tag",
+   "sfx": "pop"
+  }
+ ],
+ "vote": {
+  "ask": "What do I do now?",
+  "a": "Hide Granny at my place",
+  "b": "Mess with Chad's clock"
+ }
+}

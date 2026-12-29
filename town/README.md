@@ -73,8 +73,9 @@ approved model the writer is shown.
 
 **Logic.** Every line must cause or answer another one, and whatever is mentioned must matter. The writer lists the chain of events
 (`logic`) and what is shown early and pays off later (`setups`, checked by `story_problems()`). Then a second AI call plays a viewer who
-has never seen the show (`listen()`), hears only this episode, and lists every random or confusing line. Those go back to the editor, and a
-story that stays under 8 out of 10 for clarity is not posted.
+has never seen the show (`listen()`), hears only this episode, and lists every random or confusing line. Those go back to the editor. A
+story with a big problem (a random line, a missing step), or under 8 out of 10 for clarity, is not posted; a few small doubts are fine
+(`makes_sense()`). When only the pictures are wrong, `repicture()` picks new ones and keeps every word.
 
 **Better every time.** Before each script, a critic (`improvement()`) reads the last episode and its numbers, names its biggest weakness and one
 change to make. The next script must make it. Once four episodes have numbers, changes whose videos did 15% better than usual are kept for good, and
