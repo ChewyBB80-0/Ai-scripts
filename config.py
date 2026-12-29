@@ -310,12 +310,10 @@ TREND_HINT_SHARE = 0.25
 # before it goes live, and costs one tap from anywhere. Until the production
 # audit lands, approving sends the video to the TikTok draft inbox instead of
 # publishing (tiktok_queue.approve handles the switch automatically).
-# PAUSED 2026-07-23 by the user: no more TikTok pushes until TikTok's
-# production audit comes through. Sandbox posts have limited visibility, so
-# feeding it content now buys nothing. Flip back to True after the audit --
-# tiktok_queue.approve() then direct-posts instead of using drafts, with no
-# other change needed.
-TIKTOK_APPROVAL_GATE = False
+# Paused 2026-07-23, back ON 2026-12-29, both the owner's call. Only accounts
+# with "tiktok": true (the car channel) are queued. Approving posts through the
+# logged-in browser session (tiktok_queue.approve), not the API.
+TIKTOK_APPROVAL_GATE = True
 
 # ---------------------------------------------------------------------------
 # THEME WEIGHTING (set 2026-07-26, from the channel's own numbers)
