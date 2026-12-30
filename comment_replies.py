@@ -23,6 +23,7 @@ Usage:
     python comment_replies.py --live        # actually post replies
 """
 
+import csv
 import json
 import time
 from pathlib import Path
@@ -68,6 +69,45 @@ def _video_context(acc: Account) -> str:
     return "one of our short story videos"
 
 
+def _town_story(acc: Account, video_id: str = "", caption: str = "") -> dict | None:
+    """The In This Town episode a comment is on: {title, spoken, vote}. Without it the reply writer knew only
+    its character's rusty car, so every reply was about the car. None if it can't be found, never an error."""
+    try:
+        from town import series
+        stem = ""
+        if video_id:
+            with open(acc.post_log, encoding="utf-8") as f:
+                stem = next((r[1] for r in csv.reader(f) if len(r) > 3 and r[2] == video_id), "")
+        elif caption.strip():
+            first = caption.strip().splitlines()[0].strip()
+            for c in Path(acc.out_dir).glob("town_*_caption.txt"):
+                if (c.read_text(encoding="utf-8").strip().splitlines() or [""])[0].strip() == first:
+                    stem = c.name[:-len("_caption.txt")]
+        for lane in series.LANES if stem else ():
+            state = series.load(acc, lane)
+            for ep in [state["current"] or {}, *state["history"]]:
+                if ep.get("slug") and "town_" + ep["slug"] == stem:
+                    return ep
+    except Exception as e:
+        print(f"[{acc.id}] replying without the story: {type(e).__name__}: {e}")
+    return None
+
+
+def _town_context(story: dict | None, comment: str) -> str:
+    """The episode, its vote, and what this comment voted for."""
+    if not story:
+        return "one of our short comedy cartoons about a town with one odd rule"
+    vote = story.get("vote") or {}
+    out = f"{story.get('title', '')}\nWhat happens in it: {story.get('spoken', '')}"
+    if vote.get("a") and vote.get("b"):
+        from town import series
+        out += f"\nViewers vote on what you do next: A) {vote['a']}  B) {vote['b']}"
+        pick = series.parse_vote(comment, (vote["a"], vote["b"]))
+        if pick:
+            out += f"\nThis comment is a vote for: {vote[pick]}"
+    return out
+
+
 def _preview(platform: str, author: str, text: str, reply: str, acc=None) -> None:
     """Show the WHOLE comment. It used to truncate to 45 characters, and at that
     length a mechanic's detailed rebuttal of the video's advice was
@@ -82,14 +122,12 @@ def _preview(platform: str, author: str, text: str, reply: str, acc=None) -> Non
 
 
 # ---- reply generation -------------------------------------------------------
-def _generate_reply(comment_text: str, context: str, author: str,
-                    acc: Account | None = None) -> str | None:
-    """A short, warm, engagement-driving reply -- or None to skip.
-
-    The SKIP rules below are the whole safety of this module, and both were
+def _reply_prompt(comment_text: str, context: str, author: str,
+                  acc: Account | None = None) -> str:
+    """The SKIP rules below are the whole safety of this module, and both were
     written after a dry run got both of its two real comments wrong.
     """
-    import anthropic
+    extra = ""
     # The persona follows the channel. This said "a Reddit-story video channel"
     # for every account, which is the wrong voice on a car-advice channel.
     if acc is not None and getattr(acc, "content_type", "story") == "dialogue":
@@ -102,19 +140,25 @@ def _generate_reply(comment_text: str, context: str, author: str,
             who = (f"the voice of {acc.name}, a car-maintenance channel that tells "
                    "people what shops overcharge for")
     elif getattr(acc, "content_type", "story") == "town":
-        who = ("the narrator of a comedy series: a broke, exhausted guy with a rusty car whose rival is Chad. "
-               "Viewers vote A or B on what you do next. React to a vote in character, and never say which "
-               "side is winning or what will happen")
+        who = ("the narrator of In This Town, a silly cartoon series about a town with one odd rule: a tired guy "
+               "with terrible luck. Chad is your rival, and Granny and the pigeon cause trouble")
+        extra = """
+- React to what this person actually wrote, using something from this episode. For a vote, react to the thing
+  they picked, not to the letter.
+- Leave out your car and being broke unless the comment is about them.
+- Never say which side is winning or what will happen.
+- If they ask about the voice or how the videos are made, say plainly that it's computer-made. Never claim to
+  be a real person or that the voice is yours."""
     else:
         who = "the friendly voice of a short-story video channel"
     author = str(author).lstrip("@")          # the handle already carries its own @
-    prompt = f"""You are {who}, replying to a viewer's comment.
+    return f"""You are {who}, replying to a viewer's comment.
 Video context: "{context}"
 Comment from @{author}: "{comment_text}"
 
 Write a SHORT reply (one sentence, under 120 characters) that is warm and human and invites more
 engagement -- react to their take, thank them, or ask a light follow-up question. Casual creator
-voice, at most one emoji. NEVER argue or get defensive.
+voice, at most one emoji. NEVER argue or get defensive.{extra}
 
 Reply with exactly SKIP -- no other text -- if ANY of these apply:
 - Spam, an ad, or nothing worth engaging with.
@@ -125,6 +169,13 @@ Reply with exactly SKIP -- no other text -- if ANY of these apply:
   it non-defensively: acknowledge the viewer's perspective, say you'll double-check
   it, or ask for specifics. Never claim they are right or wrong, and never argue.
 Output ONLY the reply text (or SKIP) -- no quotes, no other text."""
+
+
+def _generate_reply(comment_text: str, context: str, author: str,
+                    acc: Account | None = None) -> str | None:
+    """A short, warm, engagement-driving reply -- or None to skip."""
+    import anthropic
+    prompt = _reply_prompt(comment_text, context, author, acc)
     r = anthropic.Anthropic().messages.create(
         model="claude-sonnet-5", max_tokens=80,
         thinking={"type": "disabled"},
@@ -167,7 +218,10 @@ def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
                     continue
                 text = snip.get("textOriginal", "")
                 author = snip.get("authorDisplayName", "viewer")
-                reply = _generate_reply(text, _video_context(acc), author, acc)
+                context = _video_context(acc)
+                if getattr(acc, "content_type", "story") == "town":
+                    context = _town_context(_town_story(acc, video_id=snip.get("videoId", "")), text)
+                reply = _generate_reply(text, context, author, acc)
                 if not reply:
                     print(f"[YT] skipped @{author}")
                     continue
@@ -215,7 +269,10 @@ def reply_instagram(acc: Account, limit: int, dry_run: bool) -> int:
                     continue
                 text = c.get("text", "")
                 author = c.get("username", "viewer")
-                reply = _generate_reply(text, (m.get("caption") or "")[:60], author, acc)
+                context = (m.get("caption") or "")[:60]
+                if getattr(acc, "content_type", "story") == "town":
+                    context = _town_context(_town_story(acc, caption=m.get("caption") or ""), text)
+                reply = _generate_reply(text, context, author, acc)
                 if not reply:
                     print(f"[IG] skipped @{author}")
                     continue
