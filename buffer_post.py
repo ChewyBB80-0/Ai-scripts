@@ -57,10 +57,10 @@ def channels():
     return out
 
 
-def channel_for(acc):
+def channel_for(acc, connected=None):
     """The one TikTok channel this account names. Never a guess: the wrong one would publish on another channel."""
     want = acc.buffer_tiktok.lower().lstrip("@")
-    tiktoks = [c for c in channels() if c["service"] == "tiktok"]
+    tiktoks = [c for c in (connected or channels()) if c["service"] == "tiktok"]
     hits = [c for c in tiktoks if want in {str(c.get(k) or "").lower().lstrip("@") for k in ("name", "displayName")}]
     if len(hits) != 1:
         raise BufferError(f"{len(hits)} TikTok channels in Buffer are called '{acc.buffer_tiktok}'. Connected: {', '.join(str(c['name']) for c in tiktoks) or 'none'}")

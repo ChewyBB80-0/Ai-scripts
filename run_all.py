@@ -38,6 +38,7 @@ STEPS = [
     ["coverage_check.py"],           # report-only: flags half-posted videos
     ["scripts/channel_stats.py"],
     ["scripts/ig_stats.py"],
+    ["scripts/tiktok_stats.py"],
     ["scripts/gen_dashboard.py"],
     # Re-derives niche hook patterns, but only when they're over a week old --
     # a no-op on almost every run. Feeds story generation (hook_mining.py).

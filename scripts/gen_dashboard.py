@@ -73,6 +73,21 @@ def _read(path: Path, default):
         return default
 
 
+def _tiktok(acc, out_dir: Path) -> dict:
+    """TikTok posts and counts (tiktok_stats.py), plus any sent since Buffer was last asked."""
+    tt = _read(out_dir / "tiktok_stats.json", {"totalViews": 0, "media": []})
+    sent = [r for r in _read(out_dir / "buffer_posts.json", []) if r.get("status") != "error"]
+    have = {m["id"] for m in tt["media"]}
+    for r in sent:
+        if r.get("id") and r["id"] not in have:
+            capf = out_dir / f"{r['video']}_caption.txt"
+            cap = capf.read_text(encoding="utf-8").strip().split("\n")[0] if capf.exists() else ""
+            tt["media"].insert(0, {"id": r["id"], "caption": cap[:80] or r["video"], "permalink": r.get("link") or "",
+                                   "timestamp": r.get("when", ""), "counted": False, "views": None,
+                                   "likes": None, "comments": None, "shares": None})
+    return tt
+
+
 PHIST = ROOT / "dashboard" / "post_history.json"
 
 
@@ -116,10 +131,9 @@ def build():
     import config  # noqa: F401  -- loads .env
     from accounts import all_accounts
 
-    # TikTok is authorised for the main channel only, so its drafts are
-    # attributed there rather than being shown against every channel.
+    # The old approval queue, from before Buffer. It belongs to the one channel
+    # that owns the TikTok app, so it is shown there and nowhere else.
     tt_rows = _read(ROOT / "output" / "tiktok_queue.json", [])
-    tt_drafts = sum(1 for r in tt_rows if r.get("status") == "posted")
     tt_queue = [{"title": r.get("title", ""), "status": r.get("status", ""),
                  "when": r.get("queued", "")} for r in tt_rows][-40:]
 
@@ -140,6 +154,7 @@ def build():
         # Not "is this the main channel" -- it is "does this channel own the
         # TikTok app". Those were the same account until 2026-08-19.
         has_tiktok = acc.tiktok
+        tt = _tiktok(acc, out_dir)
         # Stamp the channel onto every row. Once several channels are merged into
         # one table, a row without its channel is unreadable -- and the merge
         # happens client-side, where the account is no longer in scope.
@@ -147,6 +162,8 @@ def build():
         for v in vids:
             v["ch"] = display
         for m in ig.get("media", []):
+            m["ch"] = display
+        for m in tt["media"]:
             m["ch"] = display
         accounts.append({
             "id": acc.id,
@@ -165,11 +182,13 @@ def build():
             "igPro": ig.get("accountType", "") in ("MEDIA_CREATOR", "BUSINESS",
                                                    "CREATOR"),
             "posts": _load_posts(out_dir / "post_log.csv"),
-            "ttDrafts": tt_drafts if has_tiktok else 0,
+            "tt": tt,
+            "ttAuto": bool(acc.buffer_tiktok),
             "ttQueue": tt_queue if has_tiktok else [],
-            "ttConnected": has_tiktok,
+            "ttConnected": bool(has_tiktok or acc.buffer_tiktok),
         })
         per_acc[acc.id] = {"yt": yt_views, "ig": ig.get("totalViews", 0),
+                           "tt": tt.get("totalViews", 0),
                            "subs": s.get("subscribers", 0)}
 
     if not accounts:
@@ -184,7 +203,7 @@ def build():
             "rpm": RPM, "yppSubs": YPP_SUBS, "yppViews": YPP_VIEWS_90D}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(_TEMPLATE.replace("/*DATA*/", json.dumps(data)), encoding="utf-8")
-    tot = sum(a["totalViews"] + a["ig"].get("totalViews", 0) for a in accounts)
+    tot = sum(a["totalViews"] + a["ig"].get("totalViews", 0) + a["tt"].get("totalViews", 0) for a in accounts)
     print(f"Live dashboard -> {OUT}  ({len(accounts)} channel(s), {tot} views "
           f"all platforms, {len(hist)} history pts)")
 
@@ -290,7 +309,7 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
 .dt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dt a{color:var(--text);text-decoration:none}.dt a:hover{text-decoration:underline}
 .dt .tag{font-size:10px;padding:2px 6px;border-radius:5px;background:var(--alt);color:var(--muted);white-space:nowrap}
-.dt .tag.yt{color:var(--red)}.dt .tag.ig{color:var(--pink)}
+.dt .tag.yt{color:var(--red)}.dt .tag.ig{color:var(--pink)}.dt .tag.tk{color:var(--amber)}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .cmpc{background:var(--alt);border:1px solid var(--border);border-radius:9px;padding:14px 16px}
 .cmpc h4{margin:0 0 2px;font-size:14px}
@@ -321,13 +340,13 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
     <div class="ct" style="margin:0 0 14px">Library — what's out there right now</div>
     <div class="counters">
      <div class="ctr"><div class="cn" id="cLive">0</div><div class="cl">Live now</div>
-       <div class="cs"><span id="cYT">0</span> YouTube · <span id="cIG">0</span> Instagram</div></div>
+       <div class="cs"><span id="cYT">0</span> YouTube · <span id="cIG">0</span> Instagram · <span id="cTTn">0</span> TikTok</div></div>
      <div class="ctr"><div class="cn sched" id="cSched">0</div><div class="cl">Scheduled</div>
        <div class="cs" id="cNext">—</div></div>
      <div class="ctr"><div class="cn" id="cStories">0</div><div class="cl">Stories made</div>
        <div class="cs" id="cWeek">— this week</div></div>
-     <div class="ctr"><div class="cn" id="cTT">0</div><div class="cl">TikTok drafts</div>
-       <div class="cs">awaiting audit</div></div>
+     <div class="ctr"><div class="cn" id="cTT">0</div><div class="cl">TikTok views</div>
+       <div class="cs" id="cTTs">—</div></div>
     </div>
     <div class="upnext" id="upNext"></div>
    </div>
@@ -342,7 +361,7 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
     <div class="charthead">
      <div class="ct" style="margin:0" id="chartTitle">Views · all platforms</div>
      <div class="chartctl">
-      <select class="range" id="platSel"><option value="all" selected>All platforms</option><option value="yt">YouTube</option><option value="ig">Instagram</option></select>
+      <select class="range" id="platSel"><option value="all" selected>All platforms</option><option value="yt">YouTube</option><option value="ig">Instagram</option><option value="tt">TikTok</option></select>
       <div class="toggle"><button id="tgCumul" class="on">Cumulative</button><button id="tgDelta">Delta</button></div>
       <select class="range" id="rangeSel"><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0" selected>All time</option></select>
      </div>
@@ -370,7 +389,7 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
     <div class="charthead">
      <div class="ct" style="margin:0">Every post <span class="note" id="dtCount"></span></div>
      <div class="chartctl">
-      <select class="range" id="dtPlat"><option value="all" selected>Both platforms</option><option value="YouTube">YouTube</option><option value="Instagram">Instagram</option></select>
+      <select class="range" id="dtPlat"><option value="all" selected>All platforms</option><option value="YouTube">YouTube</option><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option></select>
      </div>
     </div>
     <div class="scroll"><table class="dt" id="dtTable"></table></div>
@@ -399,21 +418,19 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
 
   <section class="tab" data-t="tiktok">
    <div class="tiles">
-    <div class="tile"><div class="v" id="ttv">0</div><div class="l">TikTok views (manual)</div></div>
+    <div class="tile"><div class="v" id="ttv">0</div><div class="l">TikTok views</div></div>
+    <div class="tile"><div class="v" id="ttlk">0</div><div class="l">Likes</div></div>
+    <div class="tile"><div class="v" id="ttcm">0</div><div class="l">Comments</div></div>
     <div class="tile"><div class="v" id="ttcnt">0</div><div class="l">Posts tracked</div></div></div>
    <div class="note" id="ttScopeNote" style="margin-bottom:12px"></div>
-   <div class="card" id="ttConnCard"><div class="ct">Connection status</div>
-    <div class="feat"><div><div><span class="pill">Connected · draft mode</span></div>
-     <div class="note" style="margin-top:8px">Authorized 22 Jul 2026 — the pipeline can push any rendered video
-     straight to your TikTok drafts (ask the bot: <em>“push the last 2 videos to TikTok”</em>, or run
-     <code>tiktok_upload.py post-latest</code>). Uploads land in the TikTok app under Inbox/drafts and
-     <strong>you tap Post</strong> — TikTok's sandbox doesn't allow fully public auto-posting until the app
-     passes their production audit, so TikTok sits outside the automatic 2-a-day cadence for now.</div></div></div></div>
-   <div class="card" id="ttPushedCard"><div class="ct">Pushed to TikTok</div>
+   <div class="card" id="ttAutoCard"><div class="ct">TikTok posts — newest first</div>
+    <div id="ttAuto"></div>
+    <div class="note" id="ttNote"></div></div>
+   <div class="card" id="ttPushedCard"><div class="ct">Older TikToks — the approval queue from before Buffer</div>
     <div id="ttPushed"></div></div>
-   <div class="card" id="ttManualCard"><div class="ct">Manual view tracking — type each TikTok's views (saved in this browser)</div>
+   <div class="card" id="ttManualCard"><div class="ct">Older TikToks — type their views by hand (saved in this browser)</div>
     <div id="ttList"></div>
-    <div class="note">No auto stats feed yet (that needs the production audit too). Enter numbers from the app; they feed the "all platforms" totals.</div></div>
+    <div class="note">Only for videos from before Buffer started counting. These numbers are added to the totals.</div></div>
   </section>
 
   <section class="tab" data-t="revenue">
@@ -456,7 +473,7 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
     <div class="note" style="margin-top:10px">Attach or drag-drop files: images (it sees them) · mp4 footage / mp3 music (it files them) · text (it reads them)</div>
    </div>
   </section>
-  <footer>Auto-refreshes every 5 min · regenerated hourly by the bot · YouTube + Instagram = live API · TikTok = drafts, manual stats</footer>
+  <footer>Auto-refreshes every 5 min · regenerated hourly by the bot · YouTube + Instagram = live API · TikTok = Buffer, counted once a day</footer>
  </main></div>
 <script>
 const ALL=/*DATA*/;const $=id=>document.getElementById(id);
@@ -475,7 +492,9 @@ let CUR=localStorage.getItem(SCOPEK)||'all';
 if(CUR!=='all'&&!ACCS.some(a=>a.id===CUR))CUR='all';
 let D,IG;
 function combine(list){
- const ig={totalViews:0,media:[]};
+ const ig={totalViews:0,media:[]},tk={totalViews:0,media:[],fetchedAt:''};
+ list.forEach(a=>{const t=a.tt||{};tk.totalViews+=(t.totalViews||0);tk.media=tk.media.concat(t.media||[]);
+  if((t.fetchedAt||'')>tk.fetchedAt)tk.fetchedAt=t.fetchedAt});
  list.forEach(a=>{ig.totalViews+=(a.ig.totalViews||0);ig.media=ig.media.concat(a.ig.media||[])});
  ig.media.sort((x,y)=>(y.views||0)-(x.views||0));
  return {
@@ -490,7 +509,7 @@ function combine(list){
   count:list.reduce((n,a)=>n+a.count,0),
   videos:list.flatMap(a=>a.videos).sort((x,y)=>y.views-x.views),
   posts:list.flatMap(a=>a.posts),
-  ttDrafts:list.reduce((n,a)=>n+(a.ttDrafts||0),0),
+  tk, ttAuto:list.some(a=>a.ttAuto),
   ttQueue:list.flatMap(a=>a.ttQueue||[]),
   ttConnected:list.some(a=>a.ttConnected),
   followers:list.reduce((n,a)=>n+(a.followers||0),0),
@@ -503,18 +522,21 @@ function applyScope(){
  const list=CUR==='all'?ACCS:ACCS.filter(a=>a.id===CUR);
  D=combine(list.length?list:ACCS);IG=D.ig;
  document.querySelectorAll('#chanSel button').forEach(b=>b.classList.toggle('on',b.dataset.c===CUR));
- // TikTok is only authorised on the main channel; say so rather than showing
- // an empty panel that looks broken.
+ // Say when a channel has no TikTok rather than showing an empty panel that
+ // looks broken.
  const tn=$('ttScopeNote');
- if(tn)tn.textContent=D.ttConnected?'':'TikTok is not connected for this channel — only '+
-   (ACCS.find(a=>a.ttConnected)||{name:'the main channel'}).name+' is authorised.';
- // Hide the "Connected · draft mode" card when this channel is NOT connected,
- // or the panel states both things at once and the note reads as the wrong one.
- ['ttConnCard','ttPushedCard','ttManualCard'].forEach(id=>{
-  const el=$(id);if(el)el.style.display=D.ttConnected?'':'none';});
+ if(tn)tn.textContent=D.ttConnected?'':'This channel has no TikTok connected. Connected: '+
+   (ACCS.filter(a=>a.ttConnected).map(a=>a.name).join(', ')||'none')+'.';
+ $('ttAutoCard').style.display=D.ttAuto?'':'none';
+ $('ttPushedCard').style.display=(D.ttQueue||[]).length?'':'none';
+ $('ttManualCard').style.display=D.ttConnected?'':'none';
 }
 const TTK='pf_tt_views';let tt={};try{tt=JSON.parse(localStorage.getItem(TTK)||'{}')}catch(e){}
-function ttTotal(){return Object.values(tt).reduce((a,b)=>a+(+b||0),0)}
+// Only this scope's videos, and only from before the channel's first TikTok that
+// Buffer counts, or the same views are added twice.
+function ttByHand(){const first={};D.tk.media.forEach(m=>{if(m.timestamp&&(!first[m.ch]||m.timestamp<first[m.ch]))first[m.ch]=m.timestamp});
+ return D.videos.filter(v=>(v.publishedAt||'')<(first[v.ch]||''))}
+function ttTotal(){return D.tk.totalViews+ttByHand().reduce((n,v)=>n+(+tt[v.videoId]||0),0)}
 
 // ---- channel switcher ----
 // "All channels" first and default: the combined number is the one that answers
@@ -584,25 +606,26 @@ let chartMode='cumul',chartRange=0,chartPlat='all';
 // so for that channel we fall back to them and its history stays continuous,
 // and for a newer channel those old rows correctly contribute nothing.
 function seriesValue(row,plat){
- let yt,ig;
+ let yt,ig,tk=0;
  if(row.acc){
   const ids=CUR==='all'?Object.keys(row.acc):[CUR];
   yt=ids.reduce((n,i)=>n+((row.acc[i]||{}).yt||0),0);
   ig=ids.reduce((n,i)=>n+((row.acc[i]||{}).ig||0),0);
+  tk=ids.reduce((n,i)=>n+((row.acc[i]||{}).tt||0),0);
  }else{
   const isMain=CUR==='all'||CUR==='duke_biscuit';
   yt=isMain?(row.yt!==undefined?row.yt:(row.views||0)):0;
   ig=isMain?(row.ig!==undefined?row.ig:0):0;
  }
- return plat==='yt'?yt:plat==='ig'?ig:yt+ig;
+ return plat==='yt'?yt:plat==='ig'?ig:plat==='tt'?tk:yt+ig+tk;
 }
 function subsValue(row){
  if(row.acc){const ids=CUR==='all'?Object.keys(row.acc):[CUR];
   return ids.reduce((n,i)=>n+((row.acc[i]||{}).subs||0),0)}
  return (CUR==='all'||CUR==='duke_biscuit')?(row.subs||0):0;
 }
-const PLAT_LABEL={all:'all platforms',yt:'YouTube',ig:'Instagram'};
-const PLAT_COLOR={all:'var(--mint)',yt:'var(--red)',ig:'var(--pink)'};
+const PLAT_LABEL={all:'all platforms',yt:'YouTube',ig:'Instagram',tt:'TikTok'};
+const PLAT_COLOR={all:'var(--mint)',yt:'var(--red)',ig:'var(--pink)',tt:'var(--amber)'};
 function drawViewsChart(){let h=D.history.slice();
  // For ONE channel, drop snapshots from before it existed. Without this a
  // channel that launched today plots a flat zero line back to July and the
@@ -655,9 +678,12 @@ function renderLibrary(){
  const liveIG=(IG.media||[]).length;
  $('cYT').textContent=liveYT;
  $('cIG').textContent=liveIG;
- $('cLive').textContent=liveYT+liveIG;
+ const tks=D.tk.media,wait=tks.filter(m=>!m.counted).length;
+ $('cTTn').textContent=tks.length;
+ $('cLive').textContent=liveYT+liveIG+tks.length;
  $('cSched').textContent=sched.length+hidden.length;
- $('cTT').textContent=D.ttDrafts||0;
+ $('cTT').textContent=wait&&wait===tks.length&&!ttTotal()?'—':fmt(ttTotal());
+ $('cTTs').textContent=wait?wait+' not counted yet':tks.length+' posts';
  // distinct stories = base titles, so a saga counts once
  const posts=D.posts||[];
  const base=s=>String(s||'').replace(/\.mp4$/,'').replace(/_pt\d+$/,'');
@@ -686,7 +712,7 @@ function renderLibrary(){
 }
 
 // ---- cross-channel detail table ----
-// One row per published post, both platforms, whichever channels are in scope.
+// One row per published post, every platform, whichever channels are in scope.
 // The per-platform tabs answer "how is YouTube doing"; this answers "what did we
 // actually put out and how did each one do", which is the question you ask when
 // two channels are running at once.
@@ -706,6 +732,10 @@ function dtRows(){
    ch:m.ch||'',plat:'Instagram',views:m.views||0,likes:m.likes||0,
    comments:m.comments||0,url:m.permalink||'',pending:false});
  });
+ (D.tk.media||[]).forEach(m=>{
+  rows.push({date:(m.timestamp||'').slice(0,10),title:m.caption||'',ch:m.ch||'',plat:'TikTok',
+   views:m.views||0,likes:m.likes||0,comments:m.comments||0,url:m.permalink||'',pending:!m.counted&&'not counted yet'});
+ });
  return dtPlat==='all'?rows:rows.filter(r=>r.plat===dtPlat);
 }
 function renderDetail(){
@@ -722,10 +752,10 @@ function renderDetail(){
    const cls=['views','likes','comments'].includes(k)?' class="n"':'';
    return `<th${cls} data-k="${k}">${l}${arrow}</th>`}).join('')+'</tr></thead>';
  const body='<tbody>'+(rows.length?rows.map(r=>{
-   const tag=r.plat==='YouTube'?'<span class="tag yt">YT</span>':'<span class="tag ig">IG</span>';
+   const tag={YouTube:'<span class="tag yt">YT</span>',Instagram:'<span class="tag ig">IG</span>',TikTok:'<span class="tag tk">TT</span>'}[r.plat];
    const t=esc(r.title).slice(0,68)||'(untitled)';
    const link=r.url?`<a href="${r.url}" target="_blank" rel="noopener">${t}</a>`:t;
-   const nums=r.pending?'<td class="n" colspan="3" style="color:var(--muted)">not published yet</td>'
+   const nums=r.pending?`<td class="n" colspan="3" style="color:var(--muted)">${r.pending===true?'not published yet':r.pending}</td>`
      :`<td class="n">${fmt(r.views)}</td><td class="n">${fmt(r.likes)}</td><td class="n">${fmt(r.comments)}</td>`;
    return `<tr><td style="white-space:nowrap;color:var(--muted)">${r.date||'—'}</td>`+
           `<td>${link}</td><td style="white-space:nowrap">${esc(r.ch)}</td>`+
@@ -762,9 +792,10 @@ function renderCompare(){
   const igv=(a.ig.media||[]).map(m=>m.views||0);
   const ytv=(a.videos||[]).filter(v=>!v.publishAt&&(!v.privacy||v.privacy==='public'))
                           .map(v=>v.views||0);
-  const all=igv.concat(ytv);
+  const ttm=((a.tt||{}).media||[]).filter(m=>m.counted);
+  const all=igv.concat(ytv,ttm.map(m=>m.views||0));
   const views=all.reduce((n,x)=>n+x,0);
-  const likes=a.totalLikes+(a.ig.media||[]).reduce((n,m)=>n+(m.likes||0),0);
+  const likes=a.totalLikes+(a.ig.media||[]).concat(ttm).reduce((n,m)=>n+(m.likes||0),0);
   const eng=views?((likes/views)*100):0;
   const off=a.enabled===false?'<span class="off">autoposter off</span>':'';
   return `<div class="cmpc"><h4>${esc(a.name)}</h4><div class="h">${esc(a.handle)} ${off}</div>
@@ -861,7 +892,7 @@ function renderEstimate(){
   const a=h[0], b=h[h.length-1];
   days=(new Date(b.t)-new Date(a.t))/86400000;
   if(days>0.25){
-   const gain=seriesValue(b,'all')-seriesValue(a,'all');
+   const gain=seriesValue(b,'yt')+seriesValue(b,'ig')-seriesValue(a,'yt')-seriesValue(a,'ig');
    perDay=Math.max(0,gain)/days;
   }
  }
@@ -883,9 +914,10 @@ function renderEstimate(){
 function render(){
  const igt=IG.totalViews||0,ttt=ttTotal();const allViews=D.totalViews+igt+ttt;
  // overview metric cards (aggregate across platforms)
- const allLikes=D.totalLikes+IG.media.reduce((a,m)=>a+(m.likes||0),0);
- const allCmts=D.totalComments+IG.media.reduce((a,m)=>a+(m.comments||0),0);
- const allShares=IG.media.reduce((a,m)=>a+(m.shares||0),0);
+ const soc=IG.media.concat(D.tk.media);
+ const allLikes=D.totalLikes+soc.reduce((a,m)=>a+(m.likes||0),0);
+ const allCmts=D.totalComments+soc.reduce((a,m)=>a+(m.comments||0),0);
+ const allShares=soc.reduce((a,m)=>a+(m.shares||0),0);
  const eng=allViews?((allLikes+allCmts+allShares)/allViews*100):0;
  $('mViews').textContent=fmt(allViews);$('mLikes').textContent=fmt(allLikes);$('mCmts').textContent=fmt(allCmts);
  $('mShares').textContent=fmt(allShares);$('mEng').textContent=eng.toFixed(2)+'%';
@@ -895,7 +927,8 @@ function render(){
  // most-viewed across platforms
  let top=D.videos[0]?{title:D.videos[0].title,views:D.videos[0].views,url:'https://youtube.com/watch?v='+D.videos[0].videoId,platform:'YouTube'}:null;
  IG.media.forEach(m=>{if(m.views>(top?top.views:0))top={title:m.caption,views:m.views,url:m.permalink,platform:'Instagram'}});
- D.videos.forEach(v=>{const tv=+tt[v.videoId]||0;if(tv>(top?top.views:0))top={title:v.title,views:tv,url:'https://youtube.com/watch?v='+v.videoId,platform:'TikTok'}});
+ D.tk.media.forEach(m=>{if((m.views||0)>(top?top.views:0))top={title:m.caption,views:m.views,url:m.permalink,platform:'TikTok'}});
+ ttByHand().forEach(v=>{const tv=+tt[v.videoId]||0;if(tv>(top?top.views:0))top={title:v.title,views:tv,url:'https://youtube.com/watch?v='+v.videoId,platform:'TikTok'}});
  $('feat').innerHTML=top?`<div class="big">${fmt(top.views)}</div><div><div><a href="${top.url}" target="_blank" style="color:var(--text);text-decoration:none">${top.title}</a></div><div class="pill">${top.platform} · top performer</div></div>`:'<div class="note">No videos yet.</div>';
  // posts/day
  const byDay={};D.posts.forEach(p=>byDay[p.date]=(byDay[p.date]||0)+1);
@@ -924,7 +957,14 @@ function render(){
  }).join(''):'<div class="note">No IG posts found.</div>';
  $('igNote').textContent=IG.fetchedAt?('Live from Instagram API · synced '+new Date(IG.fetchedAt).toLocaleString()):'';
  // tiktok tab
- $('ttv').textContent=fmt(ttt);$('ttcnt').textContent=Object.keys(tt).filter(k=>+tt[k]>0).length;
+ const tks=[...D.tk.media].sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))),waiting=tks.filter(m=>!m.counted).length;
+ const sum=k=>tks.reduce((n,m)=>n+(m[k]||0),0),none=tks.length&&waiting===tks.length;
+ $('ttv').textContent=none&&!ttt?'—':fmt(ttt);$('ttlk').textContent=none?'—':fmt(sum('likes'));$('ttcm').textContent=none?'—':fmt(sum('comments'));$('ttcnt').textContent=tks.length;
+ $('ttAuto').innerHTML=tks.length?tks.map((m,i)=>{
+   const d=m.timestamp?new Date(m.timestamp).toLocaleDateString([],{month:'short',day:'numeric'}):'',t=esc(m.caption);
+   return `<div class="row"><span class="rank">${i+1}</span><span class="rtitle">${m.permalink?`<a href="${esc(m.permalink)}" target="_blank" rel="noopener">${t}</a>`:t} <span class="st live">POSTED ${d}</span></span><span class="rv">${m.counted?`${fmt(m.views)}<span class="s">${m.likes}♥ ${m.comments}💬 ${m.shares}↗</span>`:'<span class="s">not counted yet</span>'}</span></div>`;
+ }).join(''):'<div class="note">Nothing posted to TikTok yet.</div>';
+ $('ttNote').textContent='Buffer counts views once a day, so a new video says "not counted yet" until then.'+(D.tk.fetchedAt?' Last checked '+new Date(D.tk.fetchedAt).toLocaleString()+'.':'');
  // TikTok: show what has ACTUALLY been pushed to drafts (from the approval
  // queue) rather than listing every YouTube video as if it were on TikTok.
  const q=D.ttQueue||[];
@@ -935,7 +975,7 @@ function render(){
    const d=r.when?new Date(r.when).toLocaleDateString([],{month:'short',day:'numeric'}):'';
    return `<div class="row"><span class="rtitle">${r.title} <span class="st ${cls}">${txt}</span></span><span class="rv"><span class="s">${d}</span></span></div>`;
  }).join(''):'<div class="note">Nothing pushed to TikTok yet.</div>';
- $('ttList').innerHTML=D.videos.map(v=>`<div class="row"><span class="rtitle">${v.title}</span><input class="mv" type="number" min="0" placeholder="0" value="${tt[v.videoId]||''}" data-id="${v.videoId}"></div>`).join('');
+ $('ttList').innerHTML=ttByHand().map(v=>`<div class="row"><span class="rtitle">${v.title}</span><input class="mv" type="number" min="0" placeholder="0" value="${tt[v.videoId]||''}" data-id="${v.videoId}"></div>`).join('');
  $('ttList').querySelectorAll('input.mv').forEach(inp=>inp.addEventListener('input',()=>{tt[inp.dataset.id]=+inp.value||0;localStorage.setItem(TTK,JSON.stringify(tt));render()}));
  // revenue tab
  // Revenue. Deliberately shows NO estimated dollar figure for Instagram.
