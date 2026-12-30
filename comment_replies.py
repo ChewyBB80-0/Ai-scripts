@@ -224,6 +224,8 @@ def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
                 reply = _generate_reply(text, context, author, acc)
                 if not reply:
                     print(f"[YT] skipped @{author}")
+                    if not dry_run:
+                        replied.add(cid)  # or it is sent to the paid model again every hour
                     continue
                 if dry_run:
                     _preview("YT", author, text, reply, acc)
@@ -275,6 +277,8 @@ def reply_instagram(acc: Account, limit: int, dry_run: bool) -> int:
                 reply = _generate_reply(text, context, author, acc)
                 if not reply:
                     print(f"[IG] skipped @{author}")
+                    if not dry_run:
+                        replied.add(cid)  # or it is sent to the paid model again every hour
                     continue
                 if dry_run:
                     _preview("IG", author, text, reply, acc)
