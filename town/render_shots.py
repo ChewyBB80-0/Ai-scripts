@@ -486,7 +486,7 @@ for m in MOUTHS:
 exec(compile((Path(__file__).resolve().parent / "places.py").read_text(encoding="utf-8"), "places.py", "exec"))
 TICKS = []         # a shot adds functions f(t), t from 0 to 1, for things that move by themselves (clock hands); f(0) and f(1) must match
 if DETAILED:
-    for extra in ("angles.py", "objects.py", "actions.py", "actions2.py", "actions3.py"):
+    for extra in ("angles.py", "objects.py", "actions.py", "actions2.py", "actions3.py", "worlds.py", "worlds2.py"):
         extra = Path(__file__).resolve().parent / extra
         if extra.exists(): exec(compile(extra.read_text(encoding="utf-8"), extra.name, "exec"))
 
@@ -495,7 +495,7 @@ def family(o):
     yield o
 
 # ---------------------------------------------------------------- loops: every pose, moving
-LOOP = 60          # frames; two seconds, and every motion below repeats exactly, so it never jumps
+LOOP = int(os.environ.get("TOWN_LOOP", 60))          # frames; two seconds, and every motion below repeats exactly, so it never jumps
 ONE_SET = {"aerial"}               # only the camera moves, so the set is built once
 MOVING = ("crowd", "race", "balloon", "aerial")      # people or camera travel, so --clips films them
 FROZEN = {"jogger", "flamingo"}    # frozen is the joke: only small things move
@@ -643,7 +643,7 @@ def render_clips(only):
 
 def render_loops(only):
     import tempfile
-    folder = OUT.parent / f"loops{HD}"; folder.mkdir(exist_ok=True)
+    folder = Path(os.environ.get("TOWN_LOOPS_TO") or OUT.parent / f"loops{HD}"); folder.mkdir(exist_ok=True)
     r.use_persistent_data = r.engine != "CYCLES"      # Cycles lost a material this way once (a black bell)
     for name, (people, tags, camera, *mood) in SHOTS.items():
         shot = name.rsplit("_", 1)[0]
@@ -661,6 +661,8 @@ def render_loops(only):
             film(tmp, out)
         if track: out.with_suffix(".json").write_text(json.dumps(track))        # where the signs are, frame by frame
         clear(before)
+
+if DETAILED and os.environ.get("TOWN_SHADERS"): exec(compile((Path(__file__).resolve().parent / "look" / "shaders.py").read_text(encoding="utf-8"), "shaders.py", "exec"))
 
 if "--loops" in sys.argv or "--clips" in sys.argv:
     (render_loops if "--loops" in sys.argv else render_clips)(sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None)

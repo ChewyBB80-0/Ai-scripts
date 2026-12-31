@@ -5,6 +5,7 @@ from unittest import mock
 import buffer_post as bp
 from accounts import Account, all_accounts
 
+bp.CHANNELS_FILE = Path(tempfile.mkdtemp()) / "channels.json"         # never the real one
 assert bp.fit("Hi\n\n#reels #fyp #reelsmith") == "Hi\n\n#fyp #reelsmith"
 names = [a.buffer_tiktok for a in all_accounts() if a.buffer_tiktok]; assert len(names) == len(set(names)) <= 3, "one TikTok each, and three on the free plan"
 assert all(isinstance(a.buffer_tiktok, str) for a in all_accounts())
@@ -76,5 +77,11 @@ with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"BUFFER_AP
             n = len(fake.posts); assert bot._post_video(v[4], "x", acc) == {"youtube"} and len(fake.posts) == n + 1 and not queue.add.called
             fake.refuse = "no"; assert bot._post_video(v[5], "x", acc) == {"youtube"} and any("Buffer" in e and "no" in e for e in errors); fake.refuse = None
             acc.buffer_tiktok = ""; n = len(fake.posts); bot._post_video(v[3], "x", acc); assert len(fake.posts) == n and queue.add.called, "without Buffer the Approve button stays"
-    with mock.patch.dict(os.environ, {"BUFFER_API_KEY": ""}): fails(bp.channels, "BUFFER_API_KEY")
+    with mock.patch.dict(os.environ, {"BUFFER_API_KEY": ""}): fails(lambda: bp.channels(fresh=True), "BUFFER_API_KEY")
+# --- the channel list is remembered, so posting does not use up the month's requests
+with mock.patch.object(bp, "_ask") as ask:
+    ask.side_effect = lambda q, **v: {"account": {"organizations": [{"id": "o"}]}} if "organizations" in q else {"channels": [{"id": "c1", "name": "this_series.exe", "displayName": "", "service": "tiktok"}]}
+    bp.CHANNELS_FILE.unlink(missing_ok=True); town = next(a for a in all_accounts() if a.buffer_tiktok == "this_series.exe")
+    assert bp.channel_for(town)["id"] == bp.channel_for(town)["id"] == "c1" and ask.call_count == 2, "looked up once a day"
+    bp.CHANNELS_FILE.write_text("[]"); assert bp.channel_for(town)["id"] == "c1" and ask.call_count == 4, "a channel connected later is found"
 print("buffer ok")

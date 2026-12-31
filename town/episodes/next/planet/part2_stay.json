@@ -1,0 +1,165 @@
+{
+ "title": "On this planet, one more day went very, very wrong",
+ "follows": "Stay one more day",
+ "logic": "Because the planet needs somebody laughing or everybody floats away, I stay one more day and let everything go wrong. But then Gork gets his voice back and tells his best joke at the same moment I fall off the stage, so everybody laughs harder than ever. But the more they laugh, the heavier everybody gets, so now we are all stuck to the ground.",
+ "setups": [
+  {
+   "what": "Gork lost his voice",
+   "shown": 3,
+   "matters": 13
+  },
+  {
+   "what": "they laugh when my day goes wrong",
+   "shown": 4,
+   "matters": 16
+  },
+  {
+   "what": "laughing is what makes gravity work",
+   "shown": 1,
+   "matters": 21
+  }
+ ],
+ "caption": "I only wanted to help 🪐 You pick how we get up.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "If it goes quiet, everybody floats away.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 6 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Gork used to tell the jokes. But he lost his voice.",
+   "shot": "pmute",
+   "tags": []
+  },
+  {
+   "say": "So now I do it. They laugh when my day goes wrong.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "My spaceship is ready. I could go home.",
+   "shot": "pleave",
+   "tags": []
+  },
+  {
+   "say": "You picked, stay one more day.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "So I got back on the stage.",
+   "shot": "pstage",
+   "tags": []
+  },
+  {
+   "say": "Then the microphone fell on my foot.",
+   "shot": "pstage",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "They loved it.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "I sat down for breakfast. The chair broke.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I said, ow, ow, ow.",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "They loved that even more.",
+   "shot": "psnort",
+   "tags": []
+  },
+  {
+   "say": "Then suddenly, Gork got his voice back!",
+   "shot": "pgork",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "He was so happy, he told his best joke right away.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "And right at the end, he bumped into me.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "I fell off the stage.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "So they got his best joke, and my worst day. At the same time.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "It was quiet for one second.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "Then they laughed harder than ever before.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "But here's something nobody told me.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "The more they laugh, the heavier everybody gets.",
+   "shot": "pyell",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "My knees went first.",
+   "shot": "pheavy",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Now we're all stuck to the ground.",
+   "shot": "pheavy",
+   "tags": []
+  },
+  {
+   "say": "And nobody can stop laughing.",
+   "shot": "psnort",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "We can't get up! Now what?",
+  "a": "Tell them a sad story",
+  "b": "Read a boring book",
+  "shot": "pvote"
+ }
+}

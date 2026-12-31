@@ -1,0 +1,161 @@
+{
+ "title": "In this kingdom, I came back for a smelly old shoe",
+ "follows": "Turn back right now",
+ "logic": "Because I did a good thing I can turn back into a boy, so I do. But nobody needs only one shoe, so the king throws the right shoe away, and I go back for him because he helped me. So when the king nearly steps on a toy brick, the right shoe jumps in the way, which is his good thing, so he turns back too. But he used to be a thief, and now the crown is gone.",
+ "setups": [
+  {
+   "what": "the right shoe used to be a thief",
+   "shown": 4,
+   "matters": 24
+  },
+  {
+   "what": "do one good thing and you turn back",
+   "shown": 5,
+   "matters": 20
+  },
+  {
+   "what": "my neighbor turned into a lion",
+   "shown": 2,
+   "matters": 23
+  }
+ ],
+ "caption": "He said he'd changed 👑 You pick what I do.",
+ "refrain": "You turn into what you deserve.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, every birthday, you turn into what you deserve.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "My brave neighbor turned into a lion.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "I was lazy, so I turned into the king's left shoe.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "The right shoe used to be a thief. He's been a shoe for six years.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "Do one good thing, and you can turn back. I saved the king!",
+   "shot": "shoglow",
+   "tags": []
+  },
+  {
+   "say": "You picked, turn back right now.",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "And I had legs again!",
+   "shot": "shoboy",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "But nobody needs only one shoe.",
+   "shot": "sholaces",
+   "tags": []
+  },
+  {
+   "say": "So the king threw the right shoe away.",
+   "shot": "shotrash",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "I went home, and I tied my own laces. I'm not lazy anymore.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "But I kept thinking about him, in there.",
+   "shot": "shotrash",
+   "tags": []
+  },
+  {
+   "say": "So I went back, and I pulled him out.",
+   "shot": "shopal",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, why did you come back? I smell terrible.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "I said, because nobody should be alone in a trash can.",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "Nobody had ever come back for him before.",
+   "shot": "shoplead",
+   "tags": []
+  },
+  {
+   "say": "Then the king came by, with no shoes on.",
+   "shot": "shofoot",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And right in front of him, there was a toy brick.",
+   "shot": "shobrick",
+   "tags": []
+  },
+  {
+   "say": "The right shoe jumped out of my hands.",
+   "shot": "shopal",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "The king stepped on him, and not on the brick.",
+   "shot": "shofoot",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "That was his one good thing!",
+   "shot": "shoglow",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "And there he was. A whole person.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "He said, thanks, kid. And he ran.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "I waved. My neighbor waved, too.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "Then I saw he was wearing the king's crown.",
+   "shot": "shothief",
+   "tags": [],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "He took the crown! Now what?",
+  "a": "Chase him on the lion",
+  "b": "Give him one more chance",
+  "shot": "shovote"
+ }
+}

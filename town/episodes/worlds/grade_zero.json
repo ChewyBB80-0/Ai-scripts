@@ -1,0 +1,137 @@
+{
+ "title": "In this school, your grade is your power",
+ "caption": "I got a zero and now the school is in space 📄🚀 You pick what I do.",
+ "refrain": "",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this school, your grade is your power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Get a ninety, and you can fly.",
+   "shot": "grafly",
+   "tags": []
+  },
+  {
+   "say": "Get a ten, and you can bend one spoon.",
+   "shot": "graspoon",
+   "tags": []
+  },
+  {
+   "say": "Nova always gets a hundred. She once moved the moon, so she could sleep.",
+   "shot": "granova",
+   "tags": []
+  },
+  {
+   "say": "And the principal holds the whole school up in the sky.",
+   "shot": "graboss",
+   "tags": []
+  },
+  {
+   "say": "Really. We're very high up.",
+   "shot": "grasky",
+   "tags": []
+  },
+  {
+   "say": "And me? I've never passed a test in my life.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Then one day, I got something nobody's ever got.",
+   "shot": "grapaper",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "A zero. I even spelled my name wrong.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Everybody laughed.",
+   "shot": "gralaugh",
+   "tags": []
+  },
+  {
+   "say": "Only the spoon kid felt sorry for me. He sat down next to me.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "And he bent every spoon in the school.",
+   "shot": "graspoons",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "The teacher went white. She said, his grade is only ten!",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "Then she got it. A ten, with my zero next to it, is a hundred.",
+   "shot": "grasum",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "So I've got no power at all.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "But whoever sits next to me gets ten times stronger.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "Suddenly, everybody was my friend.",
+   "shot": "grafriends",
+   "tags": []
+  },
+  {
+   "say": "Even Nova sat next to me.",
+   "shot": "granear",
+   "tags": []
+  },
+  {
+   "say": "And she went through the roof.",
+   "shot": "grarocket",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Then the principal came in, to see what the noise was.",
+   "shot": "graboss",
+   "tags": []
+  },
+  {
+   "say": "He stopped right next to me.",
+   "shot": "grabeside",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And I remembered who's holding up the school.",
+   "shot": "gratilt",
+   "tags": []
+  },
+  {
+   "say": "We're not in the sky anymore.",
+   "shot": "graspace",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  }
+ ],
+ "vote": {
+  "ask": "We're in space! Now what?",
+  "a": "Get one answer right",
+  "b": "Ask Nova to pull us home",
+  "shot": "gravote"
+ }
+}

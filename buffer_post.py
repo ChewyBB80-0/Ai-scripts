@@ -48,21 +48,41 @@ def _ask(query, **variables):
     return body["data"]
 
 
-def channels():
-    """Every connected channel: [{id, name, displayName, service, organization}]."""
+CHANNELS_FILE = Path(__file__).resolve().parent / "output" / "buffer_channels.json"
+CHANNELS_FOR = 24 * 3600   # seconds. Looking the channels up costs 2 of the 2,000 requests a month that posting also needs
+
+
+def channels(fresh=False):
+    """Every connected channel: [{id, name, displayName, service, organization}]. Remembered for a day."""
+    if not fresh:
+        try:
+            if time.time() - CHANNELS_FILE.stat().st_mtime < CHANNELS_FOR:
+                return json.loads(CHANNELS_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
     out = []
     for org in _ask("query { account { organizations { id } } }")["account"]["organizations"]:
         found = _ask("query($org: OrganizationId!) { channels(input: {organizationId: $org}) { id name displayName service } }", org=org["id"])
         out += [c | {"organization": org["id"]} for c in found["channels"]]
+    try:
+        CHANNELS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        CHANNELS_FILE.write_text(json.dumps(out), encoding="utf-8")
+    except OSError:
+        pass
     return out
 
 
 def channel_for(acc, connected=None):
     """The one TikTok channel this account names. Never a guess: the wrong one would publish on another channel."""
     want = acc.buffer_tiktok.lower().lstrip("@")
-    tiktoks = [c for c in (connected or channels()) if c["service"] == "tiktok"]
-    hits = [c for c in tiktoks if want in {str(c.get(k) or "").lower().lstrip("@") for k in ("name", "displayName")}]
+    named = lambda found: [c for c in found if c["service"] == "tiktok" and want in {str(c.get(k) or "").lower().lstrip("@") for k in ("name", "displayName")}]
+    found = connected or channels()
+    hits = named(found)
+    if len(hits) != 1 and not connected:              # connected in Buffer since we last looked
+        found = channels(fresh=True)
+        hits = named(found)
     if len(hits) != 1:
+        tiktoks = [c for c in found if c["service"] == "tiktok"]
         raise BufferError(f"{len(hits)} TikTok channels in Buffer are called '{acc.buffer_tiktok}'. Connected: {', '.join(str(c['name']) for c in tiktoks) or 'none'}")
     return hits[0]
 
@@ -183,7 +203,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     try:
         if a.what == "channels":
-            for c in channels():
+            for c in channels(fresh=True):
                 print(f"{c['service']:10} {c['name']}  ({c.get('displayName') or ''})")
         else:
             from accounts import get_account

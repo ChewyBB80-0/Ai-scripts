@@ -1,0 +1,161 @@
+{
+ "title": "In this world, the monster got picked as the hero",
+ "follows": "Let him press a button",
+ "logic": "Because every new hero wakes the monster and the monster is thirsty, I let him press the button himself. But his finger is bigger than the machine, so he presses everything and gets forty sodas and one tiny sword. So the machine has picked him, and he cries because nobody ever picked him before. But two heroes wake up something bigger, the moon.",
+ "setups": [
+  {
+   "what": "a new hero wakes up the monster",
+   "shown": 4,
+   "matters": 20
+  },
+  {
+   "what": "you get a sword if you're the one",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "this guy was never picked in nineteen years",
+   "shown": 3,
+   "matters": 18
+  }
+ ],
+ "caption": "He's never been picked for anything before 🥹 You pick what we do about the moon.",
+ "refrain": "I pressed orange.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this world, a vending machine picks the hero.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "If you're the one, you get a sword. I got one by accident.",
+   "shot": "vengot",
+   "tags": []
+  },
+  {
+   "say": "This guy's tried for nineteen years. He only gets grape soda.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "And every new hero wakes up the monster.",
+   "shot": "venrise",
+   "tags": []
+  },
+  {
+   "say": "But he isn't angry. He's just thirsty.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "You picked, let him press a button.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "His finger was bigger than the machine.",
+   "shot": "venrise",
+   "tags": []
+  },
+  {
+   "say": "He said, I'll be really careful.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "The whole street held its breath.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "Then he pressed every button at once.",
+   "shot": "vendark",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Forty sodas came out.",
+   "shot": "vensodas",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And one very small sword.",
+   "shot": "ventiny",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Nobody said anything.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "The machine had picked the monster.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "He said, me? Nobody's ever picked me for anything.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "And he started to cry. It sounded like thunder.",
+   "shot": "venrise",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "The grape soda guy was crying too.",
+   "shot": "vencry",
+   "tags": []
+  },
+  {
+   "say": "He said, I know how you feel.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "He gave the monster one of his sodas.",
+   "shot": "vencan",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "So now the town has two heroes. Me, and a monster.",
+   "shot": "venshield",
+   "tags": []
+  },
+  {
+   "say": "I thought, that's good, right?",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "But if one hero wakes up a monster,",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "two heroes wake up the moon.",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "And the moon isn't a morning person.",
+   "shot": "venmoon",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "We woke up the moon! Now what?",
+  "a": "Offer the moon a soda",
+  "b": "Make the monster do it",
+  "shot": "venvote"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "title": "In this hotel, everything you forget ends up in room 13",
+ "caption": "Rule one: never open room 13 🗝️ I opened room 13. You pick what I do.",
+ "refrain": "",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this hotel, everything you forget ends up in room 13.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Umbrellas. Books. Hundreds of single socks.",
+   "shot": "hroom",
+   "tags": []
+  },
+  {
+   "say": "I'm the new bellboy, and I got one rule. Never open room 13.",
+   "shot": "hdesk",
+   "tags": []
+  },
+  {
+   "say": "The manager has run this place for fifty years. She never smiles.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "And every night, she sets the table for two. She says she doesn't know why.",
+   "shot": "htable",
+   "tags": []
+  },
+  {
+   "say": "Then one night, a little girl couldn't sleep. She'd forgotten her teddy bear.",
+   "shot": "hgirl",
+   "tags": []
+  },
+  {
+   "say": "So I took the key.",
+   "shot": "hkey",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The hallway got longer the more I walked.",
+   "shot": "hhall",
+   "tags": []
+  },
+  {
+   "say": "There was light under the door.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "I opened it. The bear was right on top.",
+   "shot": "hbear",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "There were little lights in there, too.",
+   "shot": "hmemory",
+   "tags": []
+  },
+  {
+   "say": "I touched one, and I heard somebody's old song.",
+   "shot": "hlights",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "So it's not just things. Room 13 keeps everything people forget.",
+   "shot": "hroom",
+   "tags": []
+  },
+  {
+   "say": "Songs. Birthdays. Names.",
+   "shot": "hmemory",
+   "tags": []
+  },
+  {
+   "say": "And in the corner, an old man was waiting.",
+   "shot": "holdman",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "He said, good evening. Is dinner ready?",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "I asked, how did you end up in here?",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "He said, somebody forgot me.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "He had a photo of the manager. In the photo, she was smiling.",
+   "shot": "hphoto",
+   "tags": []
+  },
+  {
+   "say": "I ran back, and gave the girl her bear.",
+   "shot": "hrun",
+   "tags": []
+  },
+  {
+   "say": "Downstairs, the manager was setting the table. For two.",
+   "shot": "htable",
+   "tags": []
+  },
+  {
+   "say": "I asked, who's the other plate for?",
+   "shot": "htalk",
+   "tags": []
+  },
+  {
+   "say": "She looked at it for a very long time.",
+   "shot": "hplate",
+   "tags": []
+  },
+  {
+   "say": "And upstairs, a door opened.",
+   "shot": "hopen",
+   "tags": [],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "He's been waiting. What do I do?",
+  "a": "Bring him to dinner",
+  "b": "Show her the photo",
+  "shot": "hvote"
+ }
+}

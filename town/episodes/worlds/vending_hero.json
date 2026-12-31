@@ -1,0 +1,146 @@
+{
+ "title": "In this world, a vending machine picks the hero",
+ "caption": "I pressed orange soda. I got a sword 🗡️ You pick what I do next.",
+ "refrain": "",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this world, a vending machine picks the hero.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "You put in a coin. If you're the one, you get a sword.",
+   "shot": "vensword",
+   "tags": []
+  },
+  {
+   "say": "If you're not, you get a soda.",
+   "shot": "vencan",
+   "tags": []
+  },
+  {
+   "say": "So every morning, the strongest people in the world line up.",
+   "shot": "venline",
+   "tags": []
+  },
+  {
+   "say": "This guy's been trying for nineteen years. He has a lot of grape soda.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "There hasn't been a hero in a hundred years.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "And that's good. Because every new hero wakes up the monster.",
+   "shot": "venline",
+   "tags": []
+  },
+  {
+   "say": "Me? I wasn't in line to be a hero. I was just thirsty.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "Then one morning, I put in my last coin, and pressed orange.",
+   "shot": "venpress",
+   "tags": []
+  },
+  {
+   "say": "The machine went dark.",
+   "shot": "vendark",
+   "tags": [],
+   "sfx": "powerdown",
+   "shake": true
+  },
+  {
+   "say": "And out came the sword.",
+   "shot": "vengot",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Everybody stared at me.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "I said, no, sorry, I pressed orange.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "I tried to push it back in.",
+   "shot": "venback",
+   "tags": []
+  },
+  {
+   "say": "It gave me a shield.",
+   "shot": "venshield",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The grape soda guy started to cry.",
+   "shot": "vencry",
+   "tags": []
+  },
+  {
+   "say": "I said, take it! Please! You want it more than me!",
+   "shot": "vengot",
+   "tags": []
+  },
+  {
+   "say": "But the second he touched it, it turned into grape soda.",
+   "shot": "vensoda",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then the sky went red.",
+   "shot": "venrise",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Oh no. The monster.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "He was as big as a mountain. He said, who woke me up?",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "Everybody pointed at me.",
+   "shot": "venpoint",
+   "tags": []
+  },
+  {
+   "say": "I held up my sword. My hands were shaking.",
+   "shot": "vendoom",
+   "tags": []
+  },
+  {
+   "say": "He leaned down, really close.",
+   "shot": "venrise",
+   "tags": []
+  },
+  {
+   "say": "And he said, does that machine have orange?",
+   "shot": "vengiant",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "The monster's thirsty! Now what?",
+  "a": "Buy the monster a soda",
+  "b": "Let him press a button",
+  "shot": "venvote"
+ }
+}

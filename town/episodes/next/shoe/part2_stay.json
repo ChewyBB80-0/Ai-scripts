@@ -1,0 +1,160 @@
+{
+ "title": "In this kingdom, two shoes saved a sleepwalking king",
+ "follows": "Stay and help him",
+ "logic": "Because the right shoe can only turn back if he does one good thing, I stay a shoe to help him. But shoes can't do much, so everything we try goes wrong, until the king walks in his sleep towards the stairs. So we pull together and turn him round, so we both turn back. But he used to be a thief, and now the crown is gone.",
+ "setups": [
+  {
+   "what": "the right shoe used to be a thief",
+   "shown": 4,
+   "matters": 23
+  },
+  {
+   "what": "do one good thing and you turn back",
+   "shown": 5,
+   "matters": 18
+  },
+  {
+   "what": "my neighbor turned into a lion",
+   "shown": 2,
+   "matters": 22
+  }
+ ],
+ "caption": "He said he'd changed 👑 You pick what I do.",
+ "refrain": "You turn into what you deserve.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, every birthday, you turn into what you deserve.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "My brave neighbor turned into a lion.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "I was lazy, so I turned into the king's left shoe.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "The right shoe used to be a thief. He's been a shoe for six years.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "Do one good thing, and you can turn back. I saved the king!",
+   "shot": "shoglow",
+   "tags": []
+  },
+  {
+   "say": "You picked, stay and help the right shoe.",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "I told him, I'm not leaving without you.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "Nobody had ever said that to him before.",
+   "shot": "shoplead",
+   "tags": []
+  },
+  {
+   "say": "So now he had to do one good thing.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "But then, what can a shoe do?",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "We tried to dance, to cheer up the king. The king fell over.",
+   "shot": "sholaces",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "We tried to keep his feet warm. He took us off.",
+   "shot": "shofoot",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The right shoe said, it's no use, kid.",
+   "shot": "shoplead",
+   "tags": []
+  },
+  {
+   "say": "Then one night, the king walked in his sleep.",
+   "shot": "shostairs",
+   "tags": []
+  },
+  {
+   "say": "He was going straight for the big stairs.",
+   "shot": "shostairs",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "I pulled left! The right shoe pulled right!",
+   "shot": "shohold",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "And the king turned around, and went back to bed.",
+   "shot": "shotie",
+   "tags": []
+  },
+  {
+   "say": "We saved him! That was one good thing!",
+   "shot": "shoglow",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "So I turned back into a boy.",
+   "shot": "shoboy",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And the right shoe turned back into a man.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "He said, thanks, kid. And he ran.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "I waved. My neighbor waved, too.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "Then I saw he was wearing the king's crown.",
+   "shot": "shothief",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Some people don't change.",
+   "shot": "shoboy",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "He took the crown! Now what?",
+  "a": "Chase him on the lion",
+  "b": "Give him one more chance",
+  "shot": "shovote"
+ }
+}

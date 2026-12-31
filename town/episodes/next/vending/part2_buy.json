@@ -1,0 +1,167 @@
+{
+ "title": "In this world, the unluckiest guy saved the whole town",
+ "follows": "Buy the monster a soda",
+ "logic": "Because every new hero wakes the monster and the monster is thirsty, I try to buy him a soda. But the machine only gives me swords, so the guy who has only ever got soda steps up, so his bad luck saves the town. So the machine gives him a sword too, but two heroes wake up something bigger, the moon.",
+ "setups": [
+  {
+   "what": "a new hero wakes up the monster",
+   "shown": 5,
+   "matters": 23
+  },
+  {
+   "what": "this guy only ever gets grape soda",
+   "shown": 3,
+   "matters": 16
+  },
+  {
+   "what": "the monster is thirsty",
+   "shown": 6,
+   "matters": 18
+  }
+ ],
+ "caption": "Nineteen years of grape soda finally paid off 🥤 You pick what we do about the moon.",
+ "refrain": "I pressed orange.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this world, a vending machine picks the hero.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "This guy's tried to get the sword for nineteen years.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "He only ever gets grape soda.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "I just wanted an orange soda, and I got the sword.",
+   "shot": "vengot",
+   "tags": []
+  },
+  {
+   "say": "And every new hero wakes up the monster.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "He isn't even angry. He's just thirsty.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "When a mountain is thirsty, everybody gets nervous.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "You picked, buy the monster a soda.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "So I put in a coin, and I pressed orange.",
+   "shot": "venpress",
+   "tags": []
+  },
+  {
+   "say": "Sword.",
+   "shot": "vensword",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then I tried again. Sword.",
+   "shot": "vengot",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I pressed water. Shield.",
+   "shot": "venshield",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The monster's tummy made a noise like thunder.",
+   "shot": "venrise",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "Everybody was scared.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "Then the grape soda guy said, let me try.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "He pressed one button, and got a grape soda. Like always.",
+   "shot": "vencan",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He'd been sad about that for nineteen years.",
+   "shot": "vencry",
+   "tags": []
+  },
+  {
+   "say": "He gave it to the monster, who drank it in one sip.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "He said, that's the best thing I've ever had.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "So the worst luck in the world saved the whole town.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "And the machine lit up.",
+   "shot": "venshow",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "It gave the grape soda guy a sword!",
+   "shot": "vensword",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Two heroes! Everybody cheered.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "But if one hero wakes up a monster,",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "two heroes wake up the moon.",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  }
+ ],
+ "vote": {
+  "ask": "We woke up the moon! Now what?",
+  "a": "Offer the moon a soda",
+  "b": "Make the monster do it",
+  "shot": "venvote"
+ }
+}

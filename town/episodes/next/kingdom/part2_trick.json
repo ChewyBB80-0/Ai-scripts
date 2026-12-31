@@ -1,0 +1,164 @@
+{
+ "title": "In this kingdom, we had nine kings before lunch",
+ "follows": "Trick a knight to sit",
+ "logic": "Because whoever sits on the throne is king, I can't get up, so I trick a knight into sitting down. But his first law is that nobody else may sit, so all the knights want the throne and we get nine kings in one morning. But then the old king comes back with a bigger chair, so now there are two thrones.",
+ "setups": [
+  {
+   "what": "if I get up, somebody else is king",
+   "shown": 5,
+   "matters": 9
+  },
+  {
+   "what": "every knight has a chair and loves it",
+   "shown": 4,
+   "matters": 12
+  },
+  {
+   "what": "whoever sits on the throne is king",
+   "shown": 1,
+   "matters": 25
+  }
+ ],
+ "caption": "Nine kings, nine laws, one very tired mop boy 👑 You pick who's king.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "For eleven years, that was the old king.",
+   "shot": "kingsleep",
+   "tags": []
+  },
+  {
+   "say": "Then he ran away, and I sat down. I was only the mop boy.",
+   "shot": "kthrone",
+   "tags": []
+  },
+  {
+   "say": "I made one law. Everybody got a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "But if I get up, somebody else takes the throne.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "And my nose really itches.",
+   "shot": "kheroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, trick a knight to sit.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "So I told him, this chair scratches your back for you.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "He said, really? And he sat down.",
+   "shot": "kknightking",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I was free! I scratched my nose for an hour.",
+   "shot": "kfree",
+   "tags": []
+  },
+  {
+   "say": "Then the new king made his first law.",
+   "shot": "kknightking",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Nobody else may sit. Ever.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "The knights had to give back their chairs.",
+   "shot": "kcry",
+   "tags": []
+  },
+  {
+   "say": "And the throne looked very comfy.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So one knight yelled, look, a spider! And the king jumped up.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "The knight sat down. Now he was king.",
+   "shot": "kknightking",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then the next one did it. And the next one.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "By lunch, we'd had nine kings.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "Then everybody turned around.",
+   "shot": "kgasp",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The old king was back. He looked very well rested.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "He said, I missed sitting down.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "So I brought my own chair.",
+   "shot": "ktwo",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "It's bigger. It's shinier.",
+   "shot": "ktwo",
+   "tags": []
+  },
+  {
+   "say": "And whoever sits on the throne is king.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So which one is the throne?",
+   "shot": "kheroface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Two thrones! Who's king?",
+  "a": "Push them together",
+  "b": "The comfier one wins",
+  "shot": "kvote"
+ }
+}

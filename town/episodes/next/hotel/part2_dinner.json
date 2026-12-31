@@ -1,0 +1,158 @@
+{
+ "title": "In this hotel, somebody finally sat in the empty chair",
+ "follows": "Bring him to dinner",
+ "logic": "Because the old man is in room 13 only as long as nobody remembers him, I bring him down to dinner. But the further he gets from the room, the more he fades. But then he moves his fork to the wrong side like he always did, so the manager remembers him without thinking, and she smiles. But if he can leave room 13, everything else can too.",
+ "setups": [
+  {
+   "what": "the manager sets a table for two and doesn't know why",
+   "shown": 3,
+   "matters": 11
+  },
+  {
+   "what": "she never smiles",
+   "shown": 4,
+   "matters": 19
+  },
+  {
+   "what": "everything you forget is kept in room 13",
+   "shown": 1,
+   "matters": 24
+  }
+ ],
+ "caption": "Other side, Walter. 🗝️ You pick what I do about the door.",
+ "refrain": "Table for two.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this hotel, everything you forget ends up in room 13.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Umbrellas. Teddy bears. And one old man.",
+   "shot": "holdman",
+   "tags": []
+  },
+  {
+   "say": "Every night, the manager sets a table for two. She can't remember why.",
+   "shot": "htable",
+   "tags": []
+  },
+  {
+   "say": "And she never smiles.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "You picked, bring him to dinner.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "I said, sir, dinner's ready.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "He fixed his tie. He'd been ready for a very long time.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "But then, in the hallway, I could see right through him.",
+   "shot": "hpair",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Because if nobody remembers you, you can't leave that room.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "So we ran.",
+   "shot": "hpair",
+   "tags": []
+  },
+  {
+   "say": "I sat him down in the empty chair.",
+   "shot": "htalk",
+   "tags": []
+  },
+  {
+   "say": "She didn't look up.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "He was almost gone.",
+   "shot": "hplate",
+   "tags": []
+  },
+  {
+   "say": "I said, please, just look up.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Then he picked up his fork, and put it on the wrong side.",
+   "shot": "hplate",
+   "tags": []
+  },
+  {
+   "say": "And without thinking, she said, other side, Walter.",
+   "shot": "hboss",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It went very quiet.",
+   "shot": "hplate",
+   "tags": []
+  },
+  {
+   "say": "She looked up.",
+   "shot": "htable",
+   "tags": []
+  },
+  {
+   "say": "And she smiled.",
+   "shot": "hsmile",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I could see him just fine now.",
+   "shot": "hdinner",
+   "tags": []
+  },
+  {
+   "say": "They talked until midnight.",
+   "shot": "hdinner",
+   "tags": []
+  },
+  {
+   "say": "Then I heard something upstairs.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "In this hotel, you should never forget to lock room 13.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "I forgot to lock room 13.",
+   "shot": "hflood",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  }
+ ],
+ "vote": {
+  "ask": "Room 13 is open! Now what?",
+  "a": "Give everything back",
+  "b": "Shut the door, fast",
+  "shot": "hvote"
+ }
+}

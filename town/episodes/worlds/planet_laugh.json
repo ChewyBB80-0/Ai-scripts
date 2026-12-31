@@ -1,0 +1,159 @@
+{
+ "title": "On this planet, gravity only works while somebody is laughing",
+ "caption": "I know one joke. Nobody here knows what a chicken is 🪐 You pick what I do.",
+ "refrain": "",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "If it goes quiet, everybody floats away.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 6 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So Gork has the most important job here. He tells the jokes.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "My spaceship broke down this morning, right next to his show.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "And I'm not funny. I know exactly one joke.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "Then suddenly, in the middle of a joke, Gork lost his voice.",
+   "shot": "pmute",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "It went quiet.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "My boots left the ground.",
+   "shot": "pboots",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Everybody said, new guy! Say something funny!",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "So I told my joke. Why did the chicken cross the road?",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "They said, what's a chicken?",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "We went up a little higher.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 30 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I explained the chicken.",
+   "shot": "pchicken",
+   "tags": []
+  },
+  {
+   "say": "Then I had to explain the road.",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "Now we were higher than the houses.",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 100 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I yelled, this is the worst day of my life!",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "My ship broke, I'm stuck in the sky, and now I'm explaining chickens!",
+   "shot": "pchicken",
+   "tags": []
+  },
+  {
+   "say": "Somebody snorted.",
+   "shot": "psnort",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then all of them were laughing.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "And we dropped like potatoes.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "They don't even need jokes. They just love it when my day goes wrong!",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "So now I've got Gork's job.",
+   "shot": "pstage",
+   "tags": []
+  },
+  {
+   "say": "They were so happy, they even fixed my ship.",
+   "shot": "pfixed",
+   "tags": []
+  },
+  {
+   "say": "I can go home tomorrow.",
+   "shot": "pleave",
+   "tags": []
+  },
+  {
+   "say": "But if I leave, who are they going to laugh at?",
+   "shot": "pface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "I can go home tomorrow. Do I?",
+  "a": "Teach Gork to trip",
+  "b": "Stay one more day",
+  "shot": "pvote"
+ }
+}

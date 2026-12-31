@@ -1,0 +1,169 @@
+{
+ "title": "On this planet, we laughed so hard nobody can get up",
+ "follows": "Teach Gork to trip",
+ "logic": "Because the planet needs somebody laughing or everybody floats away, and I want to go home, I teach Gork to trip like me. But he trips for real, right into my spaceship, so everybody laughs harder than ever. But the more they laugh, the heavier everybody gets, so now we are all stuck to the ground.",
+ "setups": [
+  {
+   "what": "they laugh when my day goes wrong",
+   "shown": 4,
+   "matters": 18
+  },
+  {
+   "what": "my spaceship is ready and I can go home",
+   "shown": 5,
+   "matters": 16
+  },
+  {
+   "what": "laughing is what makes gravity work",
+   "shown": 1,
+   "matters": 21
+  }
+ ],
+ "caption": "My ship fell over. Again. 🪐 You pick how we get up.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "If it goes quiet, everybody floats away.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 6 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Gork used to make them laugh. But he lost his voice.",
+   "shot": "pmute",
+   "tags": []
+  },
+  {
+   "say": "So now it's me. They laugh when my day goes wrong.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "But my spaceship is ready, and I want to go home.",
+   "shot": "pleave",
+   "tags": []
+  },
+  {
+   "say": "You picked, teach Gork to trip.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "Then he can have my job, and I can go.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "I said, it's easy. Just have a bad day.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "He tried. He looked great.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "Nobody laughed.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "We all went up a bit.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 10 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then I said, no, like this! And I slipped.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "They laughed for ten minutes.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "I said, see? Now you try.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "And Gork tripped. Right into my spaceship.",
+   "shot": "pgcrash",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "My spaceship fell over.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "It was quiet for one second.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "Then everybody looked at my face.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "They laughed harder than ever before.",
+   "shot": "psnort",
+   "tags": []
+  },
+  {
+   "say": "But here's something nobody told me.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "The more they laugh, the heavier everybody gets.",
+   "shot": "pyell",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "My knees went first.",
+   "shot": "pheavy",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Now we're all stuck to the ground.",
+   "shot": "pheavy",
+   "tags": []
+  },
+  {
+   "say": "And nobody can stop laughing.",
+   "shot": "psnort",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "We can't get up! Now what?",
+  "a": "Tell them a sad story",
+  "b": "Read a boring book",
+  "shot": "pvote"
+ }
+}

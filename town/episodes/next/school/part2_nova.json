@@ -1,0 +1,168 @@
+{
+ "title": "In this school, we asked Nova to pull us home from space",
+ "follows": "Ask Nova to pull us home",
+ "logic": "Because my zero makes whoever is next to me ten times stronger, the principal lifted the school into space and Nova is floating outside. So we ask her to pull us home, but she can't hear us in space, so the spoon kid writes HELP in spoons. But alone she isn't strong enough, so I put my hand on the window next to her, so she pulls ten times too hard. So we land at home, but upside down.",
+ "setups": [
+  {
+   "what": "my zero makes people ten times stronger",
+   "shown": 3,
+   "matters": 17
+  },
+  {
+   "what": "Nova flew out through the roof",
+   "shown": 4,
+   "matters": 18
+  },
+  {
+   "what": "the school is in space",
+   "shown": 5,
+   "matters": 19
+  }
+ ],
+ "caption": "She pulled a little too hard 🏫 You pick how we flip it back.",
+ "refrain": "I've never passed a test.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this school, your grade is your power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "I got a zero.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "And a zero makes the number next to it ten times bigger.",
+   "shot": "grasum",
+   "tags": []
+  },
+  {
+   "say": "So when Nova sat next to me, she flew through the roof.",
+   "shot": "grarocket",
+   "tags": []
+  },
+  {
+   "say": "And when the principal stood next to me, the whole school flew into space.",
+   "shot": "graspace",
+   "tags": []
+  },
+  {
+   "say": "You picked, ask Nova to pull us home.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "She was still floating around out there.",
+   "shot": "granova",
+   "tags": []
+  },
+  {
+   "say": "Then I yelled out of the window, Nova! Help!",
+   "shot": "graout",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "But nobody can hear you in space.",
+   "shot": "graspace",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "So the spoon kid bent every spoon we had into one word.",
+   "shot": "graspoon",
+   "tags": []
+  },
+  {
+   "say": "Help.",
+   "shot": "graspoons",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Nova read it. She rolled her eyes.",
+   "shot": "granova",
+   "tags": []
+  },
+  {
+   "say": "She pulled the whole school, with one hand.",
+   "shot": "grasky",
+   "tags": []
+  },
+  {
+   "say": "It didn't move.",
+   "shot": "graboss",
+   "tags": []
+  },
+  {
+   "say": "One Nova wasn't enough.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "Then I remembered my zero.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "I put my hand on the window, right next to her.",
+   "shot": "graout",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And she got ten times stronger.",
+   "shot": "granova",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "We flew past the moon.",
+   "shot": "graspace",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "We flew past the clouds.",
+   "shot": "grasky",
+   "tags": []
+  },
+  {
+   "say": "The teacher yelled, too fast!",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "Bump. We're home!",
+   "shot": "grafriends",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then I looked up, and I saw the floor.",
+   "shot": "gratilt",
+   "tags": []
+  },
+  {
+   "say": "We landed upside down.",
+   "shot": "graflip",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Nova said, you're welcome.",
+   "shot": "granova",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "We're upside down! Now what?",
+  "a": "Everybody jump at once",
+  "b": "Stand by the principal",
+  "shot": "gravote"
+ }
+}

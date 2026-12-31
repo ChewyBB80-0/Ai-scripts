@@ -1,0 +1,144 @@
+{
+ "title": "In this kingdom, whoever sits on the throne is king",
+ "caption": "I sat down for one second and now I run a country 👑 You pick what I do next.",
+ "refrain": "",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kingsit",
+   "tags": []
+  },
+  {
+   "say": "That's the whole rule. No battles. No voting. Just sitting.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "So the king hasn't stood up in eleven years.",
+   "shot": "kingsit",
+   "tags": []
+  },
+  {
+   "say": "He eats there. He sleeps there.",
+   "shot": "kingsleep",
+   "tags": []
+  },
+  {
+   "say": "I'm the boy who mops the floor, twelve hours a day.",
+   "shot": "kmop",
+   "tags": []
+  },
+  {
+   "say": "And nobody else has a chair. Not even the knights.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "Then one morning, I dusted the throne.",
+   "shot": "kdust",
+   "tags": []
+  },
+  {
+   "say": "But dust makes the king sneeze.",
+   "shot": "ksneeze",
+   "tags": []
+  },
+  {
+   "say": "He sneezed so hard, he flew right off.",
+   "shot": "kfly",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "The whole room went quiet.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "I looked at the throne. My feet really hurt.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So I sat down, for one second.",
+   "shot": "kthrone",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And every knight dropped to one knee.",
+   "shot": "kkneel",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "They said, long live the king! To me. I had a mop.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "So I made my first law. Everybody gets a chair.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "The knights sat down. For the first time ever.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "One of them cried.",
+   "shot": "kcry",
+   "tags": []
+  },
+  {
+   "say": "I asked the old king, do you want this back?",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "But he was dancing! He said, I can feel my legs!",
+   "shot": "kdance",
+   "tags": []
+  },
+  {
+   "say": "He ran out of the castle, and never looked back.",
+   "shot": "krun",
+   "tags": []
+  },
+  {
+   "say": "That's when I got it. He wasn't guarding the throne. He was stuck on it.",
+   "shot": "kheroface",
+   "tags": []
+  },
+  {
+   "say": "Because if I stand up, anybody can sit down.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "And all the knights keep looking at the throne.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "So I can never get up again.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "And now, my nose itches.",
+   "shot": "kheroface",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "I can't get up! Now what?",
+  "a": "Trick a knight to sit",
+  "b": "Take the throne with me",
+  "shot": "kvote"
+ }
+}

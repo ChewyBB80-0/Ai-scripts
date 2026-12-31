@@ -1,0 +1,167 @@
+{
+ "title": "In this school, I got one answer right and we fell from space",
+ "follows": "Get one answer right",
+ "logic": "Because my zero makes whoever is next to me ten times stronger, the principal lifted the school into space. So I try to get one answer right, and in space the sky really is black, so I get a one. But without my zero the principal is only normal again, so the school falls, and Nova slows it down. So we land at home, but upside down.",
+ "setups": [
+  {
+   "what": "my zero makes people ten times stronger",
+   "shown": 3,
+   "matters": 17
+  },
+  {
+   "what": "Nova flew out through the roof",
+   "shown": 4,
+   "matters": 21
+  },
+  {
+   "what": "the school is in space",
+   "shown": 5,
+   "matters": 12
+  }
+ ],
+ "caption": "What color is the sky? Black. I was right! 🏫 You pick how we flip it back.",
+ "refrain": "I've never passed a test.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this school, your grade is your power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "I got a zero.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "And a zero makes the number next to it ten times bigger.",
+   "shot": "grasum",
+   "tags": []
+  },
+  {
+   "say": "So when Nova sat next to me, she flew through the roof.",
+   "shot": "grarocket",
+   "tags": []
+  },
+  {
+   "say": "And when the principal stood next to me, the whole school flew into space.",
+   "shot": "graspace",
+   "tags": []
+  },
+  {
+   "say": "But if I get one answer right, my zero is gone, and we go home.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "You picked, get one answer right.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "Then the teacher said, what's two plus two?",
+   "shot": "grateach",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I said, a fish.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Everybody laughed.",
+   "shot": "gralaugh",
+   "tags": []
+  },
+  {
+   "say": "She said, okay. What color is the sky?",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "I looked out of the window.",
+   "shot": "graspace",
+   "tags": []
+  },
+  {
+   "say": "I said, black.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "She said, no! Then she looked out of the window, too.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "It was black.",
+   "shot": "graspace",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I got one right! My first one ever!",
+   "shot": "grafriends",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "So my zero was gone.",
+   "shot": "grapaper",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And now the principal was too weak to hold us up here.",
+   "shot": "grabeside",
+   "tags": []
+  },
+  {
+   "say": "We fell.",
+   "shot": "gratilt",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "We fell for forty minutes.",
+   "shot": "gratilt",
+   "tags": []
+  },
+  {
+   "say": "But Nova was still out there. She caught us with both hands.",
+   "shot": "granova",
+   "tags": []
+  },
+  {
+   "say": "We went slower, and slower.",
+   "shot": "grasky",
+   "tags": []
+  },
+  {
+   "say": "Bump. We're home!",
+   "shot": "grafriends",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then I looked up, and I saw the floor.",
+   "shot": "gratilt",
+   "tags": []
+  },
+  {
+   "say": "We landed upside down.",
+   "shot": "graflip",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  }
+ ],
+ "vote": {
+  "ask": "We're upside down! Now what?",
+  "a": "Everybody jump at once",
+  "b": "Stand by the principal",
+  "shot": "gravote"
+ }
+}

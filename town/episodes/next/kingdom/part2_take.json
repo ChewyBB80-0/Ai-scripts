@@ -1,0 +1,165 @@
+{
+ "title": "In this kingdom, the king is a chicken now",
+ "follows": "Take the throne with me",
+ "logic": "Because whoever sits on the throne is king, I try to take it with me. But to push a chair you have to stand up, so somebody sits down every time, and in the end a chicken does. Because she lays an egg she won't move, so she stays king. But then the old king comes back with a bigger chair, so now there are two thrones.",
+ "setups": [
+  {
+   "what": "if I get up, somebody else is king",
+   "shown": 4,
+   "matters": 9
+  },
+  {
+   "what": "whoever sits on the throne is king",
+   "shown": 1,
+   "matters": 25
+  },
+  {
+   "what": "I want to go outside, but I can't get up",
+   "shown": 5,
+   "matters": 19
+  }
+ ],
+ "caption": "Long live the chicken 🐔👑 You pick who's king.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "For eleven years, that was the old king.",
+   "shot": "kingsleep",
+   "tags": []
+  },
+  {
+   "say": "Then he ran away, and I sat down. I was only the mop boy.",
+   "shot": "kthrone",
+   "tags": []
+  },
+  {
+   "say": "But if I get up, somebody else takes it.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "And I'd really like to go outside again.",
+   "shot": "kheroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, take the throne with me.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "Great idea. One problem.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "To push a chair, you have to stand up.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "I pushed it one step, and a knight sat down.",
+   "shot": "kknightking",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He was king for four seconds. Then he gave it back.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "Then I pushed it one more step, and a chicken sat down.",
+   "shot": "kchick",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "She looked very comfortable.",
+   "shot": "kchick",
+   "tags": []
+  },
+  {
+   "say": "And that's the rule. So now the king's a chicken.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "The knights said, long live the chicken!",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "Her first law was, bock.",
+   "shot": "kchick",
+   "tags": []
+  },
+  {
+   "say": "Nobody knew what it meant. So everybody stood very still, to be safe.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "I asked for my throne back. She laid an egg.",
+   "shot": "kegg",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And a chicken with an egg doesn't move for three weeks.",
+   "shot": "kegg",
+   "tags": []
+  },
+  {
+   "say": "So I gave up, and I finally went outside!",
+   "shot": "kfree",
+   "tags": []
+  },
+  {
+   "say": "Honestly, she's a great king.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "Then everybody turned around.",
+   "shot": "kgasp",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The old king was back. He looked very well rested.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "He said, I missed sitting down, so I brought my own chair.",
+   "shot": "ktwohen",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "It's bigger. It's shinier.",
+   "shot": "ktwohen",
+   "tags": []
+  },
+  {
+   "say": "So which one is the throne?",
+   "shot": "kheroface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Two thrones! Who's king?",
+  "a": "Push them together",
+  "b": "The comfier one wins",
+  "shot": "kvote"
+ }
+}

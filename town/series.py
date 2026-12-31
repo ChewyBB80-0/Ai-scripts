@@ -23,6 +23,18 @@ FIRST = TOWN / "episodes" / "battery_percentage.json"
 LANES = {"": (FIRST, "Battery percentage"),
          "hugs": (TOWN / "episodes" / "hugs_you_owe.json", "Hugs you owe"),
          "lies": (TOWN / "episodes" / "last_lie.json", "Your last lie")}
+# The other series on the channel. Same posting, votes and turns, but every part is written ahead: the paid writer only knows the
+# town, so without a script these wait. name -> (first episode, the rule, which pictures in write_episode.WORLDS it may use)
+_worlds = TOWN / "episodes" / "worlds"
+OTHERS = {"kingdom": (_worlds / "kingdom_throne.json", "Whoever sits on the throne is king", "kingdom"),
+          "planet": (_worlds / "planet_laugh.json", "Gravity only works while somebody laughs", "planet"),
+          "hotel": (_worlds / "hotel_room13.json", "Everything you forget is in room 13", "hotel"),
+          "vending": (_worlds / "vending_hero.json", "A vending machine picks the hero", "vending"),
+          "shoe": (_worlds / "left_shoe.json", "You turn into what you deserve", "shoe"),
+          "school": (_worlds / "grade_zero.json", "Your grade is your power", "school")}
+LANES |= {name: (first, rule) for name, (first, rule, _) in OTHERS.items()}
+OTHERS_FROM = "2027-01-01"      # their first parts all go out on this day. Before it the videos are made, but not posted
+WAITING = "waiting"        # what step() returns when a story has no script to go on with
 # Parts written ahead by the owner and Claude. They are used first; the AI writer is only the backup. Two ways to name one:
 #   <slug>_<winner>.json          follows that one episode
 #   <story>/<anything>.json       "follows": the vote option it answers, word for word. "last": true ends the story (its two vote options are
@@ -74,7 +86,7 @@ def other_stories(acc, lane):
     """Everything the other lanes have done, their current episode included."""
     out = []
     for name, (_, premise) in LANES.items():
-        if name != lane:
+        if name != lane and name not in OTHERS:            # the writer only knows the town
             state = load(acc, name)
             cur = state["current"]
             out += state["history"] + ([{"premise": premise, "vote": {}, "season": 1} | {k: v for k, v in cur.items() if v is not None}] if cur else [{"premise": premise, "vote": {}}])
@@ -769,6 +781,9 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
             plan["towns"] = pick_towns(done, others=others)
     if kept or ready:
         ep = ready or kept["episode"]
+    elif lane in OTHERS:
+        say(f"[{acc.id}] {cur['winner'].upper()} won. Waiting for a script that follows \"{cur['winner_text']}\"")
+        return WAITING
     else:
         today = now.date().isoformat()
         tries = cur.get("writes", {}).get(today, 0)
@@ -786,7 +801,7 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
         save(acc, state, lane)
     if ready and cur["by"] != "viewers":
         for b in ep["beats"]:
-            b["say"] = b["say"].replace("You picked", "The pigeon picked")
+            b["say"] = b["say"].replace("You picked", "The coin picked" if lane in OTHERS else "The pigeon picked")
     if plan.get("towns"):
         ep["vote"].update(zip("ab", plan["towns"]))
     slug = f"{lane}{'_' if lane else ''}ep{len(done) + 1:03d}_" + re.sub(r"[^a-z0-9]+", "_", ep["title"].lower()).strip("_")[:40]
@@ -814,7 +829,8 @@ def run(acc, post=None, slot_open=True, now=None, say=print, **k):
     now = now or datetime.now().astimezone()
     current = lambda lane: load(acc, lane)["current"]
     last = lambda lane: next((e["posted_at"] for e in [current(lane) or {}, *reversed(load(acc, lane)["history"])] if e.get("posted_at")), "")
-    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready"), key=last)
+    early = now.date().isoformat() < OTHERS_FROM
+    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready" and not (early and l in OTHERS)), key=last)
     if ready and slot_open and post:
         step(acc, post, True, now, say=say, lane=ready[0], **k)
     def due(lane):
@@ -824,10 +840,11 @@ def run(acc, post=None, slot_open=True, now=None, say=print, **k):
     for lane in LANES:
         if lane not in todo and lane not in ready[:1]:
             step(acc, None, False, now, say=say, lane=lane, **k)          # only says where it is
-    if todo:
-        state = load(acc, todo[0])
-        save(acc, state | {"tried": now.isoformat()}, todo[0])            # a story that fails must not block the others
-        step(acc, None, False, now, say=say, lane=todo[0], **k)
+    for lane in todo:
+        state = load(acc, lane)
+        save(acc, state | {"tried": now.isoformat()}, lane)               # a story that fails must not block the others
+        if step(acc, None, False, now, say=say, lane=lane, **k) != WAITING:
+            break                                                         # one new video an hour; a story without a script does not use up the turn
 
 
 if __name__ == "__main__":

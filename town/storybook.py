@@ -11,7 +11,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import series
 
 LONG_VIEWS, LONG_PARTS = 10_000, 5
-NAMES = {"": "🔋", "hugs": "🤗", "lies": "🤥"}
+NAMES = {"": "🔋", "hugs": "🤗", "lies": "🤥", "kingdom": "👑", "planet": "🪐", "hotel": "🗝️", "vending": "🗡️", "shoe": "👞", "school": "📄"}
 
 
 def numbers(acc, part, stats):

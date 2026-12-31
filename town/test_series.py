@@ -183,10 +183,10 @@ for shots, p, ok in ((["shock"], None, True), (["race"], None, False), (["shock"
     assert got == ok, (shots, p)
 # --- long stories: the shape is checked, and the approved episode is the yardstick
 import copy
-from write_episode import GUIDE, story_problems
+from write_episode import GUIDE, WORLDS, story_problems
 from make import SHOTS
 model = json.loads((series.TOWN / "episodes" / "last_lie.json").read_text(encoding="utf-8"))
-assert story_problems(model) == [] and set(SHOTS) <= set(GUIDE) | set(TWISTS)
+assert story_problems(model) == [] and set(SHOTS) <= set(GUIDE) | set(TWISTS).union(*WORLDS.values()) and not set(GUIDE) & set().union(*WORLDS.values())
 def broken(change): e = copy.deepcopy(model); change(e["beats"]); return " ".join(story_problems(e))
 assert "first shot" in broken(lambda b: b[0].update(shot="aerial")) and "In this town" in broken(lambda b: b[0].update(say="You picked chaos and it went badly for me."))
 assert "beats" in broken(lambda b: b.__delitem__(slice(20, None))) and "too long" in broken(lambda b: b[5].update(say="word " * 17))
@@ -194,7 +194,7 @@ assert broken(lambda b: b[3].update(say="My teacher lied yesterday.")) == "", "a
 def setups(new): e = copy.deepcopy(model); e["setups"] = new; return " ".join(story_problems(e))
 assert "at least 3" in setups([]) and "earlier beat" in setups([{"what": "x", "shown": 9, "matters": 3}]) and "beat numbers" in setups([{"what": "x"}])
 assert "three beats in a row" in broken(lambda b: [x.update(shot="calm") for x in b[4:7]]) and "third of the way" in broken(lambda b: next(q for q in b if "Then one day" in q["say"]).update(say="Chad has ten lies."))
-from make import vote_beats
+from make import check, vote_beats
 two = {"beats": [{"say": "x", "shot": "roof", "tags": [{"text": "25%", "color": "gold"}, {"text": "30%", "color": "green"}]}, {"say": "y", "shot": "chadsays", "tags": [{"text": "100%", "color": "green"}]}], "vote": {"a": "p", "b": "q"}}
 assert vote_beats(two)[0]["tags"][0]["text"] == "25%", "the popup shows the narrator's own sign"
 assert vote_beats(model)[0]["tags"][0]["text"] == "YES, CHAD"
@@ -213,6 +213,9 @@ assert series.watch_share(Account(), [ep(1, 5)])[0]["views"] == 5, "no watch tim
 # --- several stories side by side: a simulated week, one run an hour
 for first, premise in series.LANES.values():
     e = json.loads(first.read_text(encoding="utf-8")); assert e["vote"] and premise
+every_lane = dict(series.LANES)
+part_of = lambda lane: [json.loads(x.read_text(encoding="utf-8")) for x in (series.TOWN / "episodes" / "next" / lane).glob("*.json")]
+series.LANES = {l: v for l, v in every_lane.items() if l not in series.OTHERS}          # the town's own stories, which the AI writer can carry on
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
     series.SCRIPTED = Path(d) / "none"
@@ -261,6 +264,36 @@ with tempfile.TemporaryDirectory() as d:
     assert all("THIS VIDEO MUST BE BETTER" in p for p in asked if "head writer" not in p) and critics[-1].count("Fix weak spot number") >= 5, "the critic knows what was tried"
     used = {t for l in series.LANES for h in series.load(acc, l)["history"] for t in [h["premise"]]}
     assert not set(series.pick_towns([], others=series.other_stories(acc, ""))) & {"Hugs you owe", "Your last lie"}
+# --- all nine stories: every first part on one day, the second parts the next day, and the paid writer is never asked about another world
+series.LANES = every_lane
+with tempfile.TemporaryDirectory() as d:
+    acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
+    series.SCRIPTED = series.TOWN / "episodes" / "next"
+    t0 = datetime(2027, 1, 4, 0, 0).astimezone(); posts, said, made = [], [], [0]
+    lane_of = lambda title: next(l for l in series.LANES if (series.load(acc, l)["current"] or {}).get("title") == title)
+    def paid(p): raise AssertionError("the paid writer was asked")
+    def count(p, v): made[0] += 1
+    for hour in range(24*3):
+        now = t0 + timedelta(hours=hour); made[0], n = 0, len(posts)
+        slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=0.75))
+        series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=count, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=said.append)
+        assert len(posts) - n <= 1 and made[0] <= 1, "one post and one new video an hour at most"
+    with tempfile.TemporaryDirectory() as d2:                       # the day before they start: videos are made, only the town posts
+        acc.out_dir, series.OTHERS_FROM, before, start = d2, "2027-01-05", [], series.OTHERS_FROM
+        for hour in range(24):
+            now = t0 + timedelta(hours=hour); series.run(acc, post=lambda v, t: before.append(lane_of(t)) or {"youtube"}, slot_open=12 <= now.hour < 21, now=now, ask=paid, render=count, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=lambda *_: None)
+        assert sorted(before) == ["", "hugs", "lies"] and all(series.load(acc, l)["current"]["status"] == "ready" for l in series.OTHERS), before
+        acc.out_dir, series.OTHERS_FROM = d, start
+    day = lambda n: [(l, t) for w, l, t in posts if w.date() == (t0 + timedelta(days=n)).date()]
+    assert sorted(l for l, _ in day(0)) == sorted(l for l, _ in day(1)) == sorted(series.LANES), ("each story once a day", day(0), day(1))
+    firsts = {json.loads(f.read_text(encoding="utf-8"))["title"] for f, *_ in series.OTHERS.values()}
+    assert firsts <= {t for _, t in day(0)} and not firsts & {t for _, t in day(1)}, "part 1 on the first day, part 2 on the second"
+    assert {l for l, _ in day(2)} == {"", "hugs", "lies"} and any("Waiting for a script" in x for x in said), "no script: the other worlds wait, and the town goes on"
+for lane, (f, _, world) in series.OTHERS.items():
+    first = json.loads(f.read_text(encoding="utf-8")); check(first)
+    for part in [first] + [json.loads(x.read_text(encoding="utf-8")) for x in (series.TOWN / "episodes" / "next" / lane).glob("*.json")]:
+        assert {b["shot"] for b in part["beats"]} | {part["vote"]["shot"]} <= set(WORLDS[world]), (lane, part["title"], "uses a picture of another world")
+    assert {e["follows"] for e in part_of(lane)} >= {first["vote"]["a"], first["vote"]["b"]}, (lane, "a second part for both votes")
 # --- what was tried is judged by how the video did, and a silent critic never stops the show
 h = [ep(1, 1000), ep(1, 1000), ep(1, 1500, improve={"try": "Open on a face."}), ep(1, 300, improve={"try": "Tell it backwards."}), ep(1, 1010, improve={"try": "Add a bell."})]
 assert series.tried(h) == [("Open on a face.", "helped"), ("Tell it backwards.", "did not help"), ("Add a bell.", "too early to say")]

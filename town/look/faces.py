@@ -18,7 +18,7 @@ def face(mood, mouth):
             look = 6 if mood == "smug" else 0
             d.ellipse(p(cx-24+look, cy-30, cx+26+look, cy+34), fill=INK); d.ellipse(p(cx+2+look, cy-22, cx+18+look, cy-4), fill=WHITE)
             if mood == "sad":
-                d.line(p(cx-s*46, cy-70, cx+s*40, cy-104), fill=INK, width=17*K); d.ellipse(p(cx-14, cy+66, cx+14, cy+104), fill=(96, 180, 245, 255))
+                d.line(p(cx-s*42, cy-106, cx+s*46, cy-72), fill=INK, width=17*K); d.ellipse(p(cx-14, cy+66, cx+14, cy+104), fill=(96, 180, 245, 255))
             elif mood == "smug":                       # half-closed lids: cut the eye's top away, then draw the lid line
                 d.rectangle(p(cx-56, cy-70, cx+56, cy-16), fill=(0, 0, 0, 0)); d.line(p(cx-50, cy-14, cx+50, cy-14), fill=INK, width=13*K)
                 d.line(p(cx-s*50, cy-58, cx+s*46, cy-76), fill=INK, width=17*K)

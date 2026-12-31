@@ -1,0 +1,158 @@
+{
+ "title": "In this hotel, she read the back of the photo",
+ "follows": "Show her the photo",
+ "logic": "Because the manager can't remember who the second plate is for, I show her the photo of her smiling. But she doesn't believe it's her until she reads the back, so she remembers Walter and opens room 13 herself, and she smiles. But if he can leave room 13, everything else can too.",
+ "setups": [
+  {
+   "what": "the manager sets a table for two and doesn't know why",
+   "shown": 3,
+   "matters": 14
+  },
+  {
+   "what": "she never smiles",
+   "shown": 4,
+   "matters": 20
+  },
+  {
+   "what": "everything you forget is kept in room 13",
+   "shown": 1,
+   "matters": 24
+  }
+ ],
+ "caption": "Same table, every night. Love, Walter. 🗝️ You pick what I do about the door.",
+ "refrain": "Table for two.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this hotel, everything you forget ends up in room 13.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Umbrellas. Teddy bears. And one old man, named Walter.",
+   "shot": "holdman",
+   "tags": []
+  },
+  {
+   "say": "Every night, the manager sets a table for two. She can't remember why.",
+   "shot": "htable",
+   "tags": []
+  },
+  {
+   "say": "And she never smiles.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "But Walter has a photo of her, laughing.",
+   "shot": "hphoto",
+   "tags": []
+  },
+  {
+   "say": "You picked, show her the photo.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "So I went back to room 13.",
+   "shot": "hhall",
+   "tags": []
+  },
+  {
+   "say": "Walter gave it to me. He said, be careful. It's my only one.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "Then I put it down, next to the empty plate.",
+   "shot": "hplate",
+   "tags": []
+  },
+  {
+   "say": "She said, who's that woman?",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "I said, that's you.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "She said, I don't laugh.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "But then she turned it over.",
+   "shot": "htalk",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "It said, same table, every night. Love, Walter.",
+   "shot": "hback",
+   "tags": []
+  },
+  {
+   "say": "She read it three times.",
+   "shot": "htable",
+   "tags": []
+  },
+  {
+   "say": "Then she took the key.",
+   "shot": "hkey",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I've never seen her walk that fast.",
+   "shot": "hhall",
+   "tags": []
+  },
+  {
+   "say": "She opened room 13 herself.",
+   "shot": "hopen",
+   "tags": []
+  },
+  {
+   "say": "He said, sorry I'm late.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "And she smiled.",
+   "shot": "hsmile",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "They talked until midnight.",
+   "shot": "hdinner",
+   "tags": []
+  },
+  {
+   "say": "Then I heard something upstairs.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "In this hotel, you should never forget to lock room 13.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "We forgot to lock room 13.",
+   "shot": "hflood",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  }
+ ],
+ "vote": {
+  "ask": "Room 13 is open! Now what?",
+  "a": "Give everything back",
+  "b": "Shut the door, fast",
+  "shot": "hvote"
+ }
+}

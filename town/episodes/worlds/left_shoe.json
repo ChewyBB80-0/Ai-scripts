@@ -1,0 +1,140 @@
+{
+ "title": "In this kingdom, every birthday you turn into what you deserve",
+ "caption": "I'm the king's left shoe. The right shoe has been here six years 👞 You pick.",
+ "refrain": "",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, every birthday, you turn into what you deserve.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "My neighbor's brave. He woke up as a lion.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "My teacher's kind to everybody. She's a tree now. The birds love her.",
+   "shot": "shotree",
+   "tags": []
+  },
+  {
+   "say": "And me? I'm lazy. I've never once tied my shoes.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "Then one morning, it was my birthday.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "I woke up, and I couldn't find my legs.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "I was a shoe. The king's left shoe.",
+   "shot": "shome",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then a giant foot came down.",
+   "shot": "shofoot",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "It was dark. It was warm. It smelled like cheese.",
+   "shot": "shodark",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Next to me, somebody said, first day?",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "It was the right shoe. He used to be a thief.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "He said, do one good thing, and you can turn back early.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "I said, so why are you still a shoe?",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "He said, six years, kid. Have you ever seen a shoe do anything?",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "Then the king went for a walk. Reading. Not looking down.",
+   "shot": "shostairs",
+   "tags": []
+  },
+  {
+   "say": "And I saw my laces. Nobody had tied them. Of course.",
+   "shot": "sholaces",
+   "tags": []
+  },
+  {
+   "say": "In front of us were two hundred stairs.",
+   "shot": "shostairs",
+   "tags": []
+  },
+  {
+   "say": "I yelled, stop! But nobody hears a shoe.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "So I pushed myself into the floor, as hard as I could.",
+   "shot": "shohold",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "The king stopped. He said, huh. My shoe's stuck.",
+   "shot": "sholaces",
+   "tags": []
+  },
+  {
+   "say": "He looked down, and he tied my laces.",
+   "shot": "shotie",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I'd just saved the king. And I started to glow!",
+   "shot": "shoglow",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "I could turn back, right now!",
+   "shot": "shoglow",
+   "tags": []
+  },
+  {
+   "say": "Then the right shoe whispered, please don't leave me here.",
+   "shot": "shoplead",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "I can be a boy again! Do I?",
+  "a": "Turn back right now",
+  "b": "Stay and help him",
+  "shot": "shovote"
+ }
+}
