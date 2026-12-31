@@ -1,0 +1,166 @@
+{
+ "title": "In this hotel, two hundred umbrellas tried to escape",
+ "follows": "Shut the door, fast",
+ "logic": "Because I forgot to lock room 13, everything people ever forgot comes pouring out, so I try to shut the door. But the things push back, so the manager rings her bell and tells them the rules, and they all go back in. But one suitcase stays outside, and it has my name on it, but I never forgot anything here.",
+ "setups": [
+  {
+   "what": "everything you forget is kept in room 13",
+   "shown": 1,
+   "matters": 23
+  },
+  {
+   "what": "Walter was in room 13 for a very long time",
+   "shown": 4,
+   "matters": 24
+  },
+  {
+   "what": "I'm new in this hotel",
+   "shown": 2,
+   "matters": 22
+  }
+ ],
+ "caption": "Checkout is at ten. No exceptions. 🗝️ You pick.",
+ "refrain": "Everything you forget ends up in room 13.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this hotel, everything you forget ends up in room 13.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "I'm the new bellboy. And last night, I forgot to lock it.",
+   "shot": "hflood",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Now there are two hundred umbrellas coming down the stairs.",
+   "shot": "hflood",
+   "tags": []
+  },
+  {
+   "say": "This is Walter. He spent fifty years in there.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "He said, watch out for the socks.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "You picked, shut the door, fast.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "So I ran up there.",
+   "shot": "hhall",
+   "tags": []
+  },
+  {
+   "say": "I nearly had it shut.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "But then one umbrella stuck its foot in.",
+   "shot": "hflood",
+   "tags": []
+  },
+  {
+   "say": "I pushed. The umbrellas pushed back.",
+   "shot": "hdoor",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "Walter pushed, too. A sock hit him in the face.",
+   "shot": "hflood",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, I don't miss this place at all.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "Then the manager came up the stairs.",
+   "shot": "hhall",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "She's very small, and very scary. Everything stopped.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "She said, no running in my hallway.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "And one by one, they all went back in.",
+   "shot": "hopen",
+   "tags": []
+  },
+  {
+   "say": "Even the socks. In pairs.",
+   "shot": "hroom",
+   "tags": []
+  },
+  {
+   "say": "The teddy bear went last. He's a gentleman.",
+   "shot": "hbear",
+   "tags": []
+  },
+  {
+   "say": "I locked the door. I checked it four times.",
+   "shot": "hkey",
+   "tags": []
+  },
+  {
+   "say": "But one old suitcase was still outside.",
+   "shot": "hbear",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I turned it around. It had my name on it.",
+   "shot": "hface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "But I've never been here before this job.",
+   "shot": "hdesk",
+   "tags": []
+  },
+  {
+   "say": "And I don't remember forgetting it.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Walter went very quiet.",
+   "shot": "holdman",
+   "tags": []
+  },
+  {
+   "say": "He said, oh. Nobody's told you?",
+   "shot": "holdsays",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "Why's my name on it?",
+  "a": "Open the suitcase",
+  "b": "Ask Walter first",
+  "shot": "hvote"
+ }
+}

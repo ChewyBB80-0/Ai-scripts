@@ -1,0 +1,164 @@
+{
+ "title": "In this kingdom, nobody wants to be king anymore",
+ "follows": "The comfier one wins",
+ "logic": "Because whoever sits on the throne is king and now there are two thrones, the comfier one wins. But the winner can never get up again, so both kings start saying their own throne is terrible, and in the end nobody is king. But then the man who built the bigger throne comes for his money, so we have a new problem, because we spent it all on chairs.",
+ "setups": [
+  {
+   "what": "the king can never get up",
+   "shown": 2,
+   "matters": 13
+  },
+  {
+   "what": "the old king brought his own bigger throne",
+   "shown": 4,
+   "matters": 24
+  },
+  {
+   "what": "everybody got a chair, that was my law",
+   "shown": 3,
+   "matters": 25
+  }
+ ],
+ "caption": "Mine's full of rocks. No, mine is! 👑 You pick what we do.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "But then he can never get up. Or somebody else sits down.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "I was king for a while. My law was, everybody gets a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "Then the old king came back, with his own bigger throne.",
+   "shot": "kingsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "So now there are two thrones, and nobody knows who's king.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "You picked, the comfier one wins.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "So a knight tried my old throne, and the king tried his new one.",
+   "shot": "ktwo",
+   "tags": []
+  },
+  {
+   "say": "The knight said, it's okay.",
+   "shot": "kknightking",
+   "tags": []
+  },
+  {
+   "say": "The king said, ooh. Mine's like a cloud.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "So the king won! Everybody clapped.",
+   "shot": "kchairs",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He put his feet up.",
+   "shot": "kingsit",
+   "tags": []
+  },
+  {
+   "say": "Then he stopped smiling.",
+   "shot": "kgasp",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "He said, wait. Then I'm stuck here again.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "So he yelled, no, it's awful! It's full of rocks!",
+   "shot": "kingsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The knight yelled, mine's worse! Mine smells!",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "Then they both yelled, you be king!",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "And they ran outside.",
+   "shot": "krun",
+   "tags": []
+  },
+  {
+   "say": "And for the first time ever, nobody was king.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "No laws. No yelling. I danced in the sun.",
+   "shot": "kfree",
+   "tags": []
+  },
+  {
+   "say": "It was the best day we've ever had.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "Then somebody knocked on the castle door.",
+   "shot": "kgasp",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It was the man who built the bigger throne.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "He wants his money. Today.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "The old king came back in. He said, I forgot to pay.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "And we'd spent all our money on chairs.",
+   "shot": "kchairs",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "He wants his money! Now what?",
+  "a": "Give him the old throne",
+  "b": "Make him the king",
+  "shot": "kvote"
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "title": "On this planet, my ice cream story almost ended the world",
+ "follows": "Tell them a sad story",
+ "logic": "Because the more they laugh, the heavier we get, we are stuck to the ground, so I tell a sad story to calm them down. But I tell it too well, so nobody laughs at all. So now it's quiet, and because gravity only works while somebody laughs, we float higher than the houses.",
+ "setups": [
+  {
+   "what": "if it goes quiet we float away",
+   "shown": 2,
+   "matters": 24
+  },
+  {
+   "what": "they laughed too hard so we are stuck",
+   "shown": 3,
+   "matters": 11
+  },
+  {
+   "what": "my story is about ice cream",
+   "shown": 8,
+   "matters": 21
+  }
+ ],
+ "caption": "Rest in peace, ice cream 🍦 You pick how I save us.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "If it goes quiet, everybody floats away.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 6 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But today, they laughed so hard, we got too heavy to move.",
+   "shot": "pheavy",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I've been lying on my face since lunch.",
+   "shot": "pheavy",
+   "tags": []
+  },
+  {
+   "say": "We just need them to laugh a little bit less.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "And I only know one joke. It's about a chicken.",
+   "shot": "pchicken",
+   "tags": []
+  },
+  {
+   "say": "You picked, tell them a sad story.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "So I said, once, I dropped my ice cream.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "They said, oh no.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "They stopped laughing so loud.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "Then, it worked! I could lift one arm!",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "So I kept going. I said, it was my birthday.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "One of them said, you poor thing.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "Now I could stand up!",
+   "shot": "pjoke",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I should've stopped there.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "But I said, and it was the last ice cream in the whole spaceship.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "Nobody was laughing now.",
+   "shot": "pcrowd",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Oh no. Too sad.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "We went up.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 30 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I yelled, wait! It's okay! Somebody gave me a new one!",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "They said, but what happened to the first one?",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "I said, it melted.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "Now they were even sadder.",
+   "shot": "pcrowd",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Now we're higher than the houses.",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 90 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And I've never heard it so quiet.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "Somebody has to laugh. Right now.",
+   "shot": "pyell",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "It's too quiet! Now what?",
+  "a": "Tell the chicken joke",
+  "b": "Tickle somebody, fast",
+  "shot": "pvote"
+ }
+}

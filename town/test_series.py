@@ -273,7 +273,9 @@ with tempfile.TemporaryDirectory() as d:
     lane_of = lambda title: next(l for l in series.LANES if (series.load(acc, l)["current"] or {}).get("title") == title)
     def paid(p): raise AssertionError("the paid writer was asked")
     def count(p, v): made[0] += 1
-    for hour in range(24*3):
+    parts = {l: max(int(f.stem[4]) for f in (series.SCRIPTED / l).glob("part*.json")) for l in series.OTHERS}      # how far each world is written
+    written = min(parts.values()); assert written == max(parts.values()), ("the worlds are written equally far", parts)
+    for hour in range(24*(written + 1)):
         now = t0 + timedelta(hours=hour); made[0], n = 0, len(posts)
         slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=0.75))
         series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=count, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=said.append)
@@ -288,7 +290,8 @@ with tempfile.TemporaryDirectory() as d:
     assert sorted(l for l, _ in day(0)) == sorted(l for l, _ in day(1)) == sorted(series.LANES), ("each story once a day", day(0), day(1))
     firsts = {json.loads(f.read_text(encoding="utf-8"))["title"] for f, *_ in series.OTHERS.values()}
     assert firsts <= {t for _, t in day(0)} and not firsts & {t for _, t in day(1)}, "part 1 on the first day, part 2 on the second"
-    assert {l for l, _ in day(2)} == {"", "hugs", "lies"} and any("Waiting for a script" in x for x in said), "no script: the other worlds wait, and the town goes on"
+    assert all(sorted(l for l, _ in day(n)) == sorted(series.LANES) for n in range(written)), "every written part goes out, one a day"
+    assert {l for l, _ in day(written)} == {"", "hugs", "lies"} and any("Waiting for a script" in x for x in said), "no script: the other worlds wait, and the town goes on"
 for lane, (f, _, world) in series.OTHERS.items():
     first = json.loads(f.read_text(encoding="utf-8")); check(first)
     for part in [first] + [json.loads(x.read_text(encoding="utf-8")) for x in (series.TOWN / "episodes" / "next" / lane).glob("*.json")]:

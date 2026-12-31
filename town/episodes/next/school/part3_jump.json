@@ -1,0 +1,165 @@
+{
+ "title": "In this school, we all jumped at the same time",
+ "follows": "Everybody jump at once",
+ "logic": "Because Nova pulled us home too hard, the school is upside down, so everybody jumps at once to flip it. But nothing happens, because we aren't strong enough, so they all hold hands with me and my zero. So we flip, but then the teacher says the big test is tomorrow, so everybody gets a new power, but I could lose my zero.",
+ "setups": [
+  {
+   "what": "my zero makes people ten times stronger",
+   "shown": 3,
+   "matters": 16
+  },
+  {
+   "what": "I got a zero",
+   "shown": 2,
+   "matters": 24
+  },
+  {
+   "what": "the big test is tomorrow",
+   "shown": 7,
+   "matters": 22
+  }
+ ],
+ "caption": "Turns out a zero looks the same upside down 🏫 You pick what I do.",
+ "refrain": "I've never passed a test.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this school, your grade is your power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "I got a zero. So I've got no power at all.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "But whoever stands next to me gets ten times stronger.",
+   "shot": "granear",
+   "tags": []
+  },
+  {
+   "say": "So when the principal stood next to me, he threw our school into space.",
+   "shot": "grabeside",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "We came back down, but the wrong way up.",
+   "shot": "graflip",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "So now we walk on the ceiling.",
+   "shot": "gratilt",
+   "tags": []
+  },
+  {
+   "say": "And the teacher says the big test is still tomorrow.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "You picked, everybody jump at once.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "If we all jump on one side, the school tips over.",
+   "shot": "grafriends",
+   "tags": []
+  },
+  {
+   "say": "One, two, three, jump!",
+   "shot": "grafriends",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "But then, nothing moved.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "The spoon kid said, sorry, I jumped on two.",
+   "shot": "graspoon",
+   "tags": []
+  },
+  {
+   "say": "So we did it again. It moved one inch.",
+   "shot": "gratilt",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "We just weren't strong enough.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Then I remembered my zero.",
+   "shot": "grapaper",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I said, everybody, hold on to me!",
+   "shot": "grafriends",
+   "tags": []
+  },
+  {
+   "say": "And everybody got ten times stronger.",
+   "shot": "graspoons",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Even Nova. And she can move the moon.",
+   "shot": "granova",
+   "tags": []
+  },
+  {
+   "say": "One. Two. The spoon kid waited.",
+   "shot": "graspoon",
+   "tags": []
+  },
+  {
+   "say": "Three!",
+   "shot": "gratilt",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "The whole school flipped over! We're the right way up!",
+   "shot": "grasky",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The teacher yelled, now go home, and study!",
+   "shot": "grateach",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "If I pass tomorrow, I finally get a power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "But then I lose my zero, and I can't make my friends strong anymore.",
+   "shot": "grapaper",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "The big test is tomorrow! Now what?",
+  "a": "Study all night",
+  "b": "Keep my zero",
+  "shot": "gravote"
+ }
+}

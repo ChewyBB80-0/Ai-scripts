@@ -1,0 +1,167 @@
+{
+ "title": "In this world, a monster had to say sorry to the moon",
+ "follows": "Make the monster do it",
+ "logic": "Because two heroes woke up the moon, we send the monster to talk to him, because he's the only one tall enough. But they turn out to be old friends, so the monster shows him the machine. But then the moon gets a sword too, so three heroes wake up something even bigger, the sun.",
+ "setups": [
+  {
+   "what": "heroes wake things up",
+   "shown": 3,
+   "matters": 23
+  },
+  {
+   "what": "the monster is as big as a mountain",
+   "shown": 4,
+   "matters": 9
+  },
+  {
+   "what": "the monster loves the machine",
+   "shown": 4,
+   "matters": 20
+  }
+ ],
+ "caption": "They went to school together 🌙 You pick how we stop this.",
+ "refrain": "I pressed orange.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this world, a vending machine picks the hero.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "I pressed orange, and I got a sword.",
+   "shot": "vengot",
+   "tags": []
+  },
+  {
+   "say": "When there's one hero, a monster wakes up.",
+   "shot": "venrise",
+   "tags": []
+  },
+  {
+   "say": "He's as big as a mountain, but he's nice. He loves that machine.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "But last night, the machine picked a second hero.",
+   "shot": "vensword",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "And two heroes wake up the moon.",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "He's grumpy, and somebody has to get him back to sleep.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "You picked, make the monster do it.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "He's the only one who's tall enough to talk to him.",
+   "shot": "venrise",
+   "tags": []
+  },
+  {
+   "say": "The monster said, but I'm scared of the moon.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "I said, just say sorry that we woke him up.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "He was shaking. So the whole town was shaking.",
+   "shot": "venstare",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "The biggest guy in town held his hand. Well, one finger.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "The monster looked up, and he said, hello, sir.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "The moon said, is that you, Kevin?",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Nobody knew the monster's name was Kevin.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "The moon and the monster went to school together!",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "They talked for three hours.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "And I thought, great. We did it.",
+   "shot": "venshield",
+   "tags": []
+  },
+  {
+   "say": "Then Kevin said, oh, you have to try this machine!",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "We all said, no!",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "Too late.",
+   "shot": "vendark",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "The moon got a sword. That's three heroes.",
+   "shot": "vensword",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then it got very bright outside.",
+   "shot": "vendoom",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "At two in the morning. That's the sun.",
+   "shot": "vendoom",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Now the sun's awake! Now what?",
+  "a": "Unplug the machine",
+  "b": "Make everybody a hero",
+  "shot": "venvote"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "title": "In this hotel, I found something with my name on it",
+ "follows": "Give everything back",
+ "logic": "Because I forgot to lock room 13, everything people ever forgot comes pouring out, so I give it all back. So everybody remembers old songs and friends, and the room is empty. But one suitcase is left, and it has my name on it, but I never forgot anything here.",
+ "setups": [
+  {
+   "what": "everything you forget is kept in room 13",
+   "shown": 1,
+   "matters": 22
+  },
+  {
+   "what": "room 13 keeps memories, too",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "I'm new in this hotel",
+   "shown": 3,
+   "matters": 21
+  }
+ ],
+ "caption": "Two hundred umbrellas and one very big question 🗝️ You pick.",
+ "refrain": "Everything you forget ends up in room 13.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this hotel, everything you forget ends up in room 13.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Umbrellas. Socks. Even memories.",
+   "shot": "hmemory",
+   "tags": []
+  },
+  {
+   "say": "I'm the new bellboy. And last night, I forgot to lock it.",
+   "shot": "hflood",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "The manager said, clean this up before breakfast.",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "This is Walter. He was stuck in there for fifty years.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "He said, good luck, kid.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "You picked, give everything back.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "So I knocked on every single door.",
+   "shot": "hhall",
+   "tags": []
+  },
+  {
+   "say": "I gave back two hundred umbrellas.",
+   "shot": "hdesk",
+   "tags": []
+  },
+  {
+   "say": "I gave back four hundred socks.",
+   "shot": "hroom",
+   "tags": []
+  },
+  {
+   "say": "I gave a little girl her teddy bear.",
+   "shot": "hbear",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then I gave back the memories. They're the little lights.",
+   "shot": "hlights",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "One lady remembered her best friend's name. She called her right away.",
+   "shot": "hmemory",
+   "tags": []
+  },
+  {
+   "say": "And one man remembered a song. He sang it all night.",
+   "shot": "hhall",
+   "tags": []
+  },
+  {
+   "say": "Badly.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "But the manager remembered it, too. It was her and Walter's song.",
+   "shot": "hsmile",
+   "tags": []
+  },
+  {
+   "say": "So they hummed along until breakfast.",
+   "shot": "hdinner",
+   "tags": []
+  },
+  {
+   "say": "Now room 13 was empty. I checked.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "Almost empty. One old suitcase was left.",
+   "shot": "hbear",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I turned it around. It had my name on it.",
+   "shot": "hface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "But I've never been here before this job.",
+   "shot": "hdesk",
+   "tags": []
+  },
+  {
+   "say": "And I don't remember forgetting it.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Walter went very quiet.",
+   "shot": "holdman",
+   "tags": []
+  },
+  {
+   "say": "He said, oh. Nobody's told you?",
+   "shot": "holdsays",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "Why's my name on it?",
+  "a": "Open the suitcase",
+  "b": "Ask Walter first",
+  "shot": "hvote"
+ }
+}

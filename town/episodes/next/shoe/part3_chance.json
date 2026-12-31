@@ -1,0 +1,158 @@
+{
+ "title": "In this kingdom, I gave a thief one more chance",
+ "follows": "Give him one more chance",
+ "logic": "Because the thief ran off with the king's crown, everybody wants to chase him, but I give him one more chance, so I just wait. So he comes back, because nobody ever trusted him before, and he gives me the crown. But then the king walks in and sees it in my hands, so now he thinks I'm the thief.",
+ "setups": [
+  {
+   "what": "nobody ever trusted the thief",
+   "shown": 4,
+   "matters": 14
+  },
+  {
+   "what": "inside a shoe it smells like cheese",
+   "shown": 3,
+   "matters": 18
+  },
+  {
+   "what": "he took the king's crown",
+   "shown": 6,
+   "matters": 23
+  }
+ ],
+ "caption": "He really did come back 👑 You pick what I say.",
+ "refrain": "You turn into what you deserve.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, every birthday, you turn into what you deserve.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "I was lazy, so I was the king's left shoe for a while.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "It was dark in there, and it smelled like cheese.",
+   "shot": "shodark",
+   "tags": []
+  },
+  {
+   "say": "The right shoe used to be a thief. Nobody ever trusted him.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "Do one good thing, and you turn back. So we both did.",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "Then he took the king's crown, and he ran.",
+   "shot": "shothief",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, give him one more chance.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "My neighbor turned into a lion. He said, that's a terrible idea.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "My teacher turned into a tree. She said, I like it.",
+   "shot": "shotree",
+   "tags": []
+  },
+  {
+   "say": "So I sat down, and I waited.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "One hour. My laces came undone.",
+   "shot": "sholaces",
+   "tags": []
+  },
+  {
+   "say": "Two hours. My neighbor said, told you.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "Then, right before bedtime, somebody knocked.",
+   "shot": "shodark",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It was him. He said, you waited for me?",
+   "shot": "shothief",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Nobody's ever done that.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "I said, we were shoes together. Of course I waited.",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "So he gave me the crown. He said, here.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "It smells like cheese, too.",
+   "shot": "shodark",
+   "tags": []
+  },
+  {
+   "say": "My neighbor said nothing. That never happens.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "I was so proud, I walked it back to the castle myself.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "Then somebody said, hey.",
+   "shot": "shostairs",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "It was the king, in his pajamas.",
+   "shot": "shostairs",
+   "tags": []
+  },
+  {
+   "say": "He looked at me. The crown was in my hands.",
+   "shot": "shoboy",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And the king said, so it was you.",
+   "shot": "shostairs",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "He thinks I stole it! Now what?",
+  "a": "Tell him the truth",
+  "b": "Hide behind the lion",
+  "shot": "shovote"
+ }
+}

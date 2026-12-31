@@ -1,0 +1,165 @@
+{
+ "title": "In this kingdom, we have seven kings on one couch",
+ "follows": "Push them together",
+ "logic": "Because whoever sits on the throne is king and now there are two thrones, we push them together. But that makes one long couch, so everybody who sits on it is king, and seven kings make seven laws. But then the man who built the bigger throne comes for his money, so we have a new problem, because the laws were all about cake and the money is gone.",
+ "setups": [
+  {
+   "what": "whoever sits on the throne is king",
+   "shown": 1,
+   "matters": 12
+  },
+  {
+   "what": "the old king brought his own bigger throne",
+   "shown": 4,
+   "matters": 23
+  },
+  {
+   "what": "the king makes the laws",
+   "shown": 2,
+   "matters": 25
+  }
+ ],
+ "caption": "Seven kings, one couch, zero money 👑 You pick what we do.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "And the king makes the laws.",
+   "shot": "kkneel",
+   "tags": []
+  },
+  {
+   "say": "I was only the mop boy, but I was king for a while.",
+   "shot": "kthrone",
+   "tags": []
+  },
+  {
+   "say": "Then the old king came back, with his own bigger throne.",
+   "shot": "kingsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "So now there are two thrones, and nobody knows who's king.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "You picked, push them together.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "We pushed, and we pushed.",
+   "shot": "kempty",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "And now it's a couch.",
+   "shot": "ktwo",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "A knight sat on one end. The old king sat on the other.",
+   "shot": "ktwo",
+   "tags": []
+  },
+  {
+   "say": "So who's king? Both of them.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "Then the other knights saw there was room.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "By lunch, seven people had squeezed in. All seven are king.",
+   "shot": "knightsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "So we got seven new laws.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "The first king said, free cake for everybody!",
+   "shot": "knightsays",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I liked that one.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "The next one said, two free cakes for everybody!",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "The old king said, and a cake for every horse!",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "Then he said, and a party! With music!",
+   "shot": "kdance",
+   "tags": []
+  },
+  {
+   "say": "It was the best day ever. Then I had to mop it up.",
+   "shot": "kmop",
+   "tags": []
+  },
+  {
+   "say": "Then somebody knocked on the castle door.",
+   "shot": "kgasp",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It was the man who built the bigger throne.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "He wants his money. Today.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "The old king said, oh. I forgot to pay.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "So we opened the money box.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "It was empty. We'd spent it all on cake.",
+   "shot": "kcry",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "He wants his money! Now what?",
+  "a": "Give him the old throne",
+  "b": "Make him the king",
+  "shot": "kvote"
+ }
+}

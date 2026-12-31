@@ -1,0 +1,165 @@
+{
+ "title": "In this kingdom, I chased a thief on a lion",
+ "follows": "Chase him on the lion",
+ "logic": "Because the thief ran off with the king's crown, I chase him on my neighbor, the lion. But he was a shoe for six years, so he forgot how legs work, and he falls over. So I get the crown back. But then the king walks in and sees it in my hands, so now he thinks I'm the thief.",
+ "setups": [
+  {
+   "what": "he was a shoe for six years",
+   "shown": 5,
+   "matters": 15
+  },
+  {
+   "what": "my neighbor is a lion",
+   "shown": 2,
+   "matters": 9
+  },
+  {
+   "what": "he took the king's crown",
+   "shown": 7,
+   "matters": 23
+  }
+ ],
+ "caption": "Six years as a shoe is hard on the legs 👑 You pick what I say.",
+ "refrain": "You turn into what you deserve.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, every birthday, you turn into what you deserve.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "My brave neighbor turned into a lion.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "I was lazy, so I was the king's left shoe for a while.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "It was dark in there, and it smelled like cheese.",
+   "shot": "shodark",
+   "tags": []
+  },
+  {
+   "say": "The right shoe used to be a thief. He was a shoe for six years.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "Do one good thing, and you turn back. So we both did.",
+   "shot": "shopair",
+   "tags": []
+  },
+  {
+   "say": "Then he took the king's crown, and he ran.",
+   "shot": "shothief",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, chase him on the lion.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "So I jumped on my neighbor.",
+   "shot": "sholion",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He's very fast, and very ticklish. He giggled the whole way.",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "We ran past my teacher. She's a tree now.",
+   "shot": "shotree",
+   "tags": []
+  },
+  {
+   "say": "She said, no running!",
+   "shot": "shotree",
+   "tags": []
+  },
+  {
+   "say": "The thief was almost out of town.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "But here's the thing about six years as a shoe.",
+   "shot": "shopal",
+   "tags": []
+  },
+  {
+   "say": "He'd forgotten how legs work.",
+   "shot": "sholaces",
+   "tags": []
+  },
+  {
+   "say": "Left. Right. Left. Left.",
+   "shot": "shothief",
+   "tags": []
+  },
+  {
+   "say": "And he fell flat on his face.",
+   "shot": "shothief",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "The crown rolled down the road, right to my feet.",
+   "shot": "shoboy",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "My neighbor stopped giggling. He said, I helped!",
+   "shot": "sholion",
+   "tags": []
+  },
+  {
+   "say": "I picked it up. I said, got it!",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "Then somebody said, hey.",
+   "shot": "shostairs",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "It was the king, in his pajamas.",
+   "shot": "shostairs",
+   "tags": []
+  },
+  {
+   "say": "He looked at me. The crown was in my hands.",
+   "shot": "shoboy",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The thief got up, and he ran away again.",
+   "shot": "shotree",
+   "tags": []
+  },
+  {
+   "say": "The king said, so it was you.",
+   "shot": "shostairs",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "He thinks I stole it! Now what?",
+  "a": "Tell him the truth",
+  "b": "Hide behind the lion",
+  "shot": "shovote"
+ }
+}

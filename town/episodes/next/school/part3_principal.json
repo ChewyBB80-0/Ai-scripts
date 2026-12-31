@@ -1,0 +1,172 @@
+{
+ "title": "In this school, the principal flipped us like a pancake",
+ "follows": "Stand by the principal",
+ "logic": "Because Nova brought us home the wrong way up, the school is upside down, so I stand next to the principal, because my zero makes him ten times stronger. So he flips the school like a pancake. But he likes it too much, so he keeps going. But then the teacher says the big test is tomorrow, so I could lose my zero.",
+ "setups": [
+  {
+   "what": "my zero makes people ten times stronger",
+   "shown": 3,
+   "matters": 13
+  },
+  {
+   "what": "last time he threw us into space",
+   "shown": 5,
+   "matters": 11
+  },
+  {
+   "what": "your grade is your power",
+   "shown": 1,
+   "matters": 23
+  }
+ ],
+ "caption": "He's always wanted to try that 🥞 You pick what I do.",
+ "refrain": "I've never passed a test.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this school, your grade is your power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "I got a zero. So I've got no power at all.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "But whoever's next to me gets ten times stronger.",
+   "shot": "grasum",
+   "tags": []
+  },
+  {
+   "say": "Last time, the principal stood next to me.",
+   "shot": "grabeside",
+   "tags": []
+  },
+  {
+   "say": "He threw the whole school into space.",
+   "shot": "graspace",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "We just got back. And we landed upside down.",
+   "shot": "graflip",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "A zero looks the same upside down. I checked.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "You picked, stand by the principal. Again.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Then the teacher tied herself to her desk.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "Everybody else held on to a chair.",
+   "shot": "gratilt",
+   "tags": []
+  },
+  {
+   "say": "I said, please, sir. Gently.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "He said, I'm always gentle.",
+   "shot": "graboss",
+   "tags": []
+  },
+  {
+   "say": "So I stood right next to him.",
+   "shot": "grabeside",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "And he flipped the school over, like a pancake.",
+   "shot": "gratilt",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "We're the right way up!",
+   "shot": "grasky",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, that was fun.",
+   "shot": "graboss",
+   "tags": []
+  },
+  {
+   "say": "And he did it again.",
+   "shot": "gratilt",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "And again. He stopped the right way up. Phew.",
+   "shot": "grafriends",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "My lunch is in my hair now.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "The spoon kid turned green.",
+   "shot": "graspoon",
+   "tags": []
+  },
+  {
+   "say": "Then the teacher yelled, stop! The big test is tomorrow!",
+   "shot": "grateach",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It got very quiet.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "New test, new grade. So everybody gets a new power.",
+   "shot": "grafly",
+   "tags": []
+  },
+  {
+   "say": "If I pass, I get a power, too! For the first time ever!",
+   "shot": "grame",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "But then my zero's gone, and I can't help my friends anymore.",
+   "shot": "grapaper",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "The big test is tomorrow! Now what?",
+  "a": "Study all night",
+  "b": "Keep my zero",
+  "shot": "gravote"
+ }
+}

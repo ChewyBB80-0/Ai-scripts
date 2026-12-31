@@ -1,0 +1,183 @@
+{
+ "title": "On this planet, I read a book so boring we took off",
+ "follows": "Read a boring book",
+ "logic": "Because the more they laugh, the heavier we get, we are stuck to the ground, so I read them a boring book to calm them down. But it's so boring that they all fall asleep. So now it's quiet, and because gravity only works while somebody laughs, we float higher than the houses.",
+ "setups": [
+  {
+   "what": "if it goes quiet we float away",
+   "shown": 2,
+   "matters": 24
+  },
+  {
+   "what": "they laughed too hard so we are stuck",
+   "shown": 3,
+   "matters": 13
+  },
+  {
+   "what": "the book is about my spaceship",
+   "shown": 8,
+   "matters": 14
+  }
+ ],
+ "caption": "Page two is about screws 📖 You pick how I save us.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "If it goes quiet, everybody floats away.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 6 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But today, they laughed so hard, we got too heavy to move.",
+   "shot": "pheavy",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I've been lying on my face since lunch.",
+   "shot": "pheavy",
+   "tags": []
+  },
+  {
+   "say": "We just need them to laugh a little bit less.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "And I only know one joke. It's about a chicken.",
+   "shot": "pchicken",
+   "tags": []
+  },
+  {
+   "say": "You picked, read a boring book.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "I've only got one. It's called, how to fix a spaceship.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "It has four hundred pages, and no pictures.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "I read page one.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "Then one of them yawned.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "They stopped laughing so loud.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "Then, it worked! I could lift one arm!",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I read page two. It's all about screws.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "Now I could stand up!",
+   "shot": "pjoke",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I should've stopped there.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "But I really wanted to know about the screws.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "On page nine, I looked up. Everybody was asleep.",
+   "shot": "pface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And when everybody's asleep, it's very quiet.",
+   "shot": "pboots",
+   "tags": []
+  },
+  {
+   "say": "We went up.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 30 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Somebody snored. That doesn't count.",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "I yelled, wake up!",
+   "shot": "pyell",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "One of them said, five more minutes.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "Now we're higher than the houses.",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 90 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And I've never heard it so quiet.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "Somebody has to laugh. Right now.",
+   "shot": "pyell",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "It's too quiet! Now what?",
+  "a": "Tell the chicken joke",
+  "b": "Tickle somebody, fast",
+  "shot": "pvote"
+ }
+}

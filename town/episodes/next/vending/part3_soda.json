@@ -1,0 +1,163 @@
+{
+ "title": "In this world, we gave the moon nineteen years of soda",
+ "follows": "Offer the moon a soda",
+ "logic": "Because two heroes woke up the moon, I offer him a soda so he'll go back to sleep. But the machine only gives me swords, so the grape soda guy brings all of his. But all that sugar makes him wide awake, so he wants a turn on the machine, so he gets a sword too, and three heroes wake up something even bigger, the sun.",
+ "setups": [
+  {
+   "what": "heroes wake things up",
+   "shown": 4,
+   "matters": 22
+  },
+  {
+   "what": "the grape soda guy has nineteen years of soda",
+   "shown": 3,
+   "matters": 16
+  },
+  {
+   "what": "the machine only gives me swords",
+   "shown": 2,
+   "matters": 13
+  }
+ ],
+ "caption": "He only wanted to try the machine 🌙 You pick how we stop this.",
+ "refrain": "I pressed orange.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this world, a vending machine picks the hero.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "I pressed orange, and I got a sword. So I'm a hero now.",
+   "shot": "vengot",
+   "tags": []
+  },
+  {
+   "say": "This guy's tried to get a sword for nineteen years. He always gets grape soda.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "When there's one hero, a monster wakes up. He's nice, though.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "But last night, the machine picked a second hero.",
+   "shot": "vensword",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "And two heroes wake up the moon.",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "He's grumpy, and we need him to go back to sleep.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "You picked, offer the moon a soda.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "I said, hi. Sorry. Are you thirsty?",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "He said, is it sugar free?",
+   "shot": "venmoon",
+   "tags": []
+  },
+  {
+   "say": "Nobody knew.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "So I put in a coin to get him one.",
+   "shot": "venpress",
+   "tags": []
+  },
+  {
+   "say": "I got another sword. I always get swords.",
+   "shot": "vengot",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then the grape soda guy said, wait here.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "He came back with nineteen years of grape soda.",
+   "shot": "vensodas",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, I knew I was saving it for something.",
+   "shot": "vengrape",
+   "tags": []
+  },
+  {
+   "say": "The moon drank all of it.",
+   "shot": "venmoon",
+   "tags": []
+  },
+  {
+   "say": "It was not sugar free.",
+   "shot": "venstare",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Now he was wide awake. He said, ooh, what does that machine do?",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "We all said, nothing!",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "Too late.",
+   "shot": "vendark",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "He got a sword. That's three heroes.",
+   "shot": "vensword",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then it got very bright outside.",
+   "shot": "vendoom",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "At two in the morning. That's the sun.",
+   "shot": "vendoom",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Now the sun's awake! Now what?",
+  "a": "Unplug the machine",
+  "b": "Make everybody a hero",
+  "shot": "venvote"
+ }
+}
