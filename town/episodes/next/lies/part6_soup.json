@@ -1,0 +1,252 @@
+{
+ "title": "In this town, my soup was so bad it fixed a friendship",
+ "follows": "Make them more soup",
+ "logic": "Because Chad and Granny stopped talking, I cook them kale soup. But it is so bad that they team up against it, so they are friends again. But then they thank each other for surviving it all night, the town copies them, and nobody sleeps.",
+ "setups": [
+  {
+   "what": "Granny taught me the soup",
+   "shown": 7,
+   "matters": 15
+  },
+  {
+   "what": "they stopped talking",
+   "shown": 4,
+   "matters": 17
+  },
+  {
+   "what": "Chad loves saying thank you",
+   "shown": 5,
+   "matters": 19
+  }
+ ],
+ "caption": "My cooking brings people together. Against me 🥣 You pick how I stop it.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I CAN COOK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine says, I can cook. Remember that.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad and Granny broke the mayor's hat.",
+   "shot": "mayorhat",
+   "tags": []
+  },
+  {
+   "say": "Then they stopped talking.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Chad loves thank you. He had nobody to say it to.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "You picked, make them more soup.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "I CAN COOK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny taught me one soup. Kale.",
+   "shot": "soup",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I CAN COOK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I made a pot as big as my car.",
+   "shot": "push",
+   "tags": [
+    {
+     "text": "I CAN COOK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I put in salt. Then more salt.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "SALT: LOTS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then I accidentally put in way too much pepper.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I CAN COOK",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I invited them both.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "I CAN COOK",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad took one sip.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny took one sip.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "They looked at the soup. Then at each other.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "It was too bad, even for Granny.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "YUCK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "They ran out the door together.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "Friends again. Against me.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Then came one very long night.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad said, thank you for saving me from that soup.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, no, thank you for saving me.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "This went on until four in the morning.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "The town heard them, and started copying.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Thank you through my window.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "I CAN COOK",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "The pigeon even did it.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "COO YOU",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Nobody has slept all night.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My eyes won't shut.",
+   "shot": "awake",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "How do I stop it?",
+  "a": "Ban saying thank you",
+  "b": "Thank them back harder"
+ }
+}

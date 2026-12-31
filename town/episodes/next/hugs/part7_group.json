@@ -1,0 +1,272 @@
+{
+ "title": "In this town, we tried one hug for the whole town",
+ "follows": "One giant group hug",
+ "logic": "Because everyone owes and is locked out, we try one giant hug. But a hug only pays the people you touch, so we squash in a circle until the last one, who is Chad, joins. So everyone is paid, but they are so warm and happy that nobody will let go.",
+ "setups": [
+  {
+   "what": "it keeps getting warmer",
+   "shown": 5,
+   "matters": 24
+  },
+  {
+   "what": "a hug only pays who you touch",
+   "shown": 3,
+   "matters": 12
+  },
+  {
+   "what": "nobody wants to stop hugging",
+   "shown": 3,
+   "matters": 23
+  }
+ ],
+ "caption": "Two hundred people. One squish 🤗 You pick how we get unstuck.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door locks. So we're all outside.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "And a hug only pays who you touch.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "MUST TOUCH",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And at school, we learned warm things float.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "WARM GOES UP",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "But a pile of hugs gets hot.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, one giant group hug.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I yelled, everybody, squish!",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, we all made one big huddle.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The baker hugged Granny. Granny hugged the mailman.",
+   "shot": "grouphug",
+   "tags": [
+    {
+     "text": "SQUISH",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon sat right in the middle.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "HELP",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Numbers dropped all over town.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "100 LEFT",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But mine was still stuck.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "40 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So was Granny's. So was everybody's.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "STUCK",
+     "color": "red"
+    },
+    {
+     "text": "STUCK",
+     "color": "red"
+    },
+    {
+     "text": "STUCK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "We weren't touching Chad.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "40 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He was standing on his own, shaking.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "90 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, I don't do piles.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "90 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, please. Everybody's cold.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "40 HUGS",
+     "color": "red"
+    },
+    {
+     "text": "FINE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "He squeezed in, very carefully.",
+   "shot": "chadface",
+   "tags": [],
+   "shake": true
+  },
+  {
+   "say": "Every number hit zero.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Every door opened.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "OPEN",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And nobody went in.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Everyone was warm, and they liked it.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "SO WARM",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny wouldn't let go of Chad.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And it was getting warmer.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "We were so warm, my feet left the floor.",
+   "shot": "feet",
+   "tags": [],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "Nobody will let go!",
+  "a": "Open every window",
+  "b": "Tickle everybody"
+ }
+}

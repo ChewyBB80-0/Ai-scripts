@@ -1,0 +1,272 @@
+{
+ "title": "In this town, the truth made my head even bigger",
+ "follows": "Tell everyone the truth",
+ "logic": "Because nice words make heads grow, I tell everyone the plain truth so they will stop. It works and heads shrink, but the town is so grateful for an honest person that they all compliment me, so every head grows huge.",
+ "setups": [
+  {
+   "what": "a nice word makes your head grow",
+   "shown": 2,
+   "matters": 22
+  },
+  {
+   "what": "Chad copies to win",
+   "shown": 4,
+   "matters": 20
+  },
+  {
+   "what": "my head is stuck in the door",
+   "shown": 3,
+   "matters": 23
+  }
+ ],
+ "caption": "Honesty is the best policy. For about a minute 🎈 You pick what floats tomorrow.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And when somebody's nice to you, your head grows.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Yesterday, everybody was so nice, mine got stuck in my door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Chad hates losing. Whatever I do, he does it too.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, tell everyone the truth.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I had a plan. Say only true things.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "So I talked through the mail slot.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "HEY",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad, sorry, your car is mostly rust.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "His head shrank.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Granny, I love you, but your soup needs salt.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Her head shrank too.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "OH",
+     "color": "white"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "It was working! My head slid free.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then the honesty became a problem.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The town said, finally, somebody honest.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "HONEST MAN",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So brave, said Granny.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "My head grew.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I said, pigeon, you can't really sing.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "HOW DARE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "They said, see? So honest!",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "It grew again.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So Chad said, Granny, you snore a little.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The town said, he's so honest too!",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "WOW CHAD",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then heads went huge, all at once.",
+   "shot": "heads",
+   "tags": [
+    {
+     "text": "ME",
+     "color": "red"
+    },
+    {
+     "text": "GRANNY",
+     "color": "green"
+    },
+    {
+     "text": "CHAD",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap",
+   "shake": true
+  },
+  {
+   "say": "My head went up through my roof.",
+   "shot": "roof",
+   "tags": [
+    {
+     "text": "TOO BIG",
+     "color": "red"
+    },
+    {
+     "text": "OH NO",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "I said, this is the worst day.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    },
+    {
+     "text": "SO TRUE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And everyone said, so honest.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What floats tomorrow?",
+  "a": "Times you said sorry",
+  "b": "Your theme song"
+ },
+ "last": true
+}

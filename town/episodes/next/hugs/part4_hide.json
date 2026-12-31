@@ -1,0 +1,243 @@
+{
+ "title": "In this town, I hid a guy who owes a hundred hugs",
+ "follows": "Hide Chad in my car",
+ "logic": "Because Chad owes a hundred hugs, I hide him in my car. But the town finds him and lines up, so he pays ninety nine through the window, but Granny will not take the last one, so he is still locked out.",
+ "setups": [
+  {
+   "what": "if you owe at night your door locks",
+   "shown": 2,
+   "matters": 21
+  },
+  {
+   "what": "my car window sticks halfway",
+   "shown": 5,
+   "matters": 14
+  },
+  {
+   "what": "Granny likes keeping one",
+   "shown": 4,
+   "matters": 20
+  }
+ ],
+ "caption": "Hiding him lasted nine minutes 🚗 You pick how we get Granny.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door won't open.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad owes the whole town a hundred hugs. And Chad says, I don't do hugs.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Also, Granny saves everything. Even string.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "My car is old. The window only opens halfway.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You picked, hide Chad in my car.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So he lay down, under the red blanket.",
+   "shot": "chadsleep",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I stood outside, and whistled.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, the baker saw two feet.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He yelled, he's in there!",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "The whole town lined up at my car.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "They wanted the hugs he owed them.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "HUGS NOW",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad wouldn't get out.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So he hugged them through the window.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "100 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One arm each. Very fast.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "The mailman got one. The pigeon got one.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "WARM",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "His number went down, and down.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "1 HUG LEFT",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "The last one was Granny.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He stuck his arm out. She said, no, thank you.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "She said, I'm saving it.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "Then the night bell rang.",
+   "shot": "bell",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Chad's door wouldn't open. For one hug.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "He sat on the step, and shivered.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, please, Granny.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said goodnight, and shut her door.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "Granny won't take it. Now what?",
+  "a": "Sneak up on Granny",
+  "b": "Make Granny owe him"
+ }
+}

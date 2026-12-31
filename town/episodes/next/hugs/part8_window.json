@@ -1,0 +1,269 @@
+{
+ "title": "In this town, we hugged so warm that we took off",
+ "follows": "Open every window",
+ "logic": "Because warm things float and nobody will let go, I open every window to cool them down. But it is windy, and the wind gets under the puffed up town, so everybody floats away.",
+ "setups": [
+  {
+   "what": "warm things float",
+   "shown": 2,
+   "matters": 13
+  },
+  {
+   "what": "it is very windy today",
+   "shown": 3,
+   "matters": 14
+  },
+  {
+   "what": "Chad says he does not do hugs",
+   "shown": 5,
+   "matters": 20
+  }
+ ],
+ "caption": "Don't worry, we packed soup 🎈 You pick what floats tomorrow.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And warm things float. We learned that at school.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "WARM GOES UP",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Also, today is very windy.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "HOLD ON",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Everybody hugged, and it felt so warm that nobody will let go.",
+   "shot": "grouphug",
+   "tags": [
+    {
+     "text": "SO WARM",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad used to say, I don't do hugs.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Now he's hugging three people and a mailbox.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "You picked, open every window, to cool everyone down.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "HOT HOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I ran from house to house.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I opened the bakery.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "HOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I opened the school.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "COOL DOWN",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "I opened Granny's.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then came a very big gust.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "The warm town started to puff up.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then the wind got in under everyone.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "OH NO",
+     "color": "white"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Under the hats. Under the shirts.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "The baker's feet left the ground.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "Then Chad started floating, holding me.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Granny said, ooh.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I yelled, everybody, let go!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "OH NO",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, I won't let go.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Why not? He said, you'd fall.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "WHY",
+     "color": "white"
+    },
+    {
+     "text": "COZ",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So I grabbed his foot.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "And up went the whole town, like balloons.",
+   "shot": "balloon",
+   "tags": [
+    {
+     "text": "BYE BYE",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "We're over the clock now.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "BYE",
+     "color": "white"
+    },
+    {
+     "text": "BYE",
+     "color": "white"
+    },
+    {
+     "text": "BYE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "It's the best view I've ever had.",
+   "shot": "roofback",
+   "tags": []
+  },
+  {
+   "say": "Chad said, this never happened.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "What floats tomorrow?",
+  "a": "What you're thinking",
+  "b": "How lost you are"
+ },
+ "last": true
+}

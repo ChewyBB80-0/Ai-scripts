@@ -1,0 +1,267 @@
+{
+ "title": "In this town, the coolest guy became a hug monster",
+ "follows": "Hide from Chad",
+ "logic": "Because Chad hugs for no reason and everyone who gets one owes him, I hide. But I hide under the red blanket, which he loves, so he finds me and hugs me. So nobody escapes, and the whole town is locked out in the cold.",
+ "setups": [
+  {
+   "what": "a hug for no reason means you owe one",
+   "shown": 3,
+   "matters": 16
+  },
+  {
+   "what": "Chad loves the red blanket",
+   "shown": 5,
+   "matters": 13
+  },
+  {
+   "what": "owing at night locks your door",
+   "shown": 2,
+   "matters": 21
+  }
+ ],
+ "caption": "I hid from a hug. I hid badly 🙈 You pick how we get home.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door locks.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad keeps hugging people for no reason. So they owe him.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWED 300",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I owe him one. Every time I pay, he hugs again.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And he loves that red blanket.",
+   "shot": "chadsleep",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You picked, hide from Chad.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I hid in the shop.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "SHH",
+     "color": "white"
+    },
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He was there, waiting with open arms.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWED 300",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I hid behind my curtain.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I ran out of places.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "So I lay on my bed, under the red blanket.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Very still. Very quiet.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad walked by. He saw the blanket.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He said, my blanket, I missed you.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWED 300",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And he hugged it. With me inside.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "pop",
+   "shake": true
+  },
+  {
+   "say": "Now I owe him two.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "2 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny tried hiding too.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "SHH",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "He found her. She owes him nine.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "9 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Nobody can pay, because he never stops.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWED 900",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The night bell rang.",
+   "shot": "bell",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Now every door was locked.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It was freezing.",
+   "shot": "heroshiver",
+   "tags": [
+    {
+     "text": "2 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The baker sat in the road.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Even Chad was locked out. Somebody hugged him for no reason.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The whole town is locked out!",
+  "a": "Hug them one at a time",
+  "b": "One giant group hug"
+ }
+}

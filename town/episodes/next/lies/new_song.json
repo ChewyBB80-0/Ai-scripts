@@ -1,0 +1,264 @@
+{
+ "title": "In this town, your theme song plays over your head",
+ "follows": "Your theme song",
+ "logic": "Because everyone's theme song plays out loud, nobody can sneak, and mine is a tiny kazoo. I want a cool one like Chad's, so we swap for a day, but then Chad is stuck with the kazoo, everybody laughs, and his secret song turns out to be the one he hid from the town.",
+ "setups": [
+  {
+   "what": "your song plays all the time",
+   "shown": 1,
+   "matters": 24
+  },
+  {
+   "what": "my song is a kazoo",
+   "shown": 2,
+   "matters": 14
+  },
+  {
+   "what": "Chad secretly hums another song",
+   "shown": 5,
+   "matters": 22
+  }
+ ],
+ "caption": "My theme song is a kazoo. His is worse 🎵 You pick what I do.",
+ "refrain": "Toot toot.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your theme song plays all the time.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "TOOT TOOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine is a tiny kazoo.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "TOOT TOOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny's is heavy drums. She is ninety.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "BOOM BOOM",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad's is the coolest guitar you ever heard.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "ROCK ON",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But sometimes, very quietly, Chad hums a different song.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Sneaking is impossible. So is hide and seek.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "TOOT TOOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I asked Chad to swap.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "He said, why would I want a kazoo?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "ROCK ON",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I said, please. For one day. I'll wash your car.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "TOOT TOOT",
+     "color": "red"
+    },
+    {
+     "text": "FINE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The town has a swap button. We pushed it.",
+   "shot": "redbutton",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Now I had the guitar.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "ROCK ON",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I walked like a hero. People clapped.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "SO COOL",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad walked out with my kazoo.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "TOOT TOOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Toot. Everybody laughed at the kazoo.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The school laughed. The pigeon laughed.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "TOOT HA",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad turned red.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He said, swap back. Now.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "ROCK ON",
+     "color": "green"
+    },
+    {
+     "text": "TOOT TOOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said no. I was busy being cool.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "So Chad pushed the button, again and again.",
+   "shot": "redbutton",
+   "tags": [],
+   "sfx": "zap",
+   "shake": true
+  },
+  {
+   "say": "Something broke. Chad's kazoo stopped.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "ROCK ON",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And his real song came out. The one he hides.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SHH",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "It was a baby lullaby.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "LALA",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "His own grandma used to sing it to him.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "And it played out loud over the whole town.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "LALA",
+     "color": "white"
+    },
+    {
+     "text": "LALA",
+     "color": "white"
+    },
+    {
+     "text": "LALA",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad sat down on the road and hid his face.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "LALA",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Chad's real song is out. Now what?",
+  "a": "Sing it with him",
+  "b": "Drown it out"
+ },
+ "rule": "Your theme song"
+}

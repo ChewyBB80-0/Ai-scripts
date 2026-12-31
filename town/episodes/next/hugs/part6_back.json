@@ -1,0 +1,274 @@
+{
+ "title": "In this town, I got into a hugging fight with Chad",
+ "follows": "Hug Chad right back",
+ "logic": "Because Chad hugs for no reason and everyone who gets one owes him, I hug him back to even it up. But he counts each extra one as a new one, so it goes on all day, the town joins in, everyone owes everyone, and they are all locked out in the cold.",
+ "setups": [
+  {
+   "what": "a hug for no reason means you owe one",
+   "shown": 3,
+   "matters": 7
+  },
+  {
+   "what": "Chad never lets anyone be ahead",
+   "shown": 4,
+   "matters": 9
+  },
+  {
+   "what": "owing at night locks your door",
+   "shown": 2,
+   "matters": 21
+  }
+ ],
+ "caption": "Nobody wins a hug fight 🤼 You pick how we get home.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door locks.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad keeps hugging people for no reason. So they owe him.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWED 300",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I owe him one. And he never lets anybody be ahead.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "You picked, hug Chad right back.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I hugged him. That paid my one.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then I hugged him extra, so he'd owe me.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then one day, it turned into a war.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "ME 1 CHAD 0",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He hugged me again. Twice.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I hugged him three times.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "3 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He popped up at my window.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "2 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I jumped out from behind a tree.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "SURPRISE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He hugged me in the queue at the shop.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "NEXT",
+     "color": "white"
+    },
+    {
+     "text": "5 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The town saw, and thought it was a game.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "HUG WAR",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny hugged the baker.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "GOTCHA",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The baker hugged the mailman.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "The mailman hugged the pigeon.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "40 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "By dinner, everybody owed everybody.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "70",
+     "color": "red"
+    },
+    {
+     "text": "90",
+     "color": "red"
+    },
+    {
+     "text": "55",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Nobody could count.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "The night bell rang.",
+   "shot": "bell",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Now every door was locked.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It was freezing.",
+   "shot": "heroshiver",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The whole town sat in the road.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "BRR",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Even Chad. He said, I don't do cold.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "90 HUGS",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The whole town is locked out!",
+  "a": "Hug them one at a time",
+  "b": "One giant group hug"
+ }
+}

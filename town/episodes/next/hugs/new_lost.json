@@ -1,0 +1,274 @@
+{
+ "title": "In this town, how lost you are floats over your head",
+ "follows": "How lost you are",
+ "logic": "Because a lost number floats over every head, Chad pretends to be at zero and leads us on a walk. But his number only shows when it is dark, and at night it hits a hundred, so we are all lost, and only Granny knows the way but she is asleep.",
+ "setups": [
+  {
+   "what": "Chad never admits he is lost",
+   "shown": 4,
+   "matters": 20
+  },
+  {
+   "what": "signs cannot be seen under a hat",
+   "shown": 5,
+   "matters": 17
+  },
+  {
+   "what": "Granny always naps at sunset",
+   "shown": 3,
+   "matters": 25
+  }
+ ],
+ "caption": "Follow him, he said. I know a shortcut, he said 🧭 You pick what we do.",
+ "refrain": "I know a shortcut.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, how lost you are floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "LOST 10%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At a hundred percent, you're in real trouble.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "100% = BAD",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Granny's never lost, but she naps at sunset.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad never admits he's lost.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Lately, he wears his sign under a tall hat.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "HAT",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "You can't read a sign under a tall hat.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then one day, he invited us on a walk.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "He said, I know a shortcut.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "TRUST ME",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny came too. So did the pigeon.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "LOST 10%",
+     "color": "red"
+    },
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    },
+    {
+     "text": "TRUST ME",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Into the woods we went.",
+   "shot": "forestback",
+   "tags": []
+  },
+  {
+   "say": "We passed a big tree.",
+   "shot": "forest",
+   "tags": [
+    {
+     "text": "LOST 30%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "We passed it again.",
+   "shot": "forest",
+   "tags": [
+    {
+     "text": "LOST 50%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then a third time.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "SAME TREE",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I asked Chad, are you lost?",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "LOST 60%",
+     "color": "red"
+    },
+    {
+     "text": "TRUST ME",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He said, I know a shortcut.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "A branch knocked off the hat.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Chad looked for the path, with no hat.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap",
+   "zoom": "tag"
+  },
+  {
+   "say": "One hundred percent.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "We yelled, you said you knew!",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "LOST 90%",
+     "color": "red"
+    },
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Very quietly, he said, I'm lost.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "LOST 90%",
+     "color": "red"
+    },
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then he said, I wanted to be the one who knows.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It was getting dark.",
+   "shot": "forestback",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Only Granny knows the way home.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And it was sunset.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "She was fast asleep, standing up.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "We're lost in the woods!",
+  "a": "Wake up Granny",
+  "b": "Follow the pigeon"
+ },
+ "rule": "How lost you are"
+}

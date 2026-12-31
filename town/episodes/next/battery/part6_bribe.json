@@ -1,0 +1,278 @@
+{
+ "title": "In this town, you cannot bribe a pigeon who has everything",
+ "follows": "Bribe the pigeon",
+ "logic": "Because the pigeon has all the power and the town is nearly flat, I bribe him with treats. But he does not want any, so while I keep trying the town freezes, and only he and I are awake with three suspicious bananas.",
+ "setups": [
+  {
+   "what": "a suspicious banana gives four thousand percent",
+   "shown": 5,
+   "matters": 23
+  },
+  {
+   "what": "the pigeon loves food",
+   "shown": 6,
+   "matters": 25
+  },
+  {
+   "what": "the town is dropping toward five percent",
+   "shown": 4,
+   "matters": 16
+  }
+ ],
+ "caption": "He did not want my fries. That was personal 🐦 You pick who gets the bananas.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At five, you freeze.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "5% = FREEZE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon stole all the power.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The town's on eight percent, and dropping.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    },
+    {
+     "text": "8%",
+     "color": "red"
+    },
+    {
+     "text": "7%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Remember, one suspicious banana once gave me four thousand percent.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And that pigeon loves food.",
+   "shot": "whisper",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    },
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I decided everybody has a price.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, bribe the pigeon, to get our power back.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I offered him one chip.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "He looked away.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I offered him a whole bowl of chips.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "7%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said no. I offered him Chad's soup.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "7%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, hey! The pigeon said no.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "I offered him my car.",
+   "shot": "push",
+   "tags": [
+    {
+     "text": "7%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It was a very long afternoon.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "The town lost the last bit.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Chad froze mid chew.",
+   "shot": "flamingo",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny froze mid nap.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The baker froze holding a pie.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Nobody moved. Just me.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And the pigeon, up on the clock.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then I found something in Granny's cupboard.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Three suspicious bananas.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "Just three.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "BANANAS: 3",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "The pigeon saw them, and licked his beak.",
+   "shot": "whisper",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    },
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I said, oh, NOW you want food?",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "Three bananas. One hungry bird. A whole town asleep.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Three bananas, one town. Now what?",
+  "a": "Eat all three bananas",
+  "b": "Wake Granny with one"
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "title": "In this town, I woke a ninety year old with a banana",
+ "follows": "Wake Granny with one",
+ "logic": "Because everyone is frozen and the pigeon has the power, I give Granny one banana to wake her. So she charges the town, but the pigeon takes the other two, plugs into the cables and drinks the power, and grows.",
+ "setups": [
+  {
+   "what": "one banana gives four thousand percent",
+   "shown": 4,
+   "matters": 14
+  },
+  {
+   "what": "Granny shares her power with others",
+   "shown": 5,
+   "matters": 16
+  },
+  {
+   "what": "the pigeon loves bananas",
+   "shown": 6,
+   "matters": 21
+  }
+ ],
+ "caption": "Two bananas went missing. So did the bird's size limit 🍌 You pick how we stop him.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon stole our power, so everybody froze.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "I've got three suspicious bananas.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Last time, one banana gave me four thousand.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "1 = 4,000%",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Granny always shares her power.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And that pigeon loves bananas.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I had to choose who to wake first.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, wake Granny with one.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I peeled it, and waved it under her nose.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Her nose twitched.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One eye opened.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She sat up, took the banana, and ate it.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then her hair stood up.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Four thousand percent.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She grabbed a cable.",
+   "shot": "cable",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "She woke the whole town.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Chad woke up.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "50%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The baker woke up. The mailman woke up.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "We cheered.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "30%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The cheering didn't last long.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "30%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon took the other two bananas.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He ate them both. Peel and all.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "17,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then he stuck his beak on Granny's cable.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "And started to drink.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "DRAINING",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Granny said, my number's falling.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "900%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, is he getting bigger?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "He was. A lot bigger. And he wasn't stopping.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "20,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom",
+   "zoom": "tag"
+  }
+ ],
+ "vote": {
+  "ask": "The pigeon is drinking our power!",
+  "a": "Unplug the pigeon",
+  "b": "Give him a nap"
+ }
+}

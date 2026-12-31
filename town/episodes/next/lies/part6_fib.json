@@ -1,0 +1,248 @@
+{
+ "title": "In this town, I told a lie and it turned out true",
+ "follows": "Fib to both of them",
+ "logic": "Because Chad and Granny stopped talking, I plan to tell each that the other misses them. But my sign does not change, so it was not a lie. So they make up, and they are so happy that they thank each other all night, the town copies them, and nobody sleeps.",
+ "setups": [
+  {
+   "what": "a new lie changes my sign",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "they stopped talking",
+   "shown": 4,
+   "matters": 15
+  },
+  {
+   "what": "Chad loves saying thank you",
+   "shown": 5,
+   "matters": 17
+  }
+ ],
+ "caption": "I tried to lie and failed. Now nobody sleeps 🙏 You pick how I stop it.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Tell a new lie, new sign. That's how it works.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "NEW LIE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad and Granny broke the mayor's hat.",
+   "shot": "mayorhat",
+   "tags": []
+  },
+  {
+   "say": "Then they stopped talking.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Chad loves thank you. He had nobody to say it to.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "You picked, fib to both of them.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "So I went to Chad.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, Granny misses you.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then I went to Granny.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, Chad misses you.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I looked up, to see my two new lies.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My sign did not move.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "It wasn't a lie. They really did miss each other.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I nearly cried.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SOB",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "So they made up, right there in the street.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then came one very long night.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad said, thank you for missing me.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, no, thank you for missing me.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, no, thank YOU.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "This went on until four in the morning.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "The town heard them, and started copying.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Thank you through the walls.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Thank you through my window.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "The pigeon even did it.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "COO YOU",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Nobody has slept all night.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My eyes won't shut.",
+   "shot": "awake",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "How do I stop it?",
+  "a": "Ban saying thank you",
+  "b": "Thank them back harder"
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "title": "In this town, your secret talent floats over your head",
+ "follows": "Your secret talent",
+ "logic": "Because everyone's secret talent floats over their head and mine is just a question mark, I try to find it by copying everyone. But I am bad at all of them, so Chad, whose talent is knitting and who hides it, teaches me, and the whole town finds out.",
+ "setups": [
+  {
+   "what": "my talent is a question mark",
+   "shown": 2,
+   "matters": 22
+  },
+  {
+   "what": "Chad wears a tall hat to hide his sign",
+   "shown": 4,
+   "matters": 13
+  },
+  {
+   "what": "Chad hates seeing me cold",
+   "shown": 5,
+   "matters": 19
+  }
+ ],
+ "caption": "His secret talent is knitting. Mine is questions 🧶 You pick what I do.",
+ "refrain": "Still a question mark.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your secret talent floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine's a question mark.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Granny's is running. She's ninety.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad wears a tall hat, so nobody sees his talent.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "HAT",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "He acts cool, but he hates seeing me cold.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So I set out to find mine.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I tried baking.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I tried singing.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "PLEASE STOP",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I tried running.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "I tried a whole week of everything.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "STILL ?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I came home freezing.",
+   "shot": "heroshiver",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, the wind got very strong.",
+   "shot": "roof",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    },
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And the hat blew off Chad's head.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Knitting.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "Chad went bright red.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He said, if you laugh, I'll never talk to you.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I didn't laugh. I shivered.",
+   "shot": "heroshiver",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He looked at me for a long time.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Then he pulled out a scarf, and wrapped it around me.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "It was the warmest thing ever. Knitted by Chad.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, teach me. I want a talent too.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I tried. My sign was still a question mark.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But the whole town was standing behind us.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "They'd all seen Chad's secret.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "KNITTING??",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, you saw my hat fall off. You're in trouble.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    },
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Everyone knows Chad knits!",
+  "a": "Wear his scarf proudly",
+  "b": "Say I knitted it"
+ },
+ "rule": "Your secret talent"
+}

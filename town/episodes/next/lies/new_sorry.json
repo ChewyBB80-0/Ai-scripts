@@ -1,0 +1,274 @@
+{
+ "title": "In this town, you can see how often someone said sorry",
+ "follows": "Times you said sorry",
+ "logic": "Because a sorry count floats over every head and the highest has to do the town's dishes, I hide from saying sorry. But I break Chad's window and won't say it, so he says it for me to save me, and his number passes everyone and he gets the dishes.",
+ "setups": [
+  {
+   "what": "most sorries does the dishes",
+   "shown": 2,
+   "matters": 23
+  },
+  {
+   "what": "Chad never says sorry",
+   "shown": 5,
+   "matters": 17
+  },
+  {
+   "what": "the ball can break windows",
+   "shown": 7,
+   "matters": 13
+  }
+ ],
+ "caption": "He took the blame. I took a nap. I feel awful 🍽️ You pick what I do.",
+ "refrain": "Sorry!",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, how often you've said sorry floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SORRY 899",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Whoever has the most does the whole town's dishes.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "MOST = DISHES",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Granny is at nine hundred. She says sorry to chairs.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SORRY 900",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I'm second. So I stopped saying it.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SORRY 899",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad has never said it once.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SORRY 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He says cool people don't.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then one day, Chad got a new ball.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "He said, kick it, and don't miss.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SORRY 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I missed.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SORRY 899",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The ball went through his own window.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "All I had to say was one word.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "That word would put me at nine hundred.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "900 = DISHES",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny came out. She said, who did that?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SORRY 900",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I opened my mouth. Nothing came out.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "She said, somebody better say sorry.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "SORRY 899",
+     "color": "red"
+    },
+    {
+     "text": "SORRY 900",
+     "color": "red"
+    },
+    {
+     "text": "SORRY 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad looked at my number. Then at me.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "SORRY 899",
+     "color": "red"
+    },
+    {
+     "text": "SORRY 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And he said it for me. Sorry.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SORRY 1",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "He'd never done that before.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So he couldn't stop.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Sorry, window. Sorry, Granny. Sorry, ball.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SORRY 500",
+     "color": "gold"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "He said sorry to a mailbox.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "SORRY 899",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "By night, he was at one thousand.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "SORRY 1,000",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "All the town's dishes were his.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "DIRTY",
+     "color": "red"
+    },
+    {
+     "text": "DIRTY",
+     "color": "red"
+    },
+    {
+     "text": "DIRTY",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I found him, very small, behind a mountain of plates.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "SORRY 1,000",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, don't say sorry, or you'll get them.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SORRY 1,000",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Chad has all the dishes. Now what?",
+  "a": "Say sorry to Chad",
+  "b": "Do the dishes with him"
+ },
+ "rule": "Times you said sorry"
+}

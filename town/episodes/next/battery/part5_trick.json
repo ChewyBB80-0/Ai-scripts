@@ -1,0 +1,265 @@
+{
+ "title": "In this town, I tricked a jogger with a bag of shopping",
+ "follows": "Trick him home",
+ "logic": "Because the jogger has the town's charge and will not stop, I leave shopping bags on his path, since he cannot walk past them. So he carries them home and drops the cable, but the pigeon on his head steals it and takes all the power.",
+ "setups": [
+  {
+   "what": "the jogger always carries shopping home",
+   "shown": 4,
+   "matters": 15
+  },
+  {
+   "what": "the pigeon lives on the jogger's head",
+   "shown": 5,
+   "matters": 21
+  },
+  {
+   "what": "the pigeon steals things",
+   "shown": 6,
+   "matters": 22
+  }
+ ],
+ "caption": "The bait worked. On the wrong one 🐦 You pick how we get it back.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "At five, you freeze.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "5% = FREEZE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "The jogger has everybody's power, and won't stop.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But he always carries your shopping home for you.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "BAGS",
+     "color": "white"
+    },
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon sits on the jogger's head.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "That pigeon's my friend. He also steals things.",
+   "shot": "roof",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    },
+    {
+     "text": "60%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, the whole town had had enough.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "You picked, trick him home.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I bought bread, milk, and a very big melon.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "MELON",
+     "color": "green"
+    },
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "I put the bags on the road, in a line.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "The last one was inside his front door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Then we waited. And waited.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad hid behind a tree.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Here he comes!",
+   "shot": "behind",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "He picked up the bags, one, two, three.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "BAGS",
+     "color": "white"
+    },
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "He ran straight into his house.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "I shut the door behind him.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Got him!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "He put down the melon, and dropped the cable.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "I reached for it.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "But the pigeon on the jogger's head hopped off.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He stole the cable, and flew away.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "400%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He landed on the town clock.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "His number went up, and up.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "The whole town's lights went out.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "DARK",
+     "color": "red"
+    },
+    {
+     "text": "DARK",
+     "color": "red"
+    },
+    {
+     "text": "DARK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He looked down at us, and said, coo.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The pigeon has all the power!",
+  "a": "Steal the cable back",
+  "b": "Bribe the pigeon"
+ }
+}

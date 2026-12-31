@@ -1,0 +1,275 @@
+{
+ "title": "In this town, I had to hug two hundred people by sunrise",
+ "follows": "Hug them one at a time",
+ "logic": "Because everyone owes and is locked out, we hug one at a time. But it is too slow and people get colder, so Chad helps, and by sunrise everyone is paid. But they are so warm and happy that nobody will let go.",
+ "setups": [
+  {
+   "what": "it keeps getting warmer",
+   "shown": 3,
+   "matters": 23
+  },
+  {
+   "what": "Chad is cold and alone",
+   "shown": 10,
+   "matters": 17
+  },
+  {
+   "what": "nobody wants to stop hugging",
+   "shown": 2,
+   "matters": 21
+  }
+ ],
+ "caption": "Number two hundred was a mailbox 📮 You pick how we get unstuck.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door locks. So we're all outside.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "There are two hundred of us. And at school, warm things float.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "WARM GOES UP",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "You picked, hug them one at a time.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I started with the baker.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "87 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One hug. One door open. Zero sleep.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "1 OF 200",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then one day ended in a very cold night.",
+   "shot": "heroshiver",
+   "tags": [
+    {
+     "text": "80 HUGS",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "By number ten, the mailman had icicles.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "BRR",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Too slow.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "77 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad was standing on his own, shaking.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "90 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, I could do the other half.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "90 HUGS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So we split the town.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I did the left side. He did the right.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "ME",
+     "color": "green"
+    },
+    {
+     "text": "CHAD",
+     "color": "green"
+    },
+    {
+     "text": "BRR",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He hugged like a machine.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "ME",
+     "color": "white"
+    },
+    {
+     "text": "GO GO",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Numbers dropped all over town.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "2 LEFT",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I hugged Granny.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then I hugged Chad. That was everybody.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Every door opened.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "OPEN",
+     "color": "green"
+    },
+    {
+     "text": "OPEN",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And nobody went in.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Everyone was warm, and they liked it.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "SO WARM",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny wouldn't let go of the baker.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The baker wouldn't let go of the mailman.",
+   "shot": "grouphug",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And it was getting warmer.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "And warm things float. My feet just left the floor.",
+   "shot": "feet",
+   "tags": [],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "Nobody will let go!",
+  "a": "Open every window",
+  "b": "Tickle everybody"
+ }
+}

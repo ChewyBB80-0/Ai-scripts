@@ -1,0 +1,256 @@
+{
+ "title": "In this town, I stayed quiet and everyone loved it",
+ "follows": "Say nothing all day",
+ "logic": "Because nice words make heads grow, I say nothing all day. But everybody thinks my silence is very polite and compliments it, so my head grows more, and the mayors join in until all our heads are huge.",
+ "setups": [
+  {
+   "what": "a nice word makes your head grow",
+   "shown": 2,
+   "matters": 21
+  },
+  {
+   "what": "Chad hates losing",
+   "shown": 4,
+   "matters": 14
+  },
+  {
+   "what": "my head is stuck in the door",
+   "shown": 3,
+   "matters": 22
+  }
+ ],
+ "caption": "Silence is golden. And apparently huge 🎈 You pick what floats tomorrow.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And when somebody's nice to you, your head grows.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Yesterday, everybody was so nice, mine got stuck in my door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Chad hates losing. Whatever I do, he does it too.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, say nothing all day.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I shut my mouth.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "No nice words out, maybe no nice words back.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "SHH",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "It worked. For one whole hour.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Then one day, being quiet became a problem.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, look how calm he is.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My head grew.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The pigeon said, great listener.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "SO QUIET",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "It grew again.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad said, I can be quieter than you.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then Chad was quiet too, and very good at it.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So Granny said, what a nice boy.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "His head grew. He wanted to win, so he bowed.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Everybody clapped for the bow.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "SO POLITE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I clapped too. I couldn't help it.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, so kind of you both.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then heads went huge, all at once.",
+   "shot": "heads",
+   "tags": [
+    {
+     "text": "ME",
+     "color": "red"
+    },
+    {
+     "text": "GRANNY",
+     "color": "green"
+    },
+    {
+     "text": "CHAD",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap",
+   "shake": true
+  },
+  {
+   "say": "My head, stuck again, popped out. So did the door frame.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Chad said, your head looks amazing.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I broke my silence. I said, please stop.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "I LIKE SOCKS",
+     "color": "red"
+    },
+    {
+     "text": "SO BRAVE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Nobody stopped.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What floats tomorrow?",
+  "a": "Times you said sorry",
+  "b": "Your theme song"
+ },
+ "last": true
+}

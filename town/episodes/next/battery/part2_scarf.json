@@ -1,0 +1,249 @@
+{
+ "title": "In this town, one scarf started a very big problem",
+ "follows": "Wear his scarf proudly",
+ "logic": "Because the town saw Chad knit and I wear his scarf proudly, everyone sees how warm it is and wants one. But Chad is the only one who can knit, so he has two hundred orders and the snow comes tonight.",
+ "setups": [
+  {
+   "what": "snow is coming tonight",
+   "shown": 5,
+   "matters": 25
+  },
+  {
+   "what": "only Chad can knit",
+   "shown": 3,
+   "matters": 21
+  },
+  {
+   "what": "Chad cannot say no to someone cold",
+   "shown": 4,
+   "matters": 20
+  }
+ ],
+ "caption": "Fashion is a disease. It spreads 🧣 You pick how we make two hundred.",
+ "refrain": "Still a question mark.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your secret talent floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The whole town just found out Chad knits.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Only Chad can knit around here.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He acts cool, but he can't say no to cold people.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Also, the radio says snow comes tonight.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "SNOW",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, this is your fault.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    },
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You picked, wear his scarf proudly.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I wore it down the main street.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I spun round, very slowly.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, meaning lunch, people noticed.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The baker touched it. Ooh.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "OOH",
+     "color": "white"
+    },
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The mailman smelled it.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Granny said, I want one.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then everybody said, I want one.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "ME TOO",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad said, no.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The baker shivered, just a little.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Chad sighed, and made the baker one.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then the mailman sneezed.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "He made another.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "And he couldn't say no to anybody.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "By dinner, he had two hundred orders.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "ORDERS: 200",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "His needles got so hot, they smoked.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "I asked, can you do it?",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, not before the snow.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then the first snowflake landed on my nose.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Everybody looked at Chad.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Two hundred scarves by tonight!",
+  "a": "Teach the town to knit",
+  "b": "Help Chad knit all night"
+ }
+}

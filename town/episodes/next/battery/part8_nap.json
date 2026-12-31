@@ -1,0 +1,270 @@
+{
+ "title": "In this town, we sang a pigeon to sleep",
+ "follows": "Give him a nap",
+ "logic": "Because the pigeon is drinking the power and growing, we sing him a lullaby so he stops. But he keeps drinking in his sleep, like a baby, so he grows bigger than the houses, and wakes up hungry.",
+ "setups": [
+  {
+   "what": "the pigeon is growing as he drinks",
+   "shown": 3,
+   "matters": 23
+  },
+  {
+   "what": "babies drink in their sleep",
+   "shown": 4,
+   "matters": 15
+  },
+  {
+   "what": "a sneeze wakes anyone",
+   "shown": 5,
+   "matters": 22
+  }
+ ],
+ "caption": "He sleeps and grows. Just like a baby 🐦 You pick what floats tomorrow.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At five, you freeze.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "5% = FREEZE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon is drinking our power, and getting bigger.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "20,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Careful. Some sleepers keep drinking, like babies.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "80%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And a sneeze wakes anybody.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Then one day, I remembered that naps fix everything.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, give him a nap.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I climbed the stairs, and laid my blanket by him.",
+   "shot": "roof",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    },
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Granny sang him a song about bread.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "80%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad hummed, but coolly.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "40%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Even the town bell rang very, very softly.",
+   "shot": "bell",
+   "tags": []
+  },
+  {
+   "say": "At last, his big round eyes closed.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "ZZZ",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "It worked!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But my number was still going down.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He kept drinking.",
+   "shot": "cable",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Snore, sip. Snore, sip.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "99,999%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He got bigger than the car.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "99,999%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then bigger than the school.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "BIG",
+     "color": "red"
+    },
+    {
+     "text": "BIGGER",
+     "color": "red"
+    },
+    {
+     "text": "BIGGEST",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The whole town tiptoed away from him.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "A feather tickled Chad's nose.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Don't, I said.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad sneezed.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "40%",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "The pigeon woke, bigger than the houses, and hungry.",
+   "shot": "giant",
+   "tags": [
+    {
+     "text": "99,999%",
+     "color": "green"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "So the whole town ran for it.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I looked down.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "I was still holding a banana peel. His favourite.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "What floats tomorrow?",
+  "a": "Snacks you ate today",
+  "b": "Your secret talent"
+ },
+ "last": true
+}

@@ -1,0 +1,279 @@
+{
+ "title": "In this town, I unplugged a ninety year old",
+ "follows": "Unplug Granny",
+ "logic": "Because Granny has four thousand percent and will not sit, I unplug a hundred cables. But the loose cables land by the frozen jogger, who grabs one, so the town's charge goes into him, and he cannot stop running.",
+ "setups": [
+  {
+   "what": "the jogger is frozen every morning",
+   "shown": 3,
+   "matters": 21
+  },
+  {
+   "what": "a hundred cables run to Granny",
+   "shown": 5,
+   "matters": 23
+  },
+  {
+   "what": "nobody told the town to stop charging",
+   "shown": 7,
+   "matters": 18
+  }
+ ],
+ "caption": "One cable got away. So did the jogger 👟 You pick how we stop him.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At five, you freeze.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "5% = FREEZE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "This jogger's frozen here every single morning.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny hit four thousand percent, and won't sit down.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "A hundred neighbours are charging her, through long cables.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "That's why she never stops.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Nobody told the town to stop.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "10%",
+     "color": "gold"
+    },
+    {
+     "text": "10%",
+     "color": "gold"
+    },
+    {
+     "text": "10%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, I'd had enough. You picked, unplug Granny.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "First, I had to catch her.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I missed.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "So I pulled her plugs out instead.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "One plug. Two plugs. A hundred plugs.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "100 PLUGS",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Granny slowed down, and yawned.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "900%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She said, at last, a nap, and fell asleep.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I did it!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Too late, I saw my mistake.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I'd left a hundred loose plugs all over the road.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "The other ends were still plugged in to the neighbours.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "The jogger was frozen right next to them.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One plug touched his shoe.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "The jogger woke up.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then he grabbed them all.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "A hundred cables to him.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "He waved, and ran past his own house.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "Then past the town. Then past it again.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "EMPTY",
+     "color": "red"
+    },
+    {
+     "text": "EMPTY",
+     "color": "red"
+    },
+    {
+     "text": "EMPTY",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He's taking all our power, and everybody's running out.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "Granny woke up and said, who took my charge?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Now the jogger won't stop!",
+  "a": "Chase the jogger",
+  "b": "Trick him home"
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "title": "In this town, every snack you ate floats over your head",
+ "follows": "Snacks you ate today",
+ "logic": "Because a snack count floats over every head and the lowest gets the last cake at dinner, I pretend not to eat. But Granny's cookies are too good, so I sneak them into the car, and Chad takes the blame for them so I get the cake, but he only loves cake.",
+ "setups": [
+  {
+   "what": "fewest snacks gets the last cake",
+   "shown": 2,
+   "matters": 22
+  },
+  {
+   "what": "Granny's cookies are impossible to refuse",
+   "shown": 5,
+   "matters": 10
+  },
+  {
+   "what": "Chad loves cake more than anything",
+   "shown": 3,
+   "matters": 24
+  }
+ ],
+ "caption": "I ate zero cookies. My sign says forty 🍪 You pick what I do.",
+ "refrain": "Just one more.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, every snack you ate floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Whoever eats the fewest snacks gets the last cake.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "FEWEST = CAKE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad loves cake more than anything.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I also love cake.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "And nobody can say no to Granny's cookies.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So my plan was, eat nothing.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "It was working.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "SNACKS 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, Granny said, one cookie?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Just one. It was so good.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 1",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Granny said, one more?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Just one more. Then another. I couldn't stop.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 3",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I took a cookie to my car, so nobody would see.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But the sign still counted it.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Chad saw the crumbs. He saw my number.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Four for me. Zero for him.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    },
+    {
+     "text": "SNACKS 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "It was almost dinner.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "I said, the cake is yours.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then Chad took a cookie.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He ate it, very slowly, looking at me.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then another, and another, until he had five.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD: 5",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Now his number was higher than mine.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I got the last cake.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "CAKE TIME",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad just watched me.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, why? That cake was the only thing you love.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, I like you more than cake.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Chad gave up his cake for me!",
+  "a": "Give him half",
+  "b": "Bake him a new one"
+ },
+ "rule": "Snacks you ate today"
+}

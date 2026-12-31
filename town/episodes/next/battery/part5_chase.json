@@ -1,0 +1,266 @@
+{
+ "title": "In this town, the whole town chased one jogger",
+ "follows": "Chase the jogger",
+ "logic": "Because the jogger has the town's charge and will not stop, we chase him. But running uses up our battery, so we all freeze, and only the pigeon on his head is still moving, so the jogger gives the cable to the pigeon, who steals it.",
+ "setups": [
+  {
+   "what": "running uses up your battery",
+   "shown": 2,
+   "matters": 16
+  },
+  {
+   "what": "the pigeon lives on the jogger's head",
+   "shown": 4,
+   "matters": 22
+  },
+  {
+   "what": "the pigeon steals things",
+   "shown": 5,
+   "matters": 23
+  }
+ ],
+ "caption": "We chased him. The pigeon won 🐦 You pick how we get it back.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "At five, you freeze. And running uses it fast.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "RUN = DRAIN",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "The jogger took everybody's power, and won't stop running.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon sits on the jogger's head.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "60%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon's my friend. He also steals things.",
+   "shot": "roof",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    },
+    {
+     "text": "60%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, the whole town had had enough.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "You picked, chase the jogger, and get our power back.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Chad went first, because he's fast.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "30%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "I went second, because I'm scared.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The whole town came with us.",
+   "shot": "chase",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "He did laps round the church and the shop.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "SHOP",
+     "color": "white"
+    },
+    {
+     "text": "HIM",
+     "color": "green"
+    },
+    {
+     "text": "US",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "We got closer.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "Chad reached for the cable.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "And froze.",
+   "shot": "flamingo",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "The baker froze. The mailman froze.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    },
+    {
+     "text": "5%",
+     "color": "red"
+    },
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Soon they'd all frozen in a line.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Everyone but me. I was very slow.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I walked for an hour, to reach him.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "At last, the jogger stopped to tie his shoe.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "I grabbed for the cable.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My fingers nearly had it.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "But the pigeon on the jogger's head grabbed it first.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "90%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And he flew off. He stole the cable!",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "400%",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "He landed on the town clock.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "His number went up, and up.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He looked down at us, and said, coo.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The pigeon has all the power!",
+  "a": "Steal the cable back",
+  "b": "Bribe the pigeon"
+ }
+}

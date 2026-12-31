@@ -1,0 +1,281 @@
+{
+ "title": "In this town, I baked a cake and licked the whole spoon",
+ "follows": "Bake him a new one",
+ "logic": "Because Chad ate fifty cookies to get me the last cake, I bake him a new one. But every lick counts as a snack, so by the time it is done my number has caught up with his, and tomorrow's cake is a tie.",
+ "setups": [
+  {
+   "what": "fewest snacks gets the cake",
+   "shown": 2,
+   "matters": 25
+  },
+  {
+   "what": "every lick counts as a snack",
+   "shown": 3,
+   "matters": 15
+  },
+  {
+   "what": "Granny always says one more",
+   "shown": 5,
+   "matters": 13
+  }
+ ],
+ "caption": "Chefs have to taste it. All of it 🥄 You pick how we settle it.",
+ "refrain": "Just one more.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, every snack you ate floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Whoever eats the fewest snacks gets the last cake.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "FEWEST = CAKE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Every lick counts. Even a tiny one.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "+1 EACH",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad ate five cookies, so I could have the cake.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And Granny always says, one more.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, bake him a new one.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I've never baked anything in my life.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "First, flour. It went everywhere.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I cracked eggs. I dropped eggs.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then one day, meaning that afternoon, I tasted it.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Too salty. I tasted it again.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 6",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I tasted it once more, to be sure.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Then Granny came in, with a spoon.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One more taste, she said.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My number went up again.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "SNACKS 7",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then I baked it. It smelled amazing.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 6",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "I put a candle on top.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "SNACKS 7",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad came, and said, for me?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I nodded, and licked the big spoon.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 7",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "That was one more snack. Eight.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then he ate his cake. Three big slices.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "That's three more snacks for him.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD: 8",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "We looked at his sign. Then at mine.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    },
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Eight. And eight.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "8 = 8",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Tomorrow there's one more cake, and no winner.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad said, I'm not being nice twice.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "A tie for the cake! Now what?",
+  "a": "Race for it",
+  "b": "Ask Granny to judge"
+ }
+}

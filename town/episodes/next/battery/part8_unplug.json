@@ -1,0 +1,255 @@
+{
+ "title": "In this town, the pigeon got too big to unplug",
+ "follows": "Unplug the pigeon",
+ "logic": "Because the pigeon is drinking the power and growing, I try to pull out his cable. But his beak is too strong, so the whole town pulls, and the cable snaps back and gives him everything at once, so he grows bigger than the houses.",
+ "setups": [
+  {
+   "what": "the pigeon is growing as he drinks",
+   "shown": 3,
+   "matters": 19
+  },
+  {
+   "what": "elastic cables snap back",
+   "shown": 4,
+   "matters": 16
+  },
+  {
+   "what": "Granny always has a spare idea",
+   "shown": 5,
+   "matters": 21
+  }
+ ],
+ "caption": "We pulled. He grew. Science is mean 🐦 You pick what floats tomorrow.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At five, you freeze.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "5% = FREEZE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "A pigeon has his beak on our cable, and he's getting bigger.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "20,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "These cables are stretchy. They snap back.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "Don't worry. Granny has a plan.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "80%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, somebody had to stop him.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, unplug the pigeon.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I grabbed the cable with both hands, and pulled.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "His beak was too strong. It didn't move at all.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "So Chad grabbed me, and pulled too.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then Granny grabbed Chad, and pulled.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    },
+    {
+     "text": "80%",
+     "color": "green"
+    },
+    {
+     "text": "40%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "And the whole town grabbed Granny.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "We all pulled.",
+   "shot": "chase",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "The cable got longer, and longer.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "Then we heard a very loud twang.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It snapped back.",
+   "shot": "cable",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Every bit of power went into the pigeon.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "99,999%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He got bigger than the car.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "99,999%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then bigger than the houses.",
+   "shot": "giant",
+   "tags": [
+    {
+     "text": "99,999%",
+     "color": "green"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "say": "I said, Granny, your plan!",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny's plan was to run.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "BYE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So we ran.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The pigeon followed us, very happy.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "Chad said, does he think we have snacks?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "40%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "I was holding a banana peel.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "9%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Oh no. Peels are his favourite snack.",
+   "shot": "heroface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What floats tomorrow?",
+  "a": "Snacks you ate today",
+  "b": "Your secret talent"
+ },
+ "last": true
+}

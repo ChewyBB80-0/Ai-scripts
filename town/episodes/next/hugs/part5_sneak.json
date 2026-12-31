@@ -1,0 +1,286 @@
+{
+ "title": "In this town, we tried to sneak a hug on a ninety year old",
+ "follows": "Sneak up on Granny",
+ "logic": "Because Chad still owes Granny one hug and she keeps saying no, we sneak up on her. But she is faster than us, so I fall, and she stops to help, so Chad finally hugs her. Then he likes it so much that he hugs everyone for no reason, and now they all owe him.",
+ "setups": [
+  {
+   "what": "Chad owes Granny one hug",
+   "shown": 3,
+   "matters": 16
+  },
+  {
+   "what": "Granny always stops if you are hurt",
+   "shown": 4,
+   "matters": 14
+  },
+  {
+   "what": "owing at night locks your door",
+   "shown": 2,
+   "matters": 25
+  }
+ ],
+ "caption": "She is ninety and we never stood a chance 👵 You pick what I do.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door locks.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad owes one more, to Granny. She won't take it.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But she's soft. If you're hurt, she runs to help.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You picked, sneak up on Granny.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "We tiptoed up behind her.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "Then one day, she saw us.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "She ran.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "BYE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "We chased her down the main street.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "Past the school. Past the shop.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "SCHOOL",
+     "color": "white"
+    },
+    {
+     "text": "SHOP",
+     "color": "white"
+    },
+    {
+     "text": "SHE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She hopped over a puddle. She is ninety.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "GRANNY WINS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then I tripped, for real.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "I yelled, ow, my knee.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "OW",
+     "color": "red"
+    },
+    {
+     "text": "OH NO",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And she stopped. She came all the way back.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad ran up, and hugged her.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "His number hit zero.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She sighed, and said, all right then.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Chad stayed there a while.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then he said, that was nice.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So he hugged me. For no reason.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "OWES 1",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "And if you get a hug for nothing, you owe one back.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "NOW YOU OWE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Then the baker. Then the mailman. Then everyone.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "He couldn't stop. Now they all owed him.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWED 200",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The night bell rang.",
+   "shot": "bell",
+   "tags": []
+  },
+  {
+   "say": "All over town, doors wouldn't open.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    },
+    {
+     "text": "LOCKED",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine too.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Now the whole town owes Chad!",
+  "a": "Hide from Chad",
+  "b": "Hug Chad right back"
+ }
+}

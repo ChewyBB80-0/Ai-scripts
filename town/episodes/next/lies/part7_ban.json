@@ -1,0 +1,250 @@
+{
+ "title": "In this town, we banned thank you and it got worse",
+ "follows": "Ban saying thank you",
+ "logic": "Because everybody says thank you all night, I get the two mayors to ban it, so the town sleeps. But people start saying nice things instead, and in this town a nice word makes your head grow, so by lunch my head does not fit through my door.",
+ "setups": [
+  {
+   "what": "nobody has slept",
+   "shown": 5,
+   "matters": 9
+  },
+  {
+   "what": "a nice word makes your head grow",
+   "shown": 2,
+   "matters": 22
+  },
+  {
+   "what": "normally nobody is that nice",
+   "shown": 3,
+   "matters": 10
+  }
+ ],
+ "caption": "We banned one nice thing. They found a bigger one 🎈 You pick what I do.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Also, when somebody's nice to you, your head grows a little.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Normally, nobody's that nice.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Chad and Granny said thank you all night.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The whole town copied, and nobody has slept in three days.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "SO TIRED",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad and Granny are our mayors, so only they can stop it.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "You picked, ban saying thank you.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "NO THANK YOU",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Both mayors signed it.",
+   "shot": "cityhall",
+   "tags": [
+    {
+     "text": "QUIET PLEASE",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "That night, I slept like a rock.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Then one day, Chad needed a new way to be nice.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He said, great haircut.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My head grew.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "Granny said, you have lovely ears.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It grew again.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Thank you was banned, so I said something nice back.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "NICE",
+     "color": "green"
+    },
+    {
+     "text": "HAT",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad's head grew.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said something nicer.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said something even nicer.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "SO SMART",
+     "color": "green"
+    },
+    {
+     "text": "SO COOL",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The town heard, and joined in.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "NICE DAY",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Great shoes! Great nose! Great elbow!",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "The pigeon said, great coo.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "NICE BEAK",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "By lunch, my head was stuck in my door.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I can't get out.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "And they keep telling me how brave I am.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "My head keeps growing!",
+  "a": "Say nothing all day",
+  "b": "Tell everyone the truth"
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "title": "In this town, I tried to out thank my best friend",
+ "follows": "Thank them back harder",
+ "logic": "Because everybody says thank you all night, I thank them back so hard that they give up, so the town sleeps. But Chad wants to win, so he says nicer things, and in this town a nice word makes your head grow, so by lunch my head does not fit through my door.",
+ "setups": [
+  {
+   "what": "nobody has slept",
+   "shown": 5,
+   "matters": 15
+  },
+  {
+   "what": "a nice word makes your head grow",
+   "shown": 2,
+   "matters": 24
+  },
+  {
+   "what": "Chad hates losing",
+   "shown": 6,
+   "matters": 16
+  }
+ ],
+ "caption": "I won a politeness fight. Nobody wins those 🎈 You pick what I do.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Also, when somebody's nice to you, your head grows a little.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Normally, nobody's that nice.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But Chad and Granny said thank you all night.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The whole town copied, and nobody has slept in three days.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "SO TIRED",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Luckily, Chad hates losing. If I win, he'll stop, and we can sleep.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then one night, I had enough. You picked, thank them back harder.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I thanked Chad for the thank you.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I thanked his shoes. I thanked his mailbox.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I thanked his knees. Both of them.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He tried to keep up, and ran out of things.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I was just getting started.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I thanked him for six hours, without stopping.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "900 THANKS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "His head got so big, he fell over. Granny said, you win.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So that night, I slept like a rock.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Then one day, Chad came back to win.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "No thank you this time. He said, great haircut.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "My head grew.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I SLEPT FINE",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "I had to win, so I said, great eyebrows.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "SO SMART",
+     "color": "green"
+    },
+    {
+     "text": "SO COOL",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "His head grew.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The town heard, and joined in.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "NICE DAY",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Great shoes! Great nose! Great elbow!",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Everybody's head got bigger. Mine got the biggest.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "By lunch, my head was stuck in my door.",
+   "shot": "door",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I can't get out.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "HELP",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And they keep telling me how brave I am.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "My head keeps growing!",
+  "a": "Say nothing all day",
+  "b": "Tell everyone the truth"
+ }
+}

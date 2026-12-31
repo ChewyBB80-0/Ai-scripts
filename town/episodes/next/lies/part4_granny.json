@@ -1,0 +1,253 @@
+{
+ "title": "In this town, one vote cost me a whole night's sleep",
+ "follows": "Vote for Granny",
+ "logic": "Because Chad and Granny both want to be mayor and a tie keeps the pigeon, my one vote matters. But Chad thanks me for it early every morning, so I can't sleep, but I still vote for Granny. So it is a tie, the pigeon stays, and he flies off with the hat.",
+ "setups": [
+  {
+   "what": "a tie keeps the pigeon",
+   "shown": 5,
+   "matters": 23
+  },
+  {
+   "what": "Chad thinks I will vote for him",
+   "shown": 8,
+   "matters": 20
+  },
+  {
+   "what": "the pigeon is mayor with a hat",
+   "shown": 4,
+   "matters": 25
+  }
+ ],
+ "caption": "Chad thanked me before I even voted. Big mistake 😴 You pick who gets the hat.",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine says, I love kale. So you know, I hate kale.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad and Granny both want to be mayor.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The mayor right now is a pigeon in a tall hat.",
+   "shot": "birdmayor",
+   "tags": [
+    {
+     "text": "I PAID FOR IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Most votes wins. But a tie, and the pigeon stays.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "TIE = PIGEON",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad promises everybody a thank you, every morning.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny promises no more morning thank yous.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And Chad thinks he has my vote.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So he started thanking me early.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then one day, he thanked me at four in the morning.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Through my window. With a song.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ],
+   "shake": true,
+   "sfx": "boom"
+  },
+  {
+   "say": "Granny said, vote for me, and you can sleep.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, vote for Granny.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I walked to the town hall, half asleep.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "Chad walked next to me, saying thank you.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I couldn't look at him.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "Inside, I voted for Granny. Very quietly.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Without me, Chad would have won by one.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD +1",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "My vote made it a tie.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Chad asked, did you vote for Granny?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, I need to sleep, Chad.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, then thank you for trying.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "A tie means the pigeon stays mayor.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "I PAID FOR IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He looked at Chad. He looked at Granny.",
+   "shot": "birdmayor",
+   "tags": [
+    {
+     "text": "I PAID FOR IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then he took off the hat, and flew off with it.",
+   "shot": "mayorhat",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Now we have a tie, and no hat.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Who gets the hat?",
+  "a": "Make them share it",
+  "b": "Chase the pigeon"
+ }
+}

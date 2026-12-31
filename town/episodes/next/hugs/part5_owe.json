@@ -1,0 +1,260 @@
+{
+ "title": "In this town, the trick to get Granny was soup",
+ "follows": "Make Granny owe him",
+ "logic": "Because Granny will not take the hug Chad owes, Chad does something nice so she owes him one too. So one hug pays both. Then he likes it so much that he hugs everyone for no reason, and now they all owe him.",
+ "setups": [
+  {
+   "what": "a locked door at night means you owe",
+   "shown": 2,
+   "matters": 25
+  },
+  {
+   "what": "soup means you owe a hug",
+   "shown": 3,
+   "matters": 15
+  },
+  {
+   "what": "owing at night locks your door",
+   "shown": 2,
+   "matters": 25
+  }
+ ],
+ "caption": "Chad cooked. Granny had no choice 🥣 You pick what I do.",
+ "refrain": "I don't do hugs.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the hugs you owe float over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Owe one at night, and your door locks.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Here, if somebody makes you soup, you owe them a hug.",
+   "shot": "soup",
+   "tags": [
+    {
+     "text": "SOUP",
+     "color": "green"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad still owes one hug, to Granny. She won't take it.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, make Granny owe him.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Then one day, Chad put on an apron.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He had never made anything.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He burned the water.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I didn't know you could.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "He tried again. Fifty times.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "POT 50",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The last one was almost soup.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "We took it to her door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "Granny tasted it.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SOUP",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "She knew what it meant.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "HMM",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Her sign went up. She owed him one.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "Now they both owed a hug.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So they hugged, and both were paid.",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "She said, clever boy.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, that was nice.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So he hugged me. For no reason.",
+   "shot": "hug",
+   "tags": [
+    {
+     "text": "OWES 1",
+     "color": "red"
+    },
+    {
+     "text": "0 HUGS",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "And if you get a hug for nothing, you owe one back.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "NOW YOU OWE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Then the baker. Then the mailman. Then everyone.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "He couldn't stop. Now they all owed him.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OWED 200",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The night bell rang.",
+   "shot": "bell",
+   "tags": []
+  },
+  {
+   "say": "All over town, doors wouldn't open.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Mine too.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "1 HUG",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Now the whole town owes Chad!",
+  "a": "Hide from Chad",
+  "b": "Hug Chad right back"
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "title": "In this town, I raced a ninety year old and lost badly",
+ "follows": "Race Granny",
+ "logic": "Because Granny has four thousand percent and will not sit, I race her so she burns it off. But I only have six percent, so I freeze, and the jogger wakes and chases her holding her cable, so he soaks up all her charge and cannot stop running.",
+ "setups": [
+  {
+   "what": "the jogger is frozen every morning",
+   "shown": 3,
+   "matters": 21
+  },
+  {
+   "what": "Granny drags her cable behind her",
+   "shown": 6,
+   "matters": 20
+  },
+  {
+   "what": "I only have six percent",
+   "shown": 7,
+   "matters": 13
+  }
+ ],
+ "caption": "She lapped me nine times. I moved one metre 👟 You pick how we stop him.",
+ "refrain": "I never plug in.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At five, you freeze.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "5% = FREEZE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "This jogger's frozen here every single morning.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny hit four thousand percent, and won't sit down.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "A hundred neighbours charged her, through a long cable.",
+   "shot": "cable",
+   "tags": []
+  },
+  {
+   "say": "She still drags it behind her, and someone has to stop her.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And I've only got six percent.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then one day, somebody had to stop her.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, race Granny.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "If she runs it all off, she'll sit.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad yelled, ready, set, go!",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "90%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I took one step.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "And froze on the first one.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Granny ran nine laps around me.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "1",
+     "color": "white"
+    },
+    {
+     "text": "5",
+     "color": "white"
+    },
+    {
+     "text": "9",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "The race went on into the night.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad plugged me in. I woke up.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I yelled, Granny, stop!",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "20%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "She said, I never stop.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then her cable touched the frozen jogger's shoe.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "The jogger grabbed her cable, and all her power ran into him.",
+   "shot": "cable",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The jogger woke up.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "900%",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Granny slowed down, and yawned.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She sat down, right in the road.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "100%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The jogger had four thousand percent.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He waved, and ran past his own house.",
+   "shot": "jogger",
+   "tags": [
+    {
+     "text": "4,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then past the town. Then past it again.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "He can't stop.",
+   "shot": "behind",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Now the jogger won't stop!",
+  "a": "Chase the jogger",
+  "b": "Trick him home"
+ }
+}
