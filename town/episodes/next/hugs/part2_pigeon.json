@@ -1,0 +1,270 @@
+{
+ "title": "In this town, we followed a hungry pigeon home",
+ "follows": "Follow the pigeon",
+ "logic": "Because Chad's shortcut got us lost and Granny is asleep, we follow the pigeon, who always finds food. But he visits every snack in the woods first, so it takes hours, until he smells the chips in my car and leads us home. But we missed dinner, so the whole town went out to find us with Chad's map, so now they are all lost.",
+ "setups": [
+  {
+   "what": "Chad gave everybody a map of his shortcut",
+   "shown": 3,
+   "matters": 25
+  },
+  {
+   "what": "the pigeon always finds food",
+   "shown": 6,
+   "matters": 16
+  },
+  {
+   "what": "there are chips in my car",
+   "shown": 7,
+   "matters": 16
+  }
+ ],
+ "caption": "He stopped for snacks. Eleven times 🐦 You pick how we get the town back.",
+ "refrain": "I know a shortcut.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, how lost you are floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad took me and Granny into the woods. He said, I know a shortcut.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He was so proud, he gave the whole town a map of it.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "It was not a shortcut. Now it's dark, and we're lost.",
+   "shot": "forest",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Only Granny knows the way. But she fell asleep, standing up.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But my friend the pigeon came too, and he always finds food.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And I left a big bag of chips in my car, at home.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, follow the pigeon.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I picked up Granny, and off we went.",
+   "shot": "carry",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    },
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then the pigeon stopped. He'd found a berry.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "We walked. He stopped again. A crumb.",
+   "shot": "forestback",
+   "tags": []
+  },
+  {
+   "say": "Then half a sandwich.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, he's just having dinner!",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    },
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And we were missing ours, back home.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "It went on for hours.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Then he stopped, and sniffed. He smelled my chips!",
+   "shot": "whisper",
+   "tags": [
+    {
+     "text": "LOST 90%",
+     "color": "red"
+    },
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "He went straight home.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "LOST 50%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Straight to my car!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny woke up. She said, that was the long way.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "We were home! But it was very quiet.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "No baker. No mailman. Nobody.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "There was a note on my door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "It said, you missed dinner, so we went to find you.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "GONE LOOKING",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "All two hundred of them. Into the dark woods.",
+   "shot": "forestback",
+   "tags": []
+  },
+  {
+   "say": "And they used Chad's map.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Now we're the only ones who aren't lost.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    },
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    },
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The whole town is lost! Now what?",
+  "a": "Ring the giant bell",
+  "b": "Send Chad back in"
+ }
+}

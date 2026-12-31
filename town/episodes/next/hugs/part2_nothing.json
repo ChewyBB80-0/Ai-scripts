@@ -1,0 +1,253 @@
+{
+ "title": "In this town, nobody planned the party and it worked",
+ "follows": "Do a nothing surprise",
+ "logic": "Because Granny reads everybody's thoughts, any plan gets seen, so we plan nothing at all. But she walks around and sees no party in anybody's head, so she thinks we forgot and gets sad. So at dinner I can't stand it and run out with the cake, and everybody else does the same, so it is a real surprise, because nobody had thought of it. But my birthday is tomorrow, and now she is hiding something.",
+ "setups": [
+  {
+   "what": "my birthday is tomorrow",
+   "shown": 2,
+   "matters": 22
+  },
+  {
+   "what": "thinking about beans hides a plan",
+   "shown": 4,
+   "matters": 24
+  },
+  {
+   "what": "there is a cake in my car that I forgot about",
+   "shown": 5,
+   "matters": 16
+  }
+ ],
+ "caption": "The plan was no plan 🎂 Now Granny's thinking about beans. You pick.",
+ "refrain": "Beans.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, what you're thinking floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I WANT TOAST",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Today is Granny's birthday. Mine's tomorrow.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "MY BIRTHDAY",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She wants a surprise party. But she reads everybody's thoughts.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I SEE YOU",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "This morning, we all thought about beans, to hide the plan.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She noticed right away. So I left the cake in my car.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "You picked, do a nothing surprise.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "That means no plan. If nobody plans it, nobody can think it.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "PLAN: NOTHING",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "So we all just had a normal day.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "TOAST",
+     "color": "red"
+    },
+    {
+     "text": "HMM",
+     "color": "gold"
+    },
+    {
+     "text": "MY HAIR",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then Granny came round, to read us.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "HELLO DEAR",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "The baker was thinking about bread.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "BREAD",
+     "color": "gold"
+    },
+    {
+     "text": "SOCKS",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Chad was thinking about his hair.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "MY HAIR",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Nobody was thinking about her birthday.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "BIRTHDAY: 0",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She sat down to dinner, all alone.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Her sign said, they forgot.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "THEY FORGOT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I couldn't take it.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "OH NO",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I didn't think. I just ran, and grabbed the cake.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "GO GO GO",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "And Chad came running, with balloons.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "And so did everybody else!",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Nobody told them to. They just couldn't take it either.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Surprise!",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "SURPRISE!",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "She never saw it coming, because we didn't either.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "IT WORKED",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She hugged us all. Then she remembered my birthday.",
+   "shot": "hugall",
+   "tags": [
+    {
+     "text": "SHE'S HAPPY",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She looked at me, and smiled.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "And over her head, it said, beans.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "Granny's hiding something! Now what?",
+  "a": "Read everybody's mind",
+  "b": "Hide under my bed"
+ }
+}

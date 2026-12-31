@@ -1,0 +1,249 @@
+{
+ "title": "In this town, we planned a party in one very short nap",
+ "follows": "Plan it while asleep",
+ "logic": "Because Granny can read everybody's thoughts, nobody can plan her surprise party. So I try to plan it while I'm asleep, but I only dream about cheese. But then Granny takes her nap, and with her eyes shut she can't read anything, so we plan and build it all while she's asleep, and she is truly surprised. But my birthday is tomorrow, and now she is hiding something.",
+ "setups": [
+  {
+   "what": "my birthday is tomorrow",
+   "shown": 2,
+   "matters": 22
+  },
+  {
+   "what": "thinking about beans hides a plan",
+   "shown": 5,
+   "matters": 24
+  },
+  {
+   "what": "Granny takes a nap every day at four",
+   "shown": 4,
+   "matters": 12
+  }
+ ],
+ "caption": "She's thinking about beans. I'm scared 🫘 You pick what I do.",
+ "refrain": "Beans.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, what you're thinking floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I WANT TOAST",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Today is Granny's birthday. Mine's tomorrow.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "MY BIRTHDAY",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She wants a surprise party. But she reads everybody's thoughts.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I SEE YOU",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny does everything on time. She naps at four.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "This morning, we all thought about beans, to hide the plan.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She noticed. Nobody likes beans that much.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SUSPICIOUS",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "You picked, plan it while asleep.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I took a nap in my car, to plan it in a dream.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "ZZZ",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "But then I only dreamed about cheese.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHEESE",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "I woke up with no plan.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "NO PLAN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, well, that didn't work.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "OH WELL",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then I heard snoring. It was four o'clock.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "ZZZ",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Granny's eyes were shut.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "She can't read our thoughts, if she's the one asleep!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "GOT IT!",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "We had ten minutes.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "10 MINUTES",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So we all thought very loudly.",
+   "shot": "wide",
+   "tags": [
+    {
+     "text": "CAKE!",
+     "color": "green"
+    },
+    {
+     "text": "BALLOONS!",
+     "color": "green"
+    },
+    {
+     "text": "MUSIC!",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad hung balloons. The baker brought the cake.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Then she opened one eye.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "HUH?",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Surprise!",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "SURPRISE!",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "For the first time in ninety years, she didn't see it coming.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "She hugged me for a very long time.",
+   "shot": "hugall",
+   "tags": [
+    {
+     "text": "SHE'S HAPPY",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then she remembered. Tomorrow is my birthday.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "She looked at me, and smiled.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "And over her head, it said, beans.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "Granny's hiding something! Now what?",
+  "a": "Read everybody's mind",
+  "b": "Hide under my bed"
+ }
+}

@@ -1,0 +1,249 @@
+{
+ "title": "In this town, we got home and everybody else was gone",
+ "follows": "Wake up Granny",
+ "logic": "Because Chad's shortcut got us lost in the woods and only Granny knows the way, I wake her with the one thing she can't sleep through, somebody cooking her soup wrong. So she runs home and we follow. But we missed dinner, so the whole town went out to find us, and they used Chad's map, so now they are all lost.",
+ "setups": [
+  {
+   "what": "Chad left a map of his shortcut at home",
+   "shown": 4,
+   "matters": 24
+  },
+  {
+   "what": "everybody expects us home for dinner",
+   "shown": 5,
+   "matters": 22
+  },
+  {
+   "what": "Granny cares about her soup more than sleep",
+   "shown": 7,
+   "matters": 13
+  }
+ ],
+ "caption": "We're home. Nobody else is 🌲 You pick how we get them back.",
+ "refrain": "I know a shortcut.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, how lost you are floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "A hundred percent is as lost as you can get.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "100% = BAD",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad took us into the woods. He said, I know a shortcut.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He even left a map of it at home.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "We said we'd be home for dinner.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "But now it's dark, and we're very lost.",
+   "shot": "forest",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Only Granny knows the way. She also loves her soup.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And she's fast asleep, standing up.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You picked, wake up Granny.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "I said, Granny? Nothing.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad sang her a song. She slept even better.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then I had an idea.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I whispered, somebody's making your soup wrong.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "She opened one eye. She said, who?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "And she was gone.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "We just ran after her.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "LOST 60%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Past the big tree. Past the other big tree.",
+   "shot": "forestback",
+   "tags": []
+  },
+  {
+   "say": "And there was our town!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But it was very quiet.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "No baker. No mailman. Nobody.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "There was a note on my door.",
+   "shot": "door",
+   "tags": []
+  },
+  {
+   "say": "It said, you missed dinner, so we went to find you.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "GONE LOOKING",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "All two hundred of them. Into the dark woods.",
+   "shot": "forestback",
+   "tags": []
+  },
+  {
+   "say": "And they used Chad's map.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Now we're the only ones who aren't lost.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    },
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    },
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The whole town is lost! Now what?",
+  "a": "Ring the giant bell",
+  "b": "Send Chad back in"
+ }
+}
