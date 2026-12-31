@@ -1,0 +1,264 @@
+{
+ "title": "In this town, we have two mayors and one hat",
+ "follows": "Make them share it",
+ "logic": "Because Chad and Granny tied, I make them share the hat, and whoever wears it makes the laws. But Chad loves mornings and Granny loves naps, so he makes everybody get up at six and she bans getting up before noon. So nobody knows what to do, so they both grab the hat, it rips, and they stop talking.",
+ "setups": [
+  {
+   "what": "whoever wears the one hat makes the laws",
+   "shown": 4,
+   "matters": 20
+  },
+  {
+   "what": "Chad loves mornings",
+   "shown": 5,
+   "matters": 11
+  },
+  {
+   "what": "Granny loves naps",
+   "shown": 6,
+   "matters": 13
+  }
+ ],
+ "caption": "Getting up is the law. It's also illegal ⏰ You pick how I fix it.",
+ "refrain": "It'll be fine.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "IT'LL BE FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine says, it'll be fine. So, it won't.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad and Granny tied to be mayor.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "IT'LL BE FINE",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But there's only one hat, and whoever wears it makes the laws.",
+   "shot": "mayorhat",
+   "tags": []
+  },
+  {
+   "say": "Chad loves mornings.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny loves naps.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, make them share it.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So Chad got the hat before lunch, and Granny got it after.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "TAKE TURNS",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Everybody cheered.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "TWO MAYORS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one morning, Chad made a law.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Everybody has to get up at six.",
+   "shot": "bell",
+   "tags": []
+  },
+  {
+   "say": "So after lunch, Granny made a law too.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Nobody can get up before noon.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "NOT BEFORE 12",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "So now, getting up was the law. And it was also against the law.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "The next morning, half the town got up. The other half didn't.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "UP",
+     "color": "green"
+    },
+    {
+     "text": "ZZZ",
+     "color": "red"
+    },
+    {
+     "text": "UP",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I didn't know what to do. So I just stood there.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "IT'LL BE FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad said, her law is lazy.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, his law is loud.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, please, just share.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "IT'LL BE FINE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But they both wanted the whole hat.",
+   "shot": "mayorhat",
+   "tags": []
+  },
+  {
+   "say": "So they both pulled it.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "IT'LL BE FINE",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The hat went rip.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "IT'LL BE FINE",
+     "color": "red"
+    }
+   ],
+   "shake": true,
+   "sfx": "boom"
+  },
+  {
+   "say": "Now Chad has the top, and Granny has the bottom.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "HALF EACH",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And they're not talking. To each other, or to me. Sharing was my idea.",
+   "shot": "heroface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "They're not talking. Now what?",
+  "a": "Fib to both of them",
+  "b": "Make them more soup"
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "title": "In this town, what you're thinking floats over your head",
+ "follows": "What you're thinking",
+ "logic": "Because everybody's thoughts float over their heads, Granny has never had a surprise party. So the whole town thinks only about beans to hide it. But I think about cake, so she reads it and understands why two hundred people were all thinking about beans, so now we need a better plan by dinner.",
+ "setups": [
+  {
+   "what": "Granny has never had a surprise party",
+   "shown": 4,
+   "matters": 23
+  },
+  {
+   "what": "everybody thinks about beans to hide it",
+   "shown": 6,
+   "matters": 20
+  },
+  {
+   "what": "Granny reads everybody's sign",
+   "shown": 4,
+   "matters": 17
+  }
+ ],
+ "caption": "Try not to think about cake. Go on 🎂 You pick the new plan.",
+ "refrain": "Think about beans.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, what you're thinking floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I WANT TOAST",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So nobody can keep a secret.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "TOAST",
+     "color": "red"
+    },
+    {
+     "text": "NAP",
+     "color": "green"
+    },
+    {
+     "text": "MY HAIR",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Today is Granny's birthday.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "MY BIRTHDAY",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She's never had a surprise party, because she reads everybody's thoughts.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I SEE YOU",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But Chad had a plan.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He said, just think about beans.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "If your head's full of beans, nobody can see the party.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "BEANS ONLY",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "So I hid the cake, and thought, beans.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The whole town thought, beans.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Even the pigeon thought, beans.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "It was working!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "BEANS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then Granny came outside.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "HELLO DEAR",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Chad whispered, don't think about cake.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So I thought about cake.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "CAKE",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "A huge cake. With ninety candles.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "90 CANDLES",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "I thought, beans! Beans! Beans!",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "BEANS!!!",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Too late. Granny read it.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "She said, aha! So that's what the beans are for.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "AHA!",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I said, wait, you noticed the beans?",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "UH OH",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said, two hundred people, all thinking about beans?",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Nobody likes beans that much.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SUSPICIOUS",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad said, okay, it was a bad plan.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "But she still wants a surprise. A real one, by dinner.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "So how do you surprise somebody who can read your mind?",
+   "shot": "duo",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Granny saw the whole plan. Now what?",
+  "a": "Plan it while asleep",
+  "b": "Do a nothing surprise"
+ },
+ "rule": "What you're thinking"
+}

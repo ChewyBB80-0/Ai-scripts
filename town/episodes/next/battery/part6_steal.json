@@ -1,0 +1,284 @@
+{
+ "title": "In this town, my quiet shoes were not quiet",
+ "follows": "Steal the cable back",
+ "logic": "Because the pigeon stole the town's power cable and the town is nearly flat, I sneak up the clock tower in my quiet shoes to take it back. But a shoe squeaks, so the pigeon hears me and keeps it, so the town drops to five percent and freezes. But one of Granny's bananas once gave me four thousand percent, and she has hidden three more.",
+ "setups": [
+  {
+   "what": "one of Granny's bananas gave me four thousand percent",
+   "shown": 5,
+   "matters": 22
+  },
+  {
+   "what": "I wear my quiet shoes",
+   "shown": 9,
+   "matters": 14
+  },
+  {
+   "what": "at five percent you freeze",
+   "shown": 2,
+   "matters": 17
+  }
+ ],
+ "caption": "The shoes were not quiet 🐦 You pick who gets the bananas.",
+ "refrain": "My quiet shoes.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your battery percentage floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At five percent, you freeze.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "5% = FREEZE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And the pigeon stole the cable that charges the whole town.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So we're all on eight percent, and dropping.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    },
+    {
+     "text": "8%",
+     "color": "red"
+    },
+    {
+     "text": "8%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Once, one of Granny's bananas gave me four thousand percent.",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But she said that was the last one.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "8%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, steal the cable back.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "The pigeon keeps it up on the town clock.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "So I put on my quiet shoes.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "I climbed three hundred stairs. The town kept dropping.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "7%",
+     "color": "red"
+    },
+    {
+     "text": "7%",
+     "color": "red"
+    },
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "At the top, the pigeon was looking the other way.",
+   "shot": "roofback",
+   "tags": []
+  },
+  {
+   "say": "Very slowly, I reached out.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I had it! I had the cable!",
+   "shot": "roof",
+   "tags": [
+    {
+     "text": "7%",
+     "color": "red"
+    },
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But then, my quiet shoes went squeak.",
+   "shot": "feet",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The pigeon turned round.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He took it back. He's very strong, for a pigeon.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And down below, the town hit five percent.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    },
+    {
+     "text": "5%",
+     "color": "red"
+    },
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Chad froze on one leg.",
+   "shot": "flamingo",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny froze in the middle of a nap.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "5%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Nobody moved. Except me, with one percent to spare.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I looked in Granny's cupboard.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "And there was another banana!",
+   "shot": "fry",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop",
+   "zoom": "tag"
+  },
+  {
+   "say": "And two more behind it. Granny, you hid them!",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "BANANAS: 3",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "One banana can wake somebody up. But the pigeon wants them too.",
+   "shot": "whisper",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    },
+    {
+     "text": "9,000%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Three bananas. One hungry bird. And a whole town, frozen.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "6%",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Three bananas, one town. Now what?",
+  "a": "Eat all three bananas",
+  "b": "Wake Granny with one"
+ }
+}

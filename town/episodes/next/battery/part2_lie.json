@@ -1,0 +1,238 @@
+{
+ "title": "In this town, I said I could knit and got two hundred orders",
+ "follows": "Say I knitted it",
+ "logic": "Because Chad is embarrassed that the town knows he knits, I say I made the scarf. But my sign is only a question mark, so everybody believes knitting is my secret talent and orders one. But I can't knit, so Chad has to help me make two hundred, and the snow is already starting.",
+ "setups": [
+  {
+   "what": "my sign is a question mark, so nobody knows my talent",
+   "shown": 2,
+   "matters": 10
+  },
+  {
+   "what": "I can't knit",
+   "shown": 4,
+   "matters": 17
+  },
+  {
+   "what": "snow is coming tonight and everybody needs a scarf",
+   "shown": 7,
+   "matters": 23
+  }
+ ],
+ "caption": "I can't knit. I have two hundred orders 🧶 You pick how we do it.",
+ "refrain": "Still a question mark.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your secret talent floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine's a question mark. Nobody knows what I'm good at.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad's is knitting, but he hides it under a tall hat.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "HAT",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "He tried to teach me, but I can't knit at all.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Then the wind blew his hat off, and the whole town saw.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "He was so embarrassed. He wants to look cool.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "And snow is coming tonight, so everybody needs a scarf.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "SNOW",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "You picked, say I knitted it.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I yelled, it wasn't Chad! It was me! I knit!",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Everybody looked up at my question mark.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "They said, oh! So that's what your question mark means!",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "HE KNITS!",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad was saved. I was a hero.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then the baker said, make me one, please.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "BAKING",
+     "color": "green"
+    },
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "The mailman wanted two.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Granny wanted one with stripes.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "By lunch, two hundred people wanted a scarf before the snow.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "ORDERS: 200",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So I tried. I knitted my own sleeve to the table.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Chad found me like that.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "He said, you did all this for me?",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I said, yes. Please help.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    },
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He can make a scarf in ten minutes.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But two hundred, by tonight?",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "200 TO GO",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then the first snowflake landed on my nose.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "And the whole town was waiting for scarves. From me.",
+   "shot": "crowdtop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Two hundred scarves by tonight!",
+  "a": "Teach the town to knit",
+  "b": "Help Chad knit all night"
+ }
+}

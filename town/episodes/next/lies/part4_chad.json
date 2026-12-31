@@ -1,0 +1,253 @@
+{
+ "title": "In this town, my vote came with a bowl of kale",
+ "follows": "Vote for Chad",
+ "logic": "Because Chad and Granny both want to be mayor and a tie keeps the pigeon, every vote matters. But I hate kale and Granny makes me finish her kale soup first, so I am the very last to vote. So my vote for Chad makes it exactly a tie, so the pigeon stays mayor. But he sees that nobody voted for him, so he is hurt and flies off with the hat.",
+ "setups": [
+  {
+   "what": "a tie keeps the pigeon as mayor",
+   "shown": 5,
+   "matters": 21
+  },
+  {
+   "what": "I hate kale",
+   "shown": 2,
+   "matters": 13
+  },
+  {
+   "what": "the pigeon is mayor and wears the hat",
+   "shown": 4,
+   "matters": 23
+  }
+ ],
+ "caption": "Democracy tastes like kale. You pick who gets the hat 🎩",
+ "refrain": "A lie is a lie.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your last lie floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine says, I love kale. So you know, I hate kale.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad and Granny both want to be mayor.",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LET HIM WIN",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The mayor right now is a pigeon in a tall hat.",
+   "shot": "birdmayor",
+   "tags": [
+    {
+     "text": "I PAID FOR IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "If it's a tie, the pigeon stays.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "TIE = PIGEON",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "You picked, vote for Chad.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So on the big day, I told Granny, sorry, I'm voting for Chad.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "She wasn't angry. She smiled.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then she gave me a very big bowl of soup.",
+   "shot": "soup",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    },
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Kale soup.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said, nobody votes on an empty stomach.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I LOVE IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And nobody says no to Granny.",
+   "shot": "feet",
+   "tags": []
+  },
+  {
+   "say": "So I ate the whole bowl.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ],
+   "zoom": "tag"
+  },
+  {
+   "say": "It took me all day.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Then I ran to the town hall.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I was the very last one to vote.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "I voted for Chad!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then they counted. Granny got a hundred votes.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "GRANNY: 100",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad got ninety-nine. Plus mine.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CHAD: 99 + 1",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "A hundred each!",
+   "shot": "chadface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And a tie means the pigeon stays.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "I PAID FOR IT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But then the pigeon saw his own votes. Zero.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "PIGEON: 0",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He was so hurt, he took the hat, and flew away.",
+   "shot": "mayorhat",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "So we need that hat back. And then, who wears it?",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "And I still taste kale.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "I LOVE KALE",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "Who gets the hat?",
+  "a": "Make them share it",
+  "b": "Chase the pigeon"
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "title": "In this town, I shared my cake and nearly lost the next one",
+ "follows": "Give him half",
+ "logic": "Because Chad ate extra cookies so I could win the cake, I give him half. But cake is a snack too, so his number goes to six and mine only to five, so I am still winning tomorrow's cake. But nobody can say no to Granny's cookies, so I eat one, so we are tied at six and nobody has won.",
+ "setups": [
+  {
+   "what": "the fewest snacks wins a cake every day",
+   "shown": 2,
+   "matters": 13
+  },
+  {
+   "what": "nobody can say no to Granny's cookies",
+   "shown": 5,
+   "matters": 19
+  },
+  {
+   "what": "Chad was nice and lost on purpose",
+   "shown": 4,
+   "matters": 24
+  }
+ ],
+ "caption": "Six snacks each and one cake left 🍰 You pick how we settle it.",
+ "refrain": "One more?",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, every snack you ate floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Every day, whoever has the fewest wins a cake.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "FEWEST = CAKE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Today, I won.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But only because Chad ate extra cookies, so I'd get the cake.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Also, nobody can say no to Granny's cookies.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, give him half.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I cut my cake down the middle.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad said, your half looks bigger.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "SNACKS 4",
+     "color": "green"
+    },
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So we swapped. Then he wanted to swap back.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "We ate it all. Best cake ever.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Because cake is a snack too, we both went up by one.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "CAKE = +1",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Five for me. Six for Chad.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "green"
+    },
+    {
+     "text": "SNACKS 6",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I was still winning. Tomorrow's cake was mine too!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But one minute later, Granny came in.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "She had one cookie left. She said, one more?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, Granny, please. If I eat that, it's a tie.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SNACKS 5",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She just held it out.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I was strong, for about three seconds.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Then I ate the cookie.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 6",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad looked at my sign, and started to smile.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Six for me. Six for him.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "6 = 6",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "It's a tie. So who gets tomorrow's cake?",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Granny said, oh dear. Cookie?",
+   "shot": "crowd",
+   "tags": [
+    {
+     "text": "SNACKS 6",
+     "color": "red"
+    },
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    },
+    {
+     "text": "SNACKS 6",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And Chad said, this time, I'm not being nice.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 6",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "A tie for the cake! Now what?",
+  "a": "Race for it",
+  "b": "Ask Granny to judge"
+ }
+}
