@@ -192,7 +192,7 @@ def _hint_txt(topic_hint: str) -> str:
 
 def generate_story_via_claude(topic_hint: str = "", api_key: str | None = None,
                               genres: tuple | list | None = None,
-                              avoid: list | None = None) -> dict:
+                              avoid: list | None = None, rest=()) -> dict:
     """
     Generate a fresh story using the Anthropic API. Requires ANTHROPIC_API_KEY
     (get one at https://console.anthropic.com) set as an env var, or passed in.
@@ -238,7 +238,8 @@ def generate_story_via_claude(topic_hint: str = "", api_key: str | None = None,
     # buckets far faster. A share of runs stays OPEN so new angles can surface.
     import config as _cfg
     _theme_txt = ""
-    _weights = getattr(_cfg, "THEME_WEIGHTS", {}) or {}
+    # A theme that just flopped (flops.py) is left out; its share goes to the open pick.
+    _weights = {k: w for k, w in (getattr(_cfg, "THEME_WEIGHTS", {}) or {}).items() if k not in rest}
     if _weights:
         _roll, _acc = random.random(), 0.0
         for _name, _w in _weights.items():
@@ -259,6 +260,11 @@ def generate_story_via_claude(topic_hint: str = "", api_key: str | None = None,
                                   "Keep it a genuinely fresh scenario -- the theme "
                                   "is the setting, not a template to repeat.\n")
                 break
+
+    if rest:
+        _names = {"family": "relatives", "hoa": "an HOA or neighbours", "wedding": "weddings", "landlord": "landlords"}
+        _theme_txt += ("\nTAKE A BREAK FROM: " + ", ".join(_names.get(t, t) for t in rest) + ". The latest stories about that did badly, "
+                       "so do not centre this one on it.\n")
 
     # Lean-in: parkour-meta stories (the conflict IS about the narrator's gaming
     # life) are the only ones that have broken out on this channel -- see

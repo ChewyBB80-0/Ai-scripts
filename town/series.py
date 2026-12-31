@@ -34,6 +34,7 @@ OTHERS = {"kingdom": (_worlds / "kingdom_throne.json", "Whoever sits on the thro
           "school": (_worlds / "grade_zero.json", "Your grade is your power", "school")}
 LANES |= {name: (first, rule) for name, (first, rule, _) in OTHERS.items()}
 OTHERS_FROM = "2027-01-01"      # their first parts all go out on this day. Before it the videos are made, but not posted
+DROPPED = "dropped"        # a story of another world that flopped: no more parts
 WAITING = "waiting"        # what step() returns when a story has no script to go on with
 # Parts written ahead by the owner and Claude. They are used first; the AI writer is only the backup. Two ways to name one:
 #   <slug>_<winner>.json          follows that one episode
@@ -689,6 +690,31 @@ def _same(a, b):
     return plain(a) == plain(b) != ""
 
 
+def flopped(acc, lane, done):
+    """True when the last two parts of this story did under 60% of what the other stories usually get (day-one views). One weak
+    part is luck. Unlike plan_next it compares with the OTHER stories, so one that was weak from the start is caught too."""
+    here = [h for h in done if h.get("season", 1) == done[-1].get("season", 1)]
+    recent = _views(here[-2:])
+    usual = [v for other in LANES if other != lane for v in _views(load(acc, other)["history"][-4:])]
+    return (len(here) >= 2 and len(recent) == 2 and not done[-1].get("finale") and len(usual) >= 4
+            and statistics.median(usual) >= ENOUGH_VIEWS and statistics.mean(recent) < FLOP * statistics.median(usual))
+
+
+def next_topic(lane, used):
+    """A new story written ahead for this lane that was not used yet, or None. used: the rules and titles that already ran."""
+    for f in sorted((SCRIPTED / (lane or "battery")).glob("*.json")):
+        try:
+            text = f.read_text(encoding="utf-8")
+            if not json.loads(text).get("rule"):
+                continue
+            ep = parse(text)
+        except (ValueError, AttributeError):
+            continue
+        if ep["title"] not in used and ep["rule"] not in used:
+            return ep
+    return None
+
+
 def prepped(lane, slug, winner, picked, used=(), say=print):
     """The part written ahead for what was just picked, or None. used: titles already posted. A broken file is skipped, not fatal."""
     folder = SCRIPTED / (lane or "battery")
@@ -750,6 +776,10 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
         save(acc, state, lane)
         return say(f"[{acc.id}] posted to {sorted(did) or 'NOTHING'} (try {cur['tries']})")
 
+    if cur["status"] == DROPPED:
+        say(f"[{acc.id}] dropped, it flopped")
+        return WAITING
+
     if cur["status"] == "failed":
         return say(f"[{acc.id}] posting failed {cur['tries']} times, stopped. See output/errors.log")
 
@@ -771,7 +801,18 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
                          "finale": cur.get("finale", False), "returns": cur.get("returns"), "twist": cur.get("twist"), "refrain": cur.get("refrain"), "shots": cur.get("shots")}]
     kept = cur.get("written")                 # finished last hour, but the run was cut off before the video was
     ready = None if kept else prepped(lane, cur["slug"], cur["winner"], cur["winner_text"], {h["title"] for h in done}, say)
-    if ready:
+    drop = not kept and flopped(acc, lane, done)
+    if drop and lane in OTHERS:
+        cur["status"] = DROPPED
+        save(acc, state, lane)
+        say(f"[{acc.id}] FLOPPED twice in a row, so this series stops here")
+        return WAITING
+    if drop:                                        # without a next topic, a part that is already written still goes out: it is free
+        ready = next_topic(lane, {h.get("premise") for h in done + others} | {h["title"] for h in done}) or ready
+        say(f"[{acc.id}] FLOPPED twice in a row. Next: {(ready.get('rule') or 'the part that is already written') if ready else 'one last part, then a new topic'}")
+    if drop and not ready:
+        plan = {"kind": "finale", "back": None, "why": "views dropped"}
+    elif ready:
         plan = {"kind": "new", "premise": ready["rule"]} if ready.get("rule") else {"kind": "finale" if ready.get("last") else "continue"}
     else:
         plan = kept["plan"] if kept else plan_next(done)

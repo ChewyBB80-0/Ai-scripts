@@ -100,6 +100,27 @@ def notify_private(slug, url):
         return False, str(e)[:200]
 
 
+def resting_shows():
+    try:
+        from accounts import get_account
+        import flops
+        return flops.for_account(get_account("bonus_mammoth"))
+    except Exception as e:
+        print(f"flop check failed (continuing): {e}")
+        return {}
+
+
+def skip_flops(due, waiting, rest=None):
+    """The due clips, without shows that just flopped. Each gap is filled with the next queued clip of another show."""
+    from flops import show
+    rest = resting_shows() if rest is None else rest
+    good = [c for c in due if show(c) not in rest]
+    later = [c for c in waiting if c not in due and show(c) not in rest]
+    if len(good) < len(due):
+        print("resting:", ", ".join(f"{s} ({why})" for s, why in rest.items()))
+    return good or later[:1]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=4)
@@ -137,7 +158,10 @@ def main():
     if not due:
         print("nothing due yet (pending clips are scheduled later)")
         return
-    todo = due
+    todo = skip_flops(due, todo)
+    if not todo:
+        print("only shows that just flopped are due, and nothing else is queued -- not posting")
+        return
     room = DAILY_CAP - posted_today()
     todo = todo[: min(args.max, room)]
     if args.dry_run:

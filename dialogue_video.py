@@ -217,12 +217,14 @@ class Line:
 
 
 def write_episode(topic: str = "", episode: int = 1, api_key: str | None = None,
-                  avoid: list[str] | None = None, acc=None) -> dict:
+                  avoid: list[str] | None = None, acc=None, rest=()) -> dict:
     """Ask Claude for a dialogue script. Returns {title, topic, lines[]}.
 
     avoid: subjects already covered. Without this an unattended run picks its own
     topic with no memory and re-covers the oil-change markup every few days,
     which reads as a channel that has run out of things to say.
+
+    rest: subjects that flopped or took over lately (flops.py).
 
     acc: which dialogue channel this is for -- resolves its cast, voices and
     prompt framing via cast_for(). None (the bare-CLI default) falls back to
@@ -243,6 +245,9 @@ def write_episode(topic: str = "", episode: int = 1, api_key: str | None = None,
         # re-picked on 2026-08-30. Bound the list in ONE place, upstream.
         subject += ("\n\nALREADY COVERED -- pick something genuinely different, "
                     "not a rewording of these:\n- " + "\n- ".join(avoid))
+    if rest:
+        subject += ("\n\nTAKE A BREAK FROM THESE -- the latest videos about them did badly, or there were too many. "
+                    "Nothing about: " + ", ".join(rest) + ". Pick a clearly different part of the subject.")
 
     def _face_line(spk):
         hints = spk.get("face_hints", {})

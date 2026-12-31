@@ -799,14 +799,27 @@ def _used_topics(acc: Account | None = None, limit: int = 250) -> list[str]:
     return out[-limit:]
 
 
-def _trend_topic(acc: Account) -> str:
+def _resting(acc: Account) -> dict:
+    """Topics that flopped lately, {topic: why}. Never stops a run."""
+    try:
+        import flops
+        rest = flops.for_account(acc)
+        for t, why in rest.items():
+            print(f"[{acc.id}] resting topic: {t} ({why})")
+        return rest
+    except Exception as e:
+        log_error(f"[{acc.id}] flop check failed (continuing): {e}")
+        return {}
+
+
+def _trend_topic(acc: Account, rest=()) -> str:
     """The next approved trend topic for a trend_enabled channel, marked used; "" if none. Ask only once a video is
     certain to be made: asking any earlier used up the topic on runs that then stopped because no post was due."""
     if not getattr(acc, "trend_enabled", False):
         return ""
     try:
         from trend_spotter import pop_approved_trend
-        topic = pop_approved_trend(acc.id)
+        topic = pop_approved_trend(acc.id, rest)
     except Exception as e:
         log_error(f"Trend queue pop failed (continuing): {e}")
         return ""
@@ -849,9 +862,10 @@ def _run_dialogue(acc: Account, topic_hint: str = "", force: bool = False,
         return
     print(f"[{acc.id}] footage pool: {len(clips)} clip(s)")
 
-    topic_hint = topic_hint or _trend_topic(acc)
+    rest = _resting(acc)
+    topic_hint = topic_hint or _trend_topic(acc, rest)
     avoid = _used_topics(acc)
-    script = dialogue_video.write_episode(topic=topic_hint, avoid=avoid, acc=acc)
+    script = dialogue_video.write_episode(topic=topic_hint, avoid=avoid, acc=acc, rest=rest)
     print(f"[{acc.id}] {script['title']}")
 
     # The stem comes from the TOPIC, so a re-picked topic collides even under a
@@ -1035,8 +1049,9 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
     # Never post the same story twice.
     already = posted_titles()
     trend_hint_used = False
+    rest = {} if story_title else _resting(acc)
     if not topic_hint and not story_title:
-        topic_hint = _trend_topic(acc)
+        topic_hint = _trend_topic(acc, rest)
         trend_hint_used = bool(topic_hint)
     # Provenance for video_attrs: which of these paths produced the story, and
     # whether the topic hint was auto-discovered or handed in. Recorded per
@@ -1131,7 +1146,7 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
             # Avoid an already-posted title: retry a few times, then stop.
             for attempt in range(3):
                 candidate = generate_story_via_claude(topic_hint=topic_hint,
-                                                      genres=acc.genres, avoid=recent_premises)
+                                                      genres=acc.genres, avoid=recent_premises, rest=rest)
                 if candidate["title"] not in already:
                     story = candidate
                     story_source = "ai"

@@ -296,8 +296,10 @@ def approve(account_id: str, topic: str) -> None:
           f"run 'list' to see what is pending")
 
 
-def pop_approved_trend(account_id: str) -> str:
-    """The oldest APPROVED entry for the account, marked used. "" if none."""
+def pop_approved_trend(account_id: str, rest=()) -> str:
+    """The oldest APPROVED entry for the account, marked used. "" if none. rest: topics that flopped lately, which an
+    automatic pick must not bring back; one the owner approved by hand always counts."""
+    from flops import themes, words
     q = load_queue()
     for e in q["entries"]:
         if e["account_id"] == account_id and e["status"] == "approved":
@@ -305,6 +307,11 @@ def pop_approved_trend(account_id: str) -> str:
                     and datetime.now(timezone.utc) - datetime.fromisoformat(e["ts"]) > timedelta(hours=AUTO_HOURS)):
                 e["status"] = "expired"
                 save_queue(q)
+                continue
+            if e.get("approved_by") == "auto" and (words(e["topic"]) | themes(e["topic"])) & set(rest):
+                e["status"] = "rested"
+                save_queue(q)
+                print(f"trend  skipped, that topic is resting [{account_id}]: {e['topic']}")
                 continue
             e["status"] = "used"
             save_queue(q)

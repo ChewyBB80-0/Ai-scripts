@@ -340,4 +340,22 @@ real_next = series.TOWN / "episodes" / "next"
 for f in real_next.rglob("*.json"):
     e = series.parse(f.read_text(encoding="utf-8")); assert f.parent == real_next or e.get("follows"), f
     assert "You picked" in series.spoken(e) or e.get("rule"), f
+# --- a story that flops twice in a row is dropped, whatever is written ahead: a town story starts its next rule, another world stops
+with tempfile.TemporaryDirectory() as d:
+    acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
+    series.SCRIPTED = series.TOWN / "episodes" / "next"
+    t0 = datetime(2027, 1, 4, 0, 0).astimezone(); posts, said = [], []
+    lane_of = lambda title: next(l for l in series.LANES if (series.load(acc, l)["current"] or {}).get("title") == title)
+    real_day_one, series.day_one = series.day_one, lambda a, cur: 200 if cur["slug"].startswith(("shoe", "left_shoe", "lies", "last_lie")) else 1200
+    def paid(p): raise AssertionError("the paid writer was asked")
+    for hour in range(24*3):
+        now = t0 + timedelta(hours=hour)
+        slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=0.75))
+        series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=lambda p, v: None, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=said.append)
+    series.day_one = real_day_one
+    assert series.load(acc, "shoe")["current"]["status"] == series.DROPPED and sum(l == "shoe" for _, l, _ in posts) == 2, "two flops, then no more"
+    lies = series.load(acc, "lies"); rules = [h["premise"] for h in lies["history"]] + [lies["current"]["premise"]]
+    assert rules[:3] == ["Your last lie"] * 2 + ["Your theme song"], ("two flops, then the next topic", rules)
+    assert all(series.load(acc, l)["current"]["status"] != series.DROPPED for l in series.OTHERS if l != "shoe") and len({h["premise"] for h in series.load(acc, "")["history"]}) == 1, "the others go on"
+    assert sum("FLOPPED" in s for s in said) >= 2
 print("series ok")
