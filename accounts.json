@@ -157,7 +157,12 @@
     "tiktok": false,
     "daily_target": 5,
     "trend_enabled": true,
-    "content_type": "story"
+    "content_type": "story",
+    "story_test": {
+      "until": "2027-01-07",
+      "genres": {"revenge": 0.6, "confession": 0.2, "creepy": 0.15, "aitah": 0.05},
+      "seconds": [25, 25, 30, 30, 30, 40]
+    }
   },
   {
     "id": "thisseriesexe",

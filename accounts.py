@@ -69,6 +69,9 @@ class Account:
     # lives in accounts.json; _from_dict only sets keys the dataclass
     # already declares, so the field belongs here.
     trend_enabled: bool = False
+    # A try-out for a story channel, over by itself after "until" (that day included): {"until": "2027-01-07",
+    # "genres": {"revenge": 0.6, ...} = how often each kind, "seconds": [25, 30] = lengths to ask for}. Empty = as usual.
+    story_test: dict = field(default_factory=dict)
     # What this channel makes. bot.py's whole pipeline is Reddit-style narrated
     # STORIES; the car channel is two-voice dialogue from dialogue_video.py and
     # shares nothing but the assembler. Running the story path against it once

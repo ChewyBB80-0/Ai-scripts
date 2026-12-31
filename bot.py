@@ -1146,7 +1146,8 @@ def run_once(background_dir: str | None = None, topic_hint: str = "",
             # Avoid an already-posted title: retry a few times, then stop.
             for attempt in range(3):
                 candidate = generate_story_via_claude(topic_hint=topic_hint,
-                                                      genres=acc.genres, avoid=recent_premises, rest=rest)
+                                                      genres=acc.genres, avoid=recent_premises, rest=rest,
+                                                      test=getattr(acc, "story_test", None))
                 if candidate["title"] not in already:
                     story = candidate
                     story_source = "ai"

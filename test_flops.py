@@ -111,4 +111,23 @@ for _ in range(40):
     p = asked(lambda: story_bank.generate_story_via_claude(api_key="x", rest={"wedding": "w"}))
     assert "TAKE A BREAK FROM: weddings" in p and "centre this story on a WEDDING" not in p
 assert "TAKE A BREAK" not in asked(lambda: story_bank.generate_story_via_claude(api_key="x"))
+# StoryPulse's one-week try-out: mostly short revenge stories, back to normal by itself afterwards
+from collections import Counter
+from datetime import date
+t = get_account("storypulseofficial").story_test
+assert not get_account("duke_biscuit").story_test and abs(sum(t["genres"].values()) - 1) < 1e-9
+assert story_bank.test_running(t, date(2027, 1, 7)) == t and story_bank.test_running(t, date(2027, 1, 8)) == {} == story_bank.test_running({}) == story_bank.test_running({"genres": {}})
+
+
+def kinds(test, n=400):
+    k = Counter()
+    for _ in range(n):
+        p = asked(lambda: story_bank.generate_story_via_claude(api_key="x", test=test))
+        k["revenge"] += "malicious compliance" in p
+        k["short"] += "about 25 seconds" in p or "about 30 seconds" in p
+    return k["revenge"] / n, k["short"] / n
+
+
+on, off = kinds(t | {"until": "2999-01-01"}), kinds(t | {"until": "2020-01-01"})
+assert on[0] > 0.5 and on[1] > 0.75 and off[0] < 0.36 and off[1] < 0.4, (on, off)
 print("flops ok")
