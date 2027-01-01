@@ -361,22 +361,27 @@ with tempfile.TemporaryDirectory() as d:
     assert rules[:3] == ["Your last lie"] * 2 + ["Your theme song"], ("two flops, then the next topic", rules)
     assert all(series.load(acc, l)["current"]["status"] != series.DROPPED for l in series.OTHERS if l != "shoe") and len({h["premise"] for h in series.load(acc, "")["history"]}) == 1, "the others go on"
     assert sum("FLOPPED" in s for s in said) >= 2
-# --- the single "what if" video: made early, goes out once on its own day, then waits, and a script for the winner would be used
+# --- single videos: made early, each goes out once on its own day and in order, then waits, and a script for the winner would be used
 series.LANES = every_lane
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
-    file, _, when = series.ONCE["whatif"]; once = json.loads(file.read_text(encoding="utf-8")); series.parse(json.dumps(once))
-    assert "gets its own episode" in series.caption_for(acc, once) and "next episode of this story" in series.caption_for(acc, {**once, "once": False})
-    try: series.parse(json.dumps({**once, "once": False})); raise AssertionError("only a single video may open with What if")
+    once = {lane: json.loads(f.read_text(encoding="utf-8")) for lane, (f, *_) in series.ONCE.items()}; whatif = once["whatif"]; series.parse(json.dumps(whatif))
+    assert "gets its own episode" in series.caption_for(acc, whatif) and "next episode of this story" in series.caption_for(acc, {**whatif, "once": False})
+    assert "The winner moves in next." in series.caption_for(acc, once["update"]) and "gets its own episode" not in series.caption_for(acc, once["update"])
+    assert all(e["once"] and len(e["vote"][k]) <= 24 for e in once.values() for k in "ab")
+    try: series.parse(json.dumps({**whatif, "once": False})); raise AssertionError("only a single video may open with What if")
     except ValueError: pass
-    t0 = datetime(2026, 12, 31, 22, 0).astimezone(); posts, said = [], []
+    t0 = datetime(2026, 12, 31, 22, 0).astimezone(); posts, said, drawn = [], [], []
     def paid(p): raise AssertionError("the paid writer was asked")
     for hour in range(24*4):
+        if hour == 20: [(Path(d) / e["made"]).write_bytes(b"x") for e in once.values() if e.get("made")]       # the finished videos arrive later: nothing waits for them
         now = t0 + timedelta(hours=hour)
         slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=0.75))
-        series.run(acc, post=lambda v, t: posts.append((now, t)) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=lambda p, v: None, trends=lambda say: [], votes=lambda a, c: {"a": 0, "b": 2}, say=said.append)
-    mine = [w for w, t in posts if t == once["title"]]
-    assert len(mine) == 1 and (mine[0].date().isoformat(), mine[0].hour) == (when, 12), ("once, first thing on its day", mine)
-    assert all(sum(w.date() == (t0 + timedelta(days=n)).date() for w, _ in posts) == 9 for n in (1, 2, 3)), "nine a day, before and after"
-    assert series.load(acc, "whatif")["current"]["winner"] == "b" and any("whatif" in s and "Waiting for a script" in s for s in said)
+        series.run(acc, post=lambda v, t: posts.append((now, t, Path(v).name)) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=lambda p, v: drawn.append(Path(v).name), trends=lambda say: [], votes=lambda a, c: {"a": 0, "b": 2}, say=said.append)
+    when = {lane: [(w.date().isoformat(), w.hour) for w, t, _ in posts if t == e["title"]] for lane, e in once.items()}
+    assert when == {"update": [("2027-01-02", 12)], "whatif": [("2027-01-02", 13)], "dot": [("2027-01-03", 12)]}, when
+    assert {"town_update_video.mp4", "town_dot_jar.mp4"} <= {v for *_, v in posts} and not {"town_update_video.mp4", "town_dot_jar.mp4"} & set(drawn), "finished videos are posted as they are"
+    assert any("is not here yet" in s for s in said)
+    assert all(sum(w.date() == (t0 + timedelta(days=n)).date() for w, *_ in posts) == 9 for n in (1, 2, 3)), "nine a day, before and after"
+    assert all(series.load(acc, l)["current"]["winner"] == "b" for l in ("update", "whatif")) and any("whatif" in s and "Waiting for a script" in s for s in said)
 print("series ok")

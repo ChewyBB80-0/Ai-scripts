@@ -1,0 +1,118 @@
+{
+ "title": "In this town, Dot has my worst secret in a jar",
+ "once": true,
+ "made": "town_dot_jar.mp4",
+ "caption": "She wanted her cookies back. I'd eaten all hundred 🍪 You pick what I do next.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, Dot has my worst secret in a jar.",
+   "shot": "dotsays",
+   "tags": []
+  },
+  {
+   "say": "She has everybody's. We all wonder how she finds out.",
+   "shot": "dotjar",
+   "tags": []
+  },
+  {
+   "say": "If that lid comes off, the whole town hears them.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "I said, what do you want? She said, my cookies back.",
+   "shot": "dotdeal",
+   "tags": []
+  },
+  {
+   "say": "But I'd already eaten them. All hundred.",
+   "shot": "crumbs",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "So I grabbed the jar, and ran.",
+   "shot": "jarrun",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "But then I tripped.",
+   "shot": "fall",
+   "tags": [
+    {
+     "text": "OOPS",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "And the lid came off.",
+   "shot": "jaropen",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad cries at puppy videos.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Granny cheats at bingo.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "BINGO!",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The mayor can't spell mayor.",
+   "shot": "mayorsays",
+   "tags": [
+    {
+     "text": "MAYER",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then mine came out. It said,",
+   "shot": "herolight",
+   "tags": []
+  },
+  {
+   "say": "I'm the one who tells Dot.",
+   "shot": "stare",
+   "tags": [],
+   "sfx": "boom",
+   "hold": 0.35
+  },
+  {
+   "say": "For cookies.",
+   "shot": "cookiemouth",
+   "tags": [],
+   "hold": 0.75
+  },
+  {
+   "say": "So now I'm running again.",
+   "shot": "chase",
+   "tags": [
+    {
+     "text": "HELP!",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  }
+ ],
+ "vote": {
+  "ask": "They're catching up! Now what?",
+  "a": "Say sorry to everybody",
+  "b": "Blame Dot"
+ }
+}

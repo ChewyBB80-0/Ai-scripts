@@ -1,0 +1,159 @@
+{
+ "title": "Hey guys, we got an update",
+ "once": true,
+ "made": "town_update_video.mp4",
+ "call": "Comment A or B. The winner moves in next.",
+ "caption": "We got an update. My eyes are real now 👀 You pick who moves in after Dot.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "Hey guys. I know, this isn't the normal AI video you see.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "HEY GUYS!",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "But we got a new update.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "UPDATE!",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "This was me last week.",
+   "shot": "oldshock",
+   "tags": [
+    {
+     "text": "LAST WEEK",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "My eyes were drawn on.",
+   "shot": "oldheroface",
+   "tags": []
+  },
+  {
+   "say": "And this is me now. I can finally blink.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "NOW",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Chad got a haircut.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Granny was already perfect.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "PERFECT",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And we've got new people moving in.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Dot. She knows all your secrets.",
+   "shot": "castdot",
+   "tags": [
+    {
+     "text": "DOT",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Officer Ned. He gives tickets for everything.",
+   "shot": "castned",
+   "tags": [
+    {
+     "text": "OFFICER NED",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Gus. He's huge, and he's scared of the pigeon.",
+   "shot": "castgus",
+   "tags": [
+    {
+     "text": "GUS",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Professor Fizz. His inventions work. Mostly.",
+   "shot": "castfizz",
+   "tags": [
+    {
+     "text": "PROF. FIZZ",
+     "color": "gold"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Beep. He does exactly what you say.",
+   "shot": "castbeep",
+   "tags": [
+    {
+     "text": "BEEP",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "And Vivi. Never let her dare you.",
+   "shot": "castvivi",
+   "tags": [
+    {
+     "text": "VIVI",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The stories are getting shorter, too.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "And you still pick what happens next.",
+   "shot": "duo",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Dot moves in first. Who's next?",
+  "a": "Officer Ned",
+  "b": "Beep the robot",
+  "sign": {
+   "text": "VOTE!",
+   "color": "green"
+  }
+ }
+}

@@ -35,8 +35,11 @@ OTHERS = {"kingdom": (_worlds / "kingdom_throne.json", "Whoever sits on the thro
 LANES |= {name: (first, rule) for name, (first, rule, _) in OTHERS.items()}
 OTHERS_FROM = "2027-01-01"      # their first parts all go out on this day. Before it the videos are made, but not posted
 # Single videos that try out another kind of opening. Like the series above they never reach the paid writer: after the vote they wait, unless
-# the owner puts a next part in episodes/next/<name>/. name -> (episode with "once": true, what it is about, the day it goes out)
-ONCE = {"whatif": (_worlds / "whatif_time.json", "Borrowing time from tomorrow", "2027-01-02")}
+# the owner puts a next part in episodes/next/<name>/. name -> (episode with "once": true, what it is about, the day it goes out). On the same
+# day they go out in this order. "made": "<file>.mp4" in the episode is a finished video in the account's out_dir: it is posted as it is.
+ONCE = {"update": (_worlds / "update_video.json", "The new look and the new people", "2027-01-02"),
+        "whatif": (_worlds / "whatif_time.json", "Borrowing time from tomorrow", "2027-01-02"),
+        "dot": (_worlds / "dot_jar.json", "Dot's jar of secrets", "2027-01-03")}
 LANES |= {name: (first, rule) for name, (first, rule, _) in ONCE.items()}
 SCRIPT_ONLY = {*OTHERS, *ONCE}
 DROPPED = "dropped"        # a story of another world that flopped: no more parts
@@ -671,7 +674,7 @@ def draft(history, ask=None, plan=None, others=(), better=None, trends=()):
 def caption_for(acc, ep):
     v = ep["vote"]
     return (f"{ep.get('caption') or ep['title']}\n\nA) {v['a']}\nB) {v['b']}\n"
-            f"Comment A or B. {'If you like this one, the winner gets its own episode.' if ep.get('once') else 'The winner happens in the next episode of this story.'}"
+            f"{ep.get('call') or 'Comment A or B. ' + ('If you like this one, the winner gets its own episode.' if ep.get('once') else 'The winner happens in the next episode of this story.')}"
             f"\n\n{acc.ig_hashtags}")
 
 
@@ -681,10 +684,11 @@ def prepare(acc, ep, slug, render=None):
     out = TOWN.parent / acc.out_dir
     path = out / "town_episodes" / f"{slug}.json"
     _write(path, ep)
-    video = out / f"town_{slug}.mp4"
-    if render is None:
-        from make import render
-    render(path, video)
+    video = out / (ep.get("made") or f"town_{slug}.mp4")
+    if not ep.get("made"):
+        if render is None:
+            from make import render
+        render(path, video)
     caption = caption_for(acc, ep)
     (out / f"{video.stem}_caption.txt").write_text(caption, encoding="utf-8")
     return {"slug": slug, "status": "ready", "title": ep["title"], "spoken": spoken(ep), "shots": [b["shot"] for b in ep["beats"]],
@@ -764,10 +768,13 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
 
     if cur is None:
         opening = json.loads(first.read_text(encoding="utf-8"))
+        if opening.get("made") and not (TOWN.parent / acc.out_dir / opening["made"]).exists():
+            say(f"[{acc.id}] the finished video {opening['made']} is not here yet")
+            return WAITING
         cur = prepare(acc, opening, first.stem, render) | {"premise": first_premise, "refrain": opening.get("refrain")}
         state["current"] = cur
         save(acc, state, lane)
-        say(f"[{acc.id}] episode 1 rendered")
+        say(f"[{acc.id}] episode 1 {'is ready' if opening.get('made') else 'rendered'}")
 
     if cur["status"] == "ready":
         if post is None or not slot_open:
