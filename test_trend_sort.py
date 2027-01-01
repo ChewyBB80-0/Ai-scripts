@@ -35,6 +35,35 @@ with tempfile.TemporaryDirectory() as d:
     for _ in range(6):
         ts.sort_report(report=lambda: ("9", "t"), ask=lambda p: calls.append(p) or "not json", accounts=accounts, used=lambda a: [])
     assert len(calls) == ts.SORT_TRIES, "a bad answer is not paid for every hour"
+# --- free OmniRoute models: the next one is asked when one fails, nobody answering is not a try, and nothing is paid for
+import requests
+class Says:
+    def __init__(self, text, ok=True): self.text, self.ok = text, ok
+    def raise_for_status(self):
+        if not self.ok: raise requests.HTTPError("429")
+    def json(self): return {"choices": [{"message": {"content": self.text}}]}
+asked, real_post, real_gateway = [], requests.post, ts._gateway
+def post(answers):
+    def p(url, json, **k):
+        asked.append(json["model"]); a = answers[len(asked) - 1]
+        if isinstance(a, Exception): raise a
+        return a
+    asked.clear(); requests.post = p
+ts._gateway = lambda: ("http://gateway", "k")
+assert all(m.endswith(("free",)) for m in ts.SORT_MODELS), "free models only"
+post([requests.ReadTimeout("slow"), Says('Sure! {"picks": []}')])
+assert "picks" in ts.ask_sorter("x") and asked == list(ts.SORT_MODELS)
+with tempfile.TemporaryDirectory() as d:
+    ts.QUEUE_FILE = Path(d) / "q.json"
+    again = lambda: ts.sort_report(report=lambda: ("5", "t"), accounts=accounts, used=lambda a: [])
+    for _ in range(5):
+        post([requests.ConnectionError("off")]); assert again() == 0 and len(asked) == 1
+    assert ts.load_queue().get("sort_tries") == {} and "sorted_report" not in ts.load_queue(), "the report waits for the PC"
+    post([Says(reply)]); assert again() == 2 and ts.load_queue()["sorted_report"] == "5"
+    q = ts.load_queue(); q["entries"] = [{"account_id": "carveteran", "topic": "the out-of-office reply that exposed the affair", "source": "trend_report", "status": "used", "ts": ts._now()}]; ts.save_queue(q)
+    same = '{"picks": [{"account_id": "carveteran", "topic": "When an honest out-of-office reply goes viral, unexpected consequences unfold", "why": "x"}]}'
+    assert ts.sort_report(report=lambda: ("6", "t"), ask=lambda p: same, accounts=accounts, used=lambda a: []) == 0, "one trend, one video"
+requests.post, ts._gateway = real_post, real_gateway
 assert ts.repeats("Why dogs get whisker fatigue from deep bowls", ["dog whisker fatigue and bowl stress"])
 assert not ts.repeats("Checking wipers before a winter road trip", ["winter tire pressure drop"])
 

@@ -164,7 +164,12 @@ def discover() -> None:
 REPORT_CHANNEL, REPORT_WEBHOOK = "1530983236585394330", "1587189812916527104"
 LEAVE_ALONE = {"bonus_mammoth"}
 AUTO_HOURS = 48                                   # an unused automatic topic is stale after this
-SORT_TRIES = 3                                    # paid sorting calls per report
+SORT_TRIES = 3                                    # answers that could not be read, per report
+# Free models on OmniRoute, the gateway on the PC; the next one is asked when one is slow or busy. Never a paid one: while the PC is off,
+# the report just waits (it is good for 36 hours). Address and key are the ones omni_watchdog.py uses.
+# Tried on the report of 2027-01-01: the big one only takes what fits, the quick one is fine, kilo-auto/free forced a match.
+SORT_MODELS = ("kilocode/nvidia/nemotron-3-ultra-550b-a55b:free", "kilocode/nvidia/nemotron-3.5-lightning:free")
+SORT_SECONDS = 75
 _FILLER = {"what", "your", "with", "this", "that", "when", "from", "before", "after", "does", "actually", "really", "about", "their", "they", "them", "have"}
 
 _SORT_PROMPT = """Below is today's automatic web scrape of social-media trends, then our video channels.
@@ -218,11 +223,41 @@ def published(acc: Account) -> list:
     return bot._used_topics(acc)
 
 
+class NobodyAnswered(Exception):
+    pass
+
+
+def _gateway() -> tuple[str, str]:
+    """(address, key) of OmniRoute. They sit in the trading bot's .env, where omni_watchdog.py reads them too; nothing else of it is taken."""
+    have = {k: os.environ.get(k, "").strip() for k in ("OMNIBUS_URL", "OMNIBUS_API_KEY")}
+    env = Path.home() / "alpaca_trader" / ".env"
+    for line in env.read_text(encoding="utf-8", errors="replace").splitlines() if env.exists() else []:
+        k, _, v = line.strip().partition("=")
+        if k.strip() in have:
+            have[k.strip()] = have[k.strip()] or v.strip()
+    return have["OMNIBUS_URL"], have["OMNIBUS_API_KEY"]
+
+
 def ask_sorter(prompt: str) -> str:
-    import anthropic
-    r = anthropic.Anthropic().messages.create(model="claude-sonnet-5", max_tokens=3000,
-                                              messages=[{"role": "user", "content": prompt}])
-    return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
+    """The first readable answer of the free models. Raises NobodyAnswered if none of them does."""
+    import requests
+    (url, key), why = _gateway(), []
+    if not url or not key:
+        raise NobodyAnswered("OmniRoute address or key is not set")
+    for model in SORT_MODELS:
+        try:
+            r = requests.post(url, timeout=(8, SORT_SECONDS), headers={"Authorization": f"Bearer {key}"},
+                              json={"model": model, "max_tokens": 6000, "stream": False, "messages": [{"role": "user", "content": prompt}]})
+            r.raise_for_status()
+            text = r.json()["choices"][0]["message"].get("content") or ""
+            json.loads(text[text.find("{"):text.rfind("}") + 1])["picks"]
+            print(f"sort: answered by {model}")
+            return text
+        except requests.ConnectionError:          # the PC is off: the other models are behind the same address
+            raise NobodyAnswered("OmniRoute cannot be reached, is the PC on?") from None
+        except Exception as e:                    # the address is not secret, the key is never in these
+            why.append(f"{model.split('/')[-1]}: {type(e).__name__}")
+    raise NobodyAnswered("no free model answered (" + ", ".join(why) + ")")
 
 
 def sort_report(report=latest_report, ask=ask_sorter, used=published, accounts=None) -> int:
@@ -235,13 +270,19 @@ def sort_report(report=latest_report, ask=ask_sorter, used=published, accounts=N
             return 0
         accs = {a.id: a for a in (accounts or load_accounts())
                 if getattr(a, "trend_enabled", False) and a.id not in LEAVE_ALONE}
-        done = {i: used(a) for i, a in accs.items()}
+        done = {i: list(used(a)) + [e["topic"] for e in q["entries"] if e["account_id"] == i and e.get("status") == "used"] for i, a in accs.items()}
         channels = "\n".join(f"- account_id {i}: {niche_for(a)}\n  already published: {', '.join(done[i][-250:]) or 'nothing'}"
                              for i, a in accs.items())
         q["sort_tries"] = {msg_id: tried.get(msg_id, 0) + 1}
-        save_queue(q)                             # counted before paying, so a bad answer cannot be retried every hour
+        save_queue(q)                             # counted first, so a bad answer cannot be retried every hour
         raw = ask(_SORT_PROMPT.format(channels=channels, report=text))
         picks = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])["picks"]
+    except NobodyAnswered as exc:                 # nobody answered: not a try, the next hourly run asks again
+        q = load_queue()
+        q["sort_tries"] = tried
+        save_queue(q)
+        print(f"sort: waiting ({exc})")
+        return 0
     except Exception as exc:
         print(f"sort: skipped ({type(exc).__name__}: {exc})")
         return 0
@@ -250,7 +291,9 @@ def sort_report(report=latest_report, ask=ask_sorter, used=published, accounts=N
     for t in picks:
         acc_id, topic = str(t.get("account_id", "")), " ".join(str(t.get("topic", "")).split())
         if (acc_id not in accs or acc_id in added or not 8 <= len(topic) <= 160 or re.search(r"https?:|www\.|@", topic)
-                or _norm(topic) in seen or repeats(topic, done[acc_id])):
+                or _norm(topic) in seen or repeats(topic, done[acc_id])
+                or any(len(_words(topic) & _words(e["topic"])) >= 2 for e in q["entries"]      # a trend it already had, in other words
+                       if e["account_id"] == acc_id and e.get("source") == "trend_report")):
             continue
         added.add(acc_id)
         seen.add(_norm(topic))
