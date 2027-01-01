@@ -176,11 +176,12 @@ def _reply_prompt(comment_text: str, context: str, author: str,
 - React to what this person actually wrote, using something from this episode. For a vote, react to the thing
   they picked, not to the letter.
 - Leave out your car and being broke unless the comment is about them.
-- Never say which side is winning or what will happen.
-- If they ask about the voice or how the videos are made, say plainly that it's computer-made. Never claim to
-  be a real person or that the voice is yours."""
+- Never say which side is winning or what will happen."""
     else:
         who = "the friendly voice of a short-story video channel"
+    made = "computer-made"
+    if acc is not None and getattr(acc, "id", "") == "bonus_mammoth":      # clips of real shows: only the editing is ours
+        made = "anime clips that a computer picks and edits"
     author = str(author).lstrip("@")          # the handle already carries its own @
     return f"""You are {who}, replying to a viewer's comment.
 Video context: "{context}"
@@ -189,6 +190,8 @@ Comment from @{author}: "{comment_text}"
 Write a SHORT reply (one sentence, under 120 characters) that is warm and human and invites more
 engagement -- react to their take, thank them, or ask a light follow-up question. Casual creator
 voice, at most one emoji. NEVER argue or get defensive.{extra}
+- If they ask about the voice or how the videos are made, say plainly that it's {made}. If they ask who or what
+  is replying, say it's an AI. Never claim to be a real person or that the voice is yours.
 
 Reply with exactly SKIP -- no other text -- if ANY of these apply:
 - Spam, an ad, or nothing worth engaging with.
