@@ -296,6 +296,18 @@ with tempfile.TemporaryDirectory() as d:
         slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=0.75))
         series.run(acc, post=lambda v, t: posts.append((now, lane_of(t), t)) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=count, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=said.append)
         assert len(posts) - n <= 1 and made[0] <= 1, "one post and one new video an hour at most"
+    with tempfile.TemporaryDirectory() as d3:                       # three a day, hours apart, as accounts.json has it now
+        acc.out_dir, few = d3, []
+        real = next(a for a in json.loads((series.TOWN.parent / "accounts.json").read_text(encoding="utf-8")) if a["id"] == "thisseriesexe")
+        for hour in range(24*6):
+            now = t0 + timedelta(hours=hour); today = [x for x in few if x[0].date() == now.date()]
+            slot = real["post_after_hour"] <= now.hour < real["post_before_hour"] and len(today) < real["daily_target"] and (not few or now - few[-1][0] >= timedelta(hours=real["min_gap_hours"]))
+            series.run(acc, post=lambda v, t: few.append((now, lane_of(t))) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=count, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=lambda *_: None)
+        for n in range(6):
+            got = [(w.hour, l) for w, l in few if w.date() == (t0 + timedelta(days=n)).date()]
+            assert [h for h, _ in got] == [12, 16, 20] and [l in ("", "hugs", "lies") for _, l in got] == [True, False, False], ("one town story and two others a day", got)
+        assert {l for _, l in few[:9]} == set(series.LANES), "everybody has a turn within three days"
+        acc.out_dir = d
     with tempfile.TemporaryDirectory() as d2:                       # the day before they start: videos are made, only the town posts
         acc.out_dir, series.OTHERS_FROM, before, start = d2, "2027-01-05", [], series.OTHERS_FROM
         for hour in range(24):

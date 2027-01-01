@@ -896,12 +896,15 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
 
 def run(acc, post=None, slot_open=True, now=None, say=print, **k):
     """One hourly run over every story: post at most one episode, then make at most one new one, because the whole hourly
-    job is stopped after 30 minutes. The story that has waited longest goes first, so they take turns."""
+    job is stopped after 30 minutes. A single video comes first on its day, then one of the town's own stories a day, then the
+    others. Within those, the story that has waited longest goes first, so they take turns."""
     now = now or datetime.now().astimezone()
     current = lambda lane: load(acc, lane)["current"]
     last = lambda lane: next((e["posted_at"] for e in [current(lane) or {}, *reversed(load(acc, lane)["history"])] if e.get("posted_at")), "")
     early = lambda lane: now.date().isoformat() < (ONCE[lane][2] if lane in ONCE else OTHERS_FROM if lane in OTHERS else "")
-    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready" and not early(l)), key=last)
+    town_today = any(last(l)[:10] == now.date().isoformat() for l in LANES if l not in SCRIPT_ONLY)
+    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready" and not early(l)),
+                   key=lambda l: (l not in ONCE, (l in SCRIPT_ONLY) != town_today, last(l)))
     if ready and slot_open and post:
         step(acc, post, True, now, say=say, lane=ready[0], **k)
     def due(lane):
