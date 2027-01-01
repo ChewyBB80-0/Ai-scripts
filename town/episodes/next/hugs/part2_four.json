@@ -1,0 +1,191 @@
+{
+ "title": "In this town, the whole town turned four in one night",
+ "follows": "Make everybody act four",
+ "logic": "Because the age you act floats over every head and Chad turns four when he sleeps with his blanket, everybody at the sleepover would see it. So I make everybody act four, and then four is normal. It works on everybody, even the mayor. Chad can sleep. But now the only grown-up left is the pigeon, and he's in charge.",
+ "setups": [
+  {
+   "what": "Chad is four when he sleeps with his blanket",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "the test is to find the most grown-up person",
+   "shown": 3,
+   "matters": 13
+  }
+ ],
+ "caption": "The mayor has a rubber duck 🦆 You pick what we do about the pigeon.",
+ "refrain": "I'm a grown-up.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the age you act floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "AGE 16",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad tells everybody he's forty. But with his blanket, he's four.",
+   "shot": "chadsleep",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Tonight's sleepover picks the most grown-up person, and Chad wants to win.",
+   "shot": "cityhall",
+   "tags": [
+    {
+     "text": "SLEEPOVER",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Without it, he can't sleep. With it, everybody sees the four.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "AGE 40",
+     "color": "green"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, make everybody act four. Then four is normal.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Then I yelled, last one to dance is a potato!",
+   "shot": "dance",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "green"
+    },
+    {
+     "text": "AGE 4",
+     "color": "green"
+    },
+    {
+     "text": "AGE 4",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Granny screamed, and ran around in circles.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "The baker built a fort out of bread.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "green"
+    },
+    {
+     "text": "AGE 4",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then the mayor yelled, stop! I'm a grown-up!",
+   "shot": "mayorsays",
+   "tags": [
+    {
+     "text": "AGE 50",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "But there was a rubber duck under his hat.",
+   "shot": "nohat",
+   "tags": [
+    {
+     "text": "AGE 3",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So now the whole town was four.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So Chad got his blanket, and nobody laughed.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "green"
+    },
+    {
+     "text": "AGE 4",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But there's still one grown-up left in town.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "It's the pigeon. So now he's in charge.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "AGE 85",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "And he says bedtime's at six.",
+   "shot": "clock",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "The pigeon's in charge! Now what?",
+  "a": "Go to bed at six",
+  "b": "Make the pigeon giggle"
+ },
+ "short": true
+}

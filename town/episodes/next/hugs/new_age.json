@@ -1,0 +1,154 @@
+{
+ "title": "In this town, the age you act floats over your head",
+ "follows": "The age you act",
+ "logic": "Because the age you act floats over every head, Chad is proud that his says forty. But at night, with his blanket, it says four, and I saw it. Then the mayor wants to pick the most grown-up person in town with a big sleepover, where blankets are not allowed, and everybody thinks Chad will win.",
+ "setups": [
+  {
+   "what": "Chad says he is forty",
+   "shown": 3,
+   "matters": 11
+  },
+  {
+   "what": "he sleeps with a blanket",
+   "shown": 5,
+   "matters": 15
+  }
+ ],
+ "caption": "Forty by day. Four by night 🧸 You pick how we save Chad.",
+ "refrain": "I'm a grown-up.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the age you act floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "AGE 16",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Granny's eighty, but she acts like she's nine.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "AGE 9",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "And Chad's sign says forty. He tells everybody, I'm a grown-up.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "AGE 40",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But last night, I walked past his car.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "He was fast asleep, with his blanket.",
+   "shot": "chadsleep",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Four! His sign said four!",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "In the morning, it said forty again. But he knew I'd seen it.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "AGE 40",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He whispered, I can't sleep without it. Please don't tell.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then the mayor made a speech.",
+   "shot": "mayorlow",
+   "tags": []
+  },
+  {
+   "say": "He's going to pick the most grown-up person in town.",
+   "shot": "cityhall",
+   "tags": [
+    {
+     "text": "MOST GROWN-UP",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And everybody pointed at Chad.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, yes! I'm a grown-up!",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "AGE 40",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But then the mayor told us what the test is.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "A sleepover. Tonight. With the whole town.",
+   "shot": "clock",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "No blankets allowed.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "AGE 16",
+     "color": "white"
+    }
+   ],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "Chad needs his blanket! Now what?",
+  "a": "Sneak him the blanket",
+  "b": "Make everybody act four"
+ },
+ "rule": "The age you act",
+ "short": true
+}

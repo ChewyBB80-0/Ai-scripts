@@ -1,0 +1,159 @@
+{
+ "title": "In this town, we rang a bell and the whole town rolled home",
+ "follows": "Ring the giant bell",
+ "logic": "Because Chad's map got the whole town lost in the woods, I ring the giant bell so they can follow the sound. But it echoes, so everybody walks in circles all night, and we walk all night looking for them. We walk so far that our shoes turn into wheels, and because the town is at the bottom of a hill, we all roll home. But nobody can stop.",
+ "setups": [
+  {
+   "what": "the whole town is lost",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "Chad's map started it",
+   "shown": 2,
+   "matters": 15
+  }
+ ],
+ "caption": "Don't worry. I know a shortcut 🛞 You pick what floats tomorrow.",
+ "refrain": "I know a shortcut.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, how lost you are floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad's map got the whole town lost in the woods, up the hill.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Two hundred people, and they're all at a hundred percent.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, ring the giant bell.",
+   "shot": "bell",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "So they can follow the sound home.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But then it echoed. It came from everywhere at once.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "So they walked in circles. All night long.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Chad and I walked all night, too, looking for them.",
+   "shot": "forest",
+   "tags": [
+    {
+     "text": "LOST 50%",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "By morning, we'd all walked so far, our shoes turned into wheels!",
+   "shot": "feet",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "And our town's at the bottom of the hill.",
+   "shot": "topdown",
+   "tags": []
+  },
+  {
+   "say": "So we all rolled home at once!",
+   "shot": "race",
+   "tags": [
+    {
+     "text": "WHEE",
+     "color": "green"
+    },
+    {
+     "text": "WHEE",
+     "color": "green"
+    },
+    {
+     "text": "WHEE",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Everybody's home! Nobody's lost!",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But nobody knows how to stop.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "So we rolled right out the other side.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "LOST 20%",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And Chad said, don't worry. I know a shortcut.",
+   "shot": "chadface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What floats tomorrow?",
+  "a": "What you're thinking",
+  "b": "The age you act"
+ },
+ "last": true,
+ "short": true
+}

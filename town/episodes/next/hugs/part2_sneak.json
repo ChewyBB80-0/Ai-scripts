@@ -1,0 +1,181 @@
+{
+ "title": "In this town, I smuggled a blanket into a sleepover",
+ "follows": "Sneak him the blanket",
+ "logic": "Because the age you act floats over every head and Chad turns four when he sleeps with his blanket, he can't sleep without it at the mayor's sleepover. I sneak it in, but the mayor turns on the light and everybody sees the four. Then everybody admits they brought something too, even the mayor. So the only grown-up left is the pigeon, and now he's in charge.",
+ "setups": [
+  {
+   "what": "Chad is four when he sleeps with his blanket",
+   "shown": 2,
+   "matters": 9
+  },
+  {
+   "what": "the test is to find the most grown-up person",
+   "shown": 3,
+   "matters": 14
+  }
+ ],
+ "caption": "What's that? Dinner. 🧸 You pick what we do about the pigeon.",
+ "refrain": "I'm a grown-up.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the age you act floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "AGE 16",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad tells everybody he's forty. But with his blanket, he's four.",
+   "shot": "chadsleep",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And tonight, there's a big sleepover, to find the most grown-up person.",
+   "shot": "cityhall",
+   "tags": [
+    {
+     "text": "SLEEPOVER",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "But today, the mayor made a rule. No blankets. Chad can't sleep without his.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "AGE 40",
+     "color": "green"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, sneak him the blanket.",
+   "shot": "giveblanket",
+   "tags": [
+    {
+     "text": "AGE 16",
+     "color": "white"
+    },
+    {
+     "text": "AGE 40",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, what's under your hoodie? I said, dinner.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "AGE 9",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "When it was dark, I tucked him in.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "red"
+    },
+    {
+     "text": "AGE 16",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Then the mayor turned on the light.",
+   "shot": "mayorsays",
+   "tags": [
+    {
+     "text": "AGE 50",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Everybody saw Chad's sign.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "AGE 4",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It got very quiet.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Then the baker pulled out his teddy bear.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "AGE 5",
+     "color": "red"
+    },
+    {
+     "text": "AGE 16",
+     "color": "white"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Everybody had brought something. Everybody!",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Even the mayor. He had a rubber duck.",
+   "shot": "nohat",
+   "tags": [
+    {
+     "text": "AGE 3",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So there's only one grown-up left in this town.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "It's the pigeon. So he's in charge. Bedtime's at six.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "AGE 85",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "The pigeon's in charge! Now what?",
+  "a": "Go to bed at six",
+  "b": "Make the pigeon giggle"
+ },
+ "short": true
+}

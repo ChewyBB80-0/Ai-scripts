@@ -1,0 +1,170 @@
+{
+ "title": "In this town, Chad saved everybody with one long rope",
+ "follows": "Send Chad back in",
+ "logic": "Because Chad's map got the whole town lost in the woods, he has to go back in and get them. I tie a rope to him so he can't get lost. He finds everybody and they hold on, and Granny pulls so hard that their shoes turn into wheels, and the whole town rolls home. Chad is finally the one who knows the way. But nobody can stop.",
+ "setups": [
+  {
+   "what": "the whole town is lost",
+   "shown": 2,
+   "matters": 14
+  },
+  {
+   "what": "the rope so Chad can't get lost",
+   "shown": 6,
+   "matters": 11
+  }
+ ],
+ "caption": "He really did know a shortcut 🛞 You pick what floats tomorrow.",
+ "refrain": "I know a shortcut.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, how lost you are floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad's map got the whole town lost in the woods, up the hill.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And they're all at a hundred percent.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "LOST 100%",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, send Chad back in to get them.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "He said, easy. I know a shortcut.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "But he gets lost, too. So I tied a long rope to him.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "It got dark. I waited. Nothing.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "Then somebody pulled on the rope.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He'd found the baker. And the mailman. He'd found everybody!",
+   "shot": "forestback",
+   "tags": []
+  },
+  {
+   "say": "Two hundred people, all holding one rope.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "200 PEOPLE",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So down in town, Granny pulled. She's stronger than she looks.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "She pulled so hard, their shoes turned into wheels!",
+   "shot": "feet",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "And everybody came flying down the hill, into town!",
+   "shot": "race",
+   "tags": [
+    {
+     "text": "WHEE",
+     "color": "green"
+    },
+    {
+     "text": "WHEE",
+     "color": "green"
+    },
+    {
+     "text": "WHEE",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Everybody's home! They all yelled, thank you, Chad!",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, told you. I know a shortcut.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "LOST 0%",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But nobody knows how to stop.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "What floats tomorrow?",
+  "a": "What you're thinking",
+  "b": "The age you act"
+ },
+ "last": true,
+ "short": true
+}
