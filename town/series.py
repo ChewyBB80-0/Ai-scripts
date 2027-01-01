@@ -116,7 +116,21 @@ def parse_vote(text, options):
     if m and not re.match(r"\W*A\s+[a-z]", t):                          # "A banana lol" is a sentence, not a vote
         return m.group(1).lower()
     hits = [k for k, opt in zip("ab", options) if opt.lower() in t.lower()]
+    if not hits:                            # "TURN BACK we don't even know him", for "Turn back right now"
+        low = re.sub(r"[^\w\s]", "", t.lower())
+        hits = [k for k, opt in zip("ab", options) if re.search(rf"(?<!dont )(?<!not )(?<!never )\b{re.escape(_start(opt))}\b", low)]
     return hits[0] if len(hits) == 1 else None
+
+
+def _start(option):
+    """The first words of a vote option, up to its second word that says something: "take the throne", "turn back"."""
+    out, telling = [], 0
+    for w in re.sub(r"[^\w\s]", "", option.lower()).split():
+        out.append(w)
+        telling += w not in {"a", "an", "and", "the", "to", "of", "in", "on", "it", "him", "her", "them", "my", "his", "me", "with", "for", "be", "is", "do"}
+        if telling == 2:
+            break
+    return " ".join(out)
 
 
 def tally(comments, options):

@@ -28,6 +28,11 @@ class Buffer:
             c = lambda i, who, text, own=False, parent=None: {"node": {"id": i, "text": text, "publishedAt": f"2027-01-01T0{i}", "isOwnEngagement": own, "parentId": parent, "author": {"username": who}}}
             return answer(200, {"data": {"engagementInboxByPostIds": {"pageInfo": {"hasNextPage": n == 0, "endCursor": "x"}, "edges":
                 [[c("5", "ann", "B"), c("4", "us", "A", own=True), c("3", "bob", "a!!")], [c("2", "ann", "A"), c("1", "cat", "A", parent="3")]][n]}}})
+        if "engagementInboxByChannelIds" in q:
+            self.looks = getattr(self, "looks", 0) + 1; assert json["variables"]["ids"] == ["c1", "c2"]
+            return answer(200, {"data": {"engagementInboxByChannelIds": {"edges": [{"node": {"id": "e1", "text": "B", "publishedAt": "t", "status": "unreplied", "isOwnEngagement": False, "parentId": None, "postId": "p2", "publicUrl": "u", "channelId": "c1", "author": {"username": "ann"}}}]}}})
+        if "replyToEngagement" in q:
+            return answer(200, {"data": {"replyToEngagement": {"message": self.refuse} if self.refuse else {"engagement": {"id": "r"}}}})
         if "organizations" in q: return answer(200, {"data": {"account": {"organizations": [{"id": "o"}]}}})
         if "channels(" in q: return answer(200, {"data": {"channels": [{"id": "c1", "name": "this_series.exe", "displayName": "", "service": "tiktok"},
                                                                        {"id": "c2", "name": "thecarveteran", "displayName": "Car", "service": "tiktok"},
@@ -60,6 +65,11 @@ with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"BUFFER_AP
         said = []; bp.check(acc, said.append); assert not said; fake.status = "error"; bp.check(acc, said.append); bp.check(acc, said.append)
         assert len(said) == 1 and "too long" in said[0], ("a failure is told once", said)
         acc.buffer_tiktok = "somebody_else"; n = len(fake.uploads); fails(lambda: bp.post(acc, v[3], "x"), "0 TikTok channels"); assert len(fake.uploads) == n, "an unknown channel uploads nothing"
+        # the inbox is looked at once in two hours for all channels together, and a refused reply is an error
+        assert [(r["channel"], r["text"], r["post"]) for r in bp.inbox()] == [("this_series.exe", "B", "p2")] and bp.inbox() and fake.looks == 1
+        bp.reply("e1", "hi"); fake.refuse = "not allowed"; fails(lambda: bp.reply("e1", "hi"), "not allowed"); fake.refuse = None
+        assert bp._headers("instagram") == bp._headers()
+        with mock.patch.dict(os.environ, {"BUFFER_API_KEY_INSTAGRAM": "k2"}): assert bp._headers("instagram")["Authorization"] == "Bearer k2" and bp._headers()["Authorization"] == "Bearer k"
         # TikTok comments are votes too: the latest one per person, never our own, never replies to others
         acc.buffer_tiktok = "this_series.exe"; sys.path.insert(0, "town"); import series
         cur = {"video": str(v[0]), "caption": "x", "vote": {"a": "Run", "b": "Hide"}}

@@ -57,6 +57,37 @@ def _save_replied(acc: Account, ids: set):
     p.write_text(json.dumps(sorted(ids)))
 
 
+# ---- every comment we have seen, for the dashboard ---------------------------
+def _seen_path(acc: Account) -> Path:
+    return Path(acc.out_dir) / "comments.json"
+
+
+def _load_seen(acc: Account) -> dict:
+    try:
+        return json.loads(_seen_path(acc).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _see(seen: dict, cid: str, platform: str, user: str, text: str, at: str, video: str = "", link: str = "", reply: str = "", state: str = "") -> None:
+    """Add a viewer's comment, or what became of it. An answer that is already there stays."""
+    old = seen.get(cid) or {}
+    seen[cid] = {"platform": platform, "user": str(user).lstrip("@"), "text": text, "at": at or old.get("at", ""), "video": video or old.get("video", ""),
+                 "link": link or old.get("link", ""), "reply": reply or old.get("reply", ""), "state": state or old.get("state", "")}
+
+
+def _save_seen(acc: Account, seen: dict, keep: int = 300) -> None:
+    newest = sorted(seen.items(), key=lambda kv: kv[1].get("at", ""), reverse=True)[:keep]
+    _seen_path(acc).write_text(json.dumps(dict(newest), ensure_ascii=False), encoding="utf-8")
+
+
+def _titles(acc: Account) -> dict:
+    try:
+        return {v.get("videoId") or v.get("id"): v.get("title", "") for v in json.loads((Path(acc.out_dir) / "channel_stats.json").read_text(encoding="utf-8"))["videos"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def _video_context(acc: Account) -> str:
     """What this channel's videos ARE, for the reply prompt."""
     tags = getattr(acc, "yt_tags", []) or []
@@ -69,12 +100,11 @@ def _video_context(acc: Account) -> str:
     return "one of our short story videos"
 
 
-def _town_story(acc: Account, video_id: str = "", caption: str = "") -> dict | None:
+def _town_story(acc: Account, video_id: str = "", caption: str = "", stem: str = "") -> dict | None:
     """The In This Town episode a comment is on: {title, spoken, vote}. Without it the reply writer knew only
     its character's rusty car, so every reply was about the car. None if it can't be found, never an error."""
     try:
         from town import series
-        stem = ""
         if video_id:
             with open(acc.post_log, encoding="utf-8") as f:
                 stem = next((r[1] for r in csv.reader(f) if len(r) > 3 and r[2] == video_id), "")
@@ -194,10 +224,10 @@ def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
     from youtube_upload import get_authenticated_service
     yt = get_authenticated_service(acc.yt_token)
     me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
-    replied = _load_replied(acc)
+    replied, seen, titles = _load_replied(acc), _load_seen(acc), _titles(acc)
     posted = 0
     req = yt.commentThreads().list(
-        part="snippet", allThreadsRelatedToChannelId=me,
+        part="snippet,replies", allThreadsRelatedToChannelId=me,
         maxResults=50, order="time", textFormat="plainText")
     try:
         while req and posted < limit:
@@ -210,14 +240,20 @@ def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
                     continue
                 top = item["snippet"]["topLevelComment"]
                 cid = top["id"]
-                if cid in replied:
-                    continue
                 snip = top["snippet"]
                 if snip.get("authorChannelId", {}).get("value") == me:
                     replied.add(cid)  # our own comment
                     continue
                 text = snip.get("textOriginal", "")
                 author = snip.get("authorDisplayName", "viewer")
+                ours = next((r["snippet"].get("textOriginal", "") for r in (item.get("replies") or {}).get("comments", [])
+                             if r["snippet"].get("authorChannelId", {}).get("value") == me), "")
+                vid = snip.get("videoId", "")
+                see = lambda reply="", state="": _see(seen, cid, "YouTube", author, text, snip.get("publishedAt", ""), titles.get(vid, ""),
+                                                      f"https://www.youtube.com/watch?v={vid}&lc={cid}", reply, state)
+                see(ours, "replied" if ours else "skipped" if cid in replied else "")
+                if cid in replied:
+                    continue
                 context = _video_context(acc)
                 if getattr(acc, "content_type", "story") == "town":
                     context = _town_context(_town_story(acc, video_id=snip.get("videoId", "")), text)
@@ -226,6 +262,7 @@ def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
                     print(f"[YT] skipped @{author}")
                     if not dry_run:
                         replied.add(cid)  # or it is sent to the paid model again every hour
+                        see(state="skipped")
                     continue
                 if dry_run:
                     _preview("YT", author, text, reply, acc)
@@ -235,11 +272,57 @@ def reply_youtube(acc: Account, limit: int, dry_run: bool) -> int:
                     }).execute()
                     print(f"[YT] replied to @{author}")
                     replied.add(cid)
+                    see(reply, "replied")
                 posted += 1
                 time.sleep(1)
             req = yt.commentThreads().list_next(req, resp)
     finally:
         _save_replied(acc, replied)
+        if not dry_run:
+            _save_seen(acc, seen)
+    return posted
+
+
+# ---- TikTok, through Buffer ---------------------------------------------------
+def reply_tiktok(acc: Account, limit: int, dry_run: bool) -> int:
+    want = (getattr(acc, "buffer_tiktok", "") or "").lower().lstrip("@")
+    if not want:
+        return 0
+    import buffer_post
+    rows = [r for r in buffer_post.inbox("tiktok") if str(r["channel"]).lower().lstrip("@") == want]
+    stems = {r["id"]: r["video"] for r in buffer_post.sent(acc) if r.get("id")}
+    replied, seen, posted = _load_replied(acc), _load_seen(acc), 0
+    try:
+        for r in rows:
+            if r["own"] or r["parent"] or not r["text"].strip():
+                continue
+            cid, stem = "tt:" + r["id"], stems.get(r["post"], "")
+            story = _town_story(acc, stem=stem) if getattr(acc, "content_type", "story") == "town" else None
+            see = lambda reply="", state="": _see(seen, cid, "TikTok", r["user"], r["text"], r["at"], (story or {}).get("title") or stem.replace("_", " "), r["link"] or "", reply, state)
+            see(state="replied" if r["status"] in ("replied", "replying") else "")
+            if posted >= limit or cid in replied or r["status"] != "unreplied":
+                continue
+            context = _town_context(story, r["text"]) if getattr(acc, "content_type", "story") == "town" else _video_context(acc)
+            reply = _generate_reply(r["text"], context, r["user"], acc)
+            if not reply:
+                print(f"[TT] skipped @{r['user']}")
+                if not dry_run:
+                    replied.add(cid)
+                    see(state="skipped")
+                continue
+            if dry_run:
+                _preview("TT", r["user"], r["text"], reply, acc)
+            else:
+                replied.add(cid)              # before it is sent: if the answer is lost, no reply is better than the same one twice
+                buffer_post.reply(r["id"], reply)
+                print(f"[TT] replied to @{r['user']}")
+                see(reply, "replied")
+            posted += 1
+            time.sleep(1)
+    finally:
+        if not dry_run:
+            _save_replied(acc, replied)
+            _save_seen(acc, seen)
     return posted
 
 
@@ -248,29 +331,32 @@ def reply_instagram(acc: Account, limit: int, dry_run: bool) -> int:
     ig_user, token = acc.ig_user_id, acc.ig_token
     if not (ig_user and token):
         return 0
-    replied = _load_replied(acc)
+    replied, seen = _load_replied(acc), _load_seen(acc)
     posted = 0
     media = requests.get(f"{IG_GRAPH}/{ig_user}/media",
-                         params={"fields": "id,caption", "limit": 25,
+                         params={"fields": "id,caption,permalink", "limit": 25,
                                  "access_token": token}, timeout=30).json()
     try:
         for m in media.get("data", []):
             if posted >= limit:
                 break
             cres = requests.get(f"{IG_GRAPH}/{m['id']}/comments",
-                                params={"fields": "id,text,username,from",
+                                params={"fields": "id,text,username,from,timestamp",
                                         "access_token": token}, timeout=30).json()
             for c in cres.get("data", []):
                 if posted >= limit:
                     break
                 cid = c["id"]
-                if cid in replied:
-                    continue
                 if c.get("from", {}).get("id") == ig_user:
                     replied.add(cid)  # our own comment
                     continue
                 text = c.get("text", "")
                 author = c.get("username", "viewer")
+                see = lambda reply="", state="": _see(seen, cid, "Instagram", author, text, c.get("timestamp", ""), (m.get("caption") or "").split("\n")[0][:90],
+                                                      m.get("permalink", ""), reply, state)
+                see()
+                if cid in replied:
+                    continue
                 context = (m.get("caption") or "")[:60]
                 if getattr(acc, "content_type", "story") == "town":
                     context = _town_context(_town_story(acc, caption=m.get("caption") or ""), text)
@@ -279,6 +365,7 @@ def reply_instagram(acc: Account, limit: int, dry_run: bool) -> int:
                     print(f"[IG] skipped @{author}")
                     if not dry_run:
                         replied.add(cid)  # or it is sent to the paid model again every hour
+                        see(state="skipped")
                     continue
                 if dry_run:
                     _preview("IG", author, text, reply, acc)
@@ -289,12 +376,15 @@ def reply_instagram(acc: Account, limit: int, dry_run: bool) -> int:
                     if rr.ok:
                         print(f"[IG] replied to @{author}")
                         replied.add(cid)
+                        see(reply, "replied")
                     else:
                         print(f"[IG] reply failed ({rr.status_code}): {rr.text[:120]}")
                 posted += 1
                 time.sleep(1)
     finally:
         _save_replied(acc, replied)
+        if not dry_run:
+            _save_seen(acc, seen)
     return posted
 
 
@@ -303,7 +393,7 @@ def run(dry_run: bool = False, limit: int | None = None) -> dict:
     limit = limit or config.COMMENT_REPLY_LIMIT_PER_RUN
     totals = {}
     for acc in load_accounts():
-        for platform, fn in (("YouTube", reply_youtube), ("Instagram", reply_instagram)):
+        for platform, fn in (("YouTube", reply_youtube), ("TikTok", reply_tiktok), ("Instagram", reply_instagram)):
             try:
                 n = fn(acc, limit, dry_run)
                 totals[f"{acc.id}/{platform}"] = n

@@ -183,6 +183,7 @@ def build():
                                                    "CREATOR"),
             "posts": _load_posts(out_dir / "post_log.csv"),
             "tt": tt,
+            "comments": [c | {"ch": display} for c in list(_read(out_dir / "comments.json", {}).values())[:150]],
             "ttAuto": bool(acc.buffer_tiktok),
             "ttQueue": tt_queue if has_tiktok else [],
             "ttConnected": bool(has_tiktok or acc.buffer_tiktok),
@@ -202,7 +203,9 @@ def build():
             "fetched": fetched,
             "rpm": RPM, "yppSubs": YPP_SUBS, "yppViews": YPP_VIEWS_90D}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(_TEMPLATE.replace("/*DATA*/", json.dumps(data)), encoding="utf-8")
+    # Strangers' words end up in here. Without a "<" none of them can close the script and start their own.
+    OUT.write_text(
+        _TEMPLATE.replace("/*DATA*/", json.dumps(data).replace("<", "\\u003c")), encoding="utf-8")
     tot = sum(a["totalViews"] + a["ig"].get("totalViews", 0) + a["tt"].get("totalViews", 0) for a in accounts)
     print(f"Live dashboard -> {OUT}  ({len(accounts)} channel(s), {tot} views "
           f"all platforms, {len(hist)} history pts)")
@@ -329,6 +332,7 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
   <button data-t="youtube"><span class="ic" style="color:var(--red)"></span>YouTube</button>
   <button data-t="instagram"><span class="ic" style="color:var(--pink)"></span>Instagram</button>
   <button data-t="tiktok"><span class="ic" style="color:var(--amber)"></span>TikTok</button>
+  <button data-t="comments"><span class="ic" style="color:var(--violet)"></span>Comments</button>
   <button data-t="revenue"><span class="ic" style="color:var(--mint)"></span>Revenue</button>
   <button data-t="assistant"><span class="ic" style="color:var(--mint)"></span>Assistant</button>
  </nav></aside>
@@ -433,6 +437,12 @@ select.range{background:var(--alt);border:1px solid var(--border);color:var(--te
     <div class="note">Only for videos from before Buffer started counting. These numbers are added to the totals.</div></div>
   </section>
 
+  <section class="tab" data-t="comments">
+   <div class="card"><div class="ct">What people wrote — newest first</div>
+    <div id="cmList"></div>
+    <div class="note">YouTube and TikTok. Instagram does not show us its comments yet. TikTok is looked at every two hours, the others every hour.</div></div>
+  </section>
+
   <section class="tab" data-t="revenue">
    <div class="tiles">
     <div class="tile"><div class="v" style="color:var(--mint)" id="ract">$0.00</div><div class="l">Actual revenue booked</div></div>
@@ -511,6 +521,7 @@ function combine(list){
   posts:list.flatMap(a=>a.posts),
   tk, ttAuto:list.some(a=>a.ttAuto),
   ttQueue:list.flatMap(a=>a.ttQueue||[]),
+  comments:list.flatMap(a=>a.comments||[]).sort((x,y)=>String(y.at).localeCompare(String(x.at))),
   ttConnected:list.some(a=>a.ttConnected),
   followers:list.reduce((n,a)=>n+(a.followers||0),0),
   igPro:list.every(a=>a.igPro),
@@ -956,6 +967,11 @@ function render(){
    return `<div class="row"><span class="rank">${i+1}</span><span class="rtitle"><a href="${m.permalink}" target="_blank">${cap}</a> <span class="st live">POSTED ${d}</span>${m.type==='CAROUSEL_ALBUM'?' <span class="pill">carousel — post as Reel</span>':''}</span><span class="rv">${fmt(m.views)}<span class="s">${m.likes}♥ ${m.comments}💬 ${m.shares||0}↗</span></span></div>`;
  }).join(''):'<div class="note">No IG posts found.</div>';
  $('igNote').textContent=IG.fetchedAt?('Live from Instagram API · synced '+new Date(IG.fetchedAt).toLocaleString()):'';
+ // comments tab: strangers' text, so everything goes through esc()
+ $('cmList').innerHTML=D.comments.length?D.comments.slice(0,200).map(c=>{
+   const d=c.at?new Date(c.at).toLocaleDateString([],{month:'short',day:'numeric'}):'',u=/^https:\/\//.test(c.link||'')?c.link:'';
+   return `<div class="row"><span class="rtitle" style="white-space:normal"><b>${esc(c.platform)}</b> · ${esc(c.ch)} · @${esc(c.user)}<br>${esc(c.text)}${c.reply?`<br><span class="note">↳ ${esc(c.reply)}</span>`:''}<br><span class="note">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(c.video)||'open'}</a>`:esc(c.video)}</span></span><span class="rv"><span class="s">${d}<br>${c.reply||c.state==='replied'?'replied':c.state==='skipped'?'no reply needed':'new'}</span></span></div>`;
+ }).join(''):'<div class="note">No comments yet.</div>';
  // tiktok tab
  const tks=[...D.tk.media].sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))),waiting=tks.filter(m=>!m.counted).length;
  const sum=k=>tks.reduce((n,m)=>n+(m[k]||0),0),none=tks.length&&waiting===tks.length;

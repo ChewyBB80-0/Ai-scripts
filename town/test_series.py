@@ -12,6 +12,10 @@ for text, want in {"A": "a", "b": "b", "B!!!": "b", "a 😂": "a", "AAAA": "a", 
                    "A banana lol": None, "a banana?": None, "be nice to chad": None, "both": None, "lol": None, "ab": None,
                    "Absolutely unplug him": None, "I love this": None, "": None, "A or B?": None}.items():
     assert series.parse_vote(text, OPTS) == want, (text, series.parse_vote(text, OPTS), want)
+SHOE = ("Turn back right now", "Stay and help him")
+for text, want in [("TURN BACK WE DONT EVEN KNOW HIM", "a"), ("stay and help the poor guy", "b"), ("don't turn back", None), ("never turn back!!", None), ("turn back no stay and help", None), ("turn it up", None), ("stay", None), ("go back", None)]:
+    assert series.parse_vote(text, SHOE) == want, (text, series.parse_vote(text, SHOE), want)
+assert series.parse_vote("take the L bro", ("Take the throne with me", "Trick a knight to sit")) is None
 assert series.tally([("x", "A"), ("y", "B"), ("x", "B"), ("z", "nice")], OPTS) == {"a": 0, "b": 2}, "latest vote per person"
 
 for f in series.SCRIPTED.glob("*.json"):

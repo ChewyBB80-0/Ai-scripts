@@ -28,8 +28,12 @@ class BufferError(RuntimeError):
     pass
 
 
-def _headers():
-    key = os.environ.get("BUFFER_API_KEY")
+# A second Buffer account may hold the Instagram channels. Without its own key they are looked for in the first one.
+KEYS = {"tiktok": "BUFFER_API_KEY", "instagram": "BUFFER_API_KEY_INSTAGRAM"}
+
+
+def _headers(service="tiktok"):
+    key = os.environ.get(KEYS[service]) or os.environ.get("BUFFER_API_KEY")
     if not key:
         raise BufferError("BUFFER_API_KEY is not set in .env")
     return {"Authorization": f"Bearer {key}"}
@@ -46,11 +50,12 @@ def left():
         return None
 
 
-def _ask(query, **variables):
+def _ask(query, service="tiktok", **variables):
     import requests
-    r = requests.post(API, headers=_headers(), json={"query": query, "variables": variables}, timeout=60)
+    r = requests.post(API, headers=_headers(service), json={"query": query, "variables": variables}, timeout=60)
     try:                                    # how many requests are left this month, so that reading numbers never uses up what posting needs
-        LEFT_FILE.write_text(str(int(r.headers["x-ratelimit-remaining"])), encoding="utf-8")
+        if _headers(service) == _headers():
+            LEFT_FILE.write_text(str(int(r.headers["x-ratelimit-remaining"])), encoding="utf-8")
     except (OSError, KeyError, TypeError, ValueError, AttributeError):
         pass
     try:
@@ -184,6 +189,54 @@ def check(acc, say):
                 _note(acc, r | {"status": p["status"], "link": p.get("externalLink")})
                 if p["status"] == "error":
                     say(f"TikTok did not publish {r['video']}: {(p.get('error') or {}).get('message')}")
+
+
+INBOX_FOR = 2 * 3600       # seconds. One look costs one request for all channels together, so about 360 of the 2,000 a month
+
+
+def _inbox_file(service):
+    return CHANNELS_FILE.with_name(f"buffer_inbox_{service}.json")
+
+
+def inbox(service="tiktok"):
+    """The newest comments on every connected channel of this kind, ours too: [{id, channel, at, user, text, status, own, parent, post, link}].
+    Asked every two hours, and twice a day when few requests are left, because posting needs them more."""
+    file = _inbox_file(service)
+    try:
+        wait = INBOX_FOR if (left() is None or left() >= 500) else 12 * 3600
+        if time.time() - file.stat().st_mtime < wait:
+            return json.loads(file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    if _headers(service) == _headers():
+        mine = [c for c in channels() if c["service"] == service]
+    else:
+        mine = [c | {"organization": o["id"]} for o in _ask("query { account { organizations { id } } }", service)["account"]["organizations"]
+                for c in _ask("query($org: OrganizationId!) { channels(input: {organizationId: $org}) { id name displayName service } }", service, org=o["id"])["channels"]
+                if c["service"] == service]
+    rows, names = [], {c["id"]: c["name"] for c in mine}
+    for org in sorted({c["organization"] for c in mine}):
+        page = _ask("""query($org: OrganizationId!, $ids: [ChannelId!]!) {
+            engagementInboxByChannelIds(input: {organizationId: $org, channelIds: $ids, engagementType: comment}, first: 100) {
+              edges { node { ... on Comment { id text publishedAt status isOwnEngagement parentId postId publicUrl channelId author { username } } } } } }""",
+                    service, org=org, ids=[c["id"] for c in mine if c["organization"] == org])["engagementInboxByChannelIds"]
+        rows += [{"id": c["id"], "channel": names.get(c["channelId"]), "at": c.get("publishedAt") or "", "user": (c.get("author") or {}).get("username") or "viewer",
+                  "text": c.get("text") or "", "status": c.get("status"), "own": bool(c.get("isOwnEngagement")), "parent": c.get("parentId"),
+                  "post": c.get("postId"), "link": c.get("publicUrl")} for c in (e["node"] for e in page["edges"]) if c]
+    try:
+        file.write_text(json.dumps(rows), encoding="utf-8")
+    except OSError:
+        pass
+    return rows
+
+
+def reply(comment_id, text, service="tiktok"):
+    """Answer one comment, as the channel it was left on."""
+    out = _ask("""mutation($input: ReplyToEngagementInput!) { replyToEngagement(input: $input) {
+        ... on ReplyToEngagementSuccess { engagement { id } } ... on MutationError { message } } }""", service,
+               input={"engagementId": comment_id, "engagementType": "comment", "text": text})["replyToEngagement"]
+    if not out.get("engagement"):
+        raise BufferError(f"Buffer refused the reply: {out.get('message')}")
 
 
 def comments(acc, base):
