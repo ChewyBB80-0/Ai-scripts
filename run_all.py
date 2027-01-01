@@ -43,9 +43,8 @@ STEPS = [
     # Re-derives niche hook patterns, but only when they're over a week old --
     # a no-op on almost every run. Feeds story generation (hook_mining.py).
     ["hook_mining.py", "--weekly"],
-    # Builds the weekly long-form compilation (Sundays, if there's enough
-    # unused material). Builds only -- never uploads; the owner reviews first.
-    ["compilation.py", "--weekly"],
+    # The weekly compilation (compilation.py --weekly) is off since 2027-01-01:
+    # none was ever uploaded, and each one is a long render. By hand it still works.
     # Pings on Discord only when a watched video goes live or crosses a view
     # milestone -- silent otherwise, so it stays worth reading.
     ["watch_video.py", "--check"],

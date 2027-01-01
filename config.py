@@ -299,7 +299,9 @@ PARKOUR_META_SHARE = 0.0
 # THEME_WEIGHTS leaving 0.30 unweighted.
 #
 # Start low. Raise it only if the hinted cohort actually retains better.
-TREND_HINT_SHARE = 0.25
+# Off since 2027-01-01: whatever video title was trending on YouTube made no difference
+# (StoryPulse: median 542 views on 12 videos with one, 527 on 49 without).
+TREND_HINT_SHARE = 0.0
 
 # ---------------------------------------------------------------------------
 # TikTok approval gate (added 2026-07-22)
