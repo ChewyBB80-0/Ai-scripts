@@ -42,6 +42,9 @@ ONCE = {"update": (_worlds / "update_video.json", "The new look and the new peop
         "dot": (_worlds / "dot_jar.json", "Dot's jar of secrets", "2027-01-03")}
 LANES |= {name: (first, rule) for name, (first, rule, _) in ONCE.items()}
 SCRIPT_ONLY = {*OTHERS, *ONCE}
+# Stories that take a break: nothing is posted, made or counted until the name is taken out here, then they go on where they were.
+# With a video an hour, YouTube showed about half of them to nobody (2026-12-31, 2027-01-01), so three stories get a part every day, hours apart.
+RESTING = {"hugs", "lies", "hotel", "vending", "shoe", "school"}
 DROPPED = "dropped"        # a story of another world that flopped: no more parts
 WAITING = "waiting"        # what step() returns when a story has no script to go on with
 # Parts written ahead by the owner and Claude. They are used first; the AI writer is only the backup. Two ways to name one:
@@ -903,16 +906,18 @@ def run(acc, post=None, slot_open=True, now=None, say=print, **k):
     last = lambda lane: next((e["posted_at"] for e in [current(lane) or {}, *reversed(load(acc, lane)["history"])] if e.get("posted_at")), "")
     early = lambda lane: now.date().isoformat() < (ONCE[lane][2] if lane in ONCE else OTHERS_FROM if lane in OTHERS else "")
     town_today = any(last(l)[:10] == now.date().isoformat() for l in LANES if l not in SCRIPT_ONLY)
-    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready" and not early(l)),
+    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready" and not early(l) and l not in RESTING),
                    key=lambda l: (l not in ONCE, (l in SCRIPT_ONLY) != town_today, last(l)))
     if ready and slot_open and post:
         step(acc, post, True, now, say=say, lane=ready[0], **k)
     def due(lane):
         cur = current(lane)
         return cur is None or (cur["status"] == "posted" and now >= datetime.fromisoformat(cur["posted_at"]) + timedelta(hours=VOTE_HOURS))
-    todo = sorted((l for l in LANES if due(l)), key=lambda l: (load(acc, l).get("tried", ""), last(l)))
+    todo = sorted((l for l in LANES if l not in RESTING and due(l)), key=lambda l: (load(acc, l).get("tried", ""), last(l)))
     for lane in LANES:
-        if lane not in todo and lane not in ready[:1]:
+        if lane in RESTING:
+            say(f"[{acc.id}] {lane or 'battery'}: takes a break")
+        elif lane not in todo and lane not in ready[:1]:
             step(acc, None, False, now, say=say, lane=lane, **k)          # only says where it is
     for lane in todo:
         state = load(acc, lane)

@@ -227,6 +227,7 @@ with tempfile.TemporaryDirectory() as d:
         return series.day_one(acc, part)
     assert stats(0) is None and stats(5) == 132 and stats(1100) == 1227, "nobody saw it, really few, and normal"
 # --- several stories side by side: a simulated week, one run an hour
+resting, series.RESTING = series.RESTING, set()          # first with all of them, later with the ones that take a break
 for first, premise in series.LANES.values():
     e = json.loads(first.read_text(encoding="utf-8")); assert e["vote"] and premise
 every_lane = dict(series.LANES)
@@ -307,6 +308,18 @@ with tempfile.TemporaryDirectory() as d:
             got = [(w.hour, l) for w, l in few if w.date() == (t0 + timedelta(days=n)).date()]
             assert [h for h, _ in got] == [12, 16, 20] and [l in ("", "hugs", "lies") for _, l in got] == [True, False, False], ("one town story and two others a day", got)
         assert {l for _, l in few[:9]} == set(series.LANES), "everybody has a turn within three days"
+        with tempfile.TemporaryDirectory() as d4:                   # the same with the stories that take a break now
+            acc.out_dir, series.RESTING, few, notes = d4, resting, [], []
+            assert resting < set(series.LANES) and len(set(series.LANES) - resting) == real["daily_target"]
+            for hour in range(24*min(written, 4)):
+                now = t0 + timedelta(hours=hour); today = [x for x in few if x[0].date() == now.date()]
+                slot = real["post_after_hour"] <= now.hour < real["post_before_hour"] and len(today) < real["daily_target"] and (not few or now - few[-1][0] >= timedelta(hours=real["min_gap_hours"]))
+                series.run(acc, post=lambda v, t: few.append((now, lane_of(t))) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=count, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=notes.append)
+            for n in range(min(written, 4)):
+                got = [l for w, l in few if w.date() == (t0 + timedelta(days=n)).date()]
+                assert sorted(got) == sorted(set(series.LANES) - resting), ("the same three stories every day", n, got)
+            assert not any(series.load(acc, l)["current"] for l in resting) and any("takes a break" in x for x in notes)
+            series.RESTING = set()
         acc.out_dir = d
     with tempfile.TemporaryDirectory() as d2:                       # the day before they start: videos are made, only the town posts
         acc.out_dir, series.OTHERS_FROM, before, start = d2, "2027-01-05", [], series.OTHERS_FROM
