@@ -1,0 +1,108 @@
+{
+ "title": "In this world, everybody got to be the hero",
+ "follows": "Make everybody a hero",
+ "logic": "Because every new hero wakes up something bigger, the sun is awake at two in the morning. I make everybody a hero so the machine runs out of swords and can't pick anybody else. They wake up everything, but everything asks what the emergency is, and there isn't one, so they all go back to bed. Then the empty machine has a new button.",
+ "setups": [
+  {
+   "what": "every new hero wakes up something bigger",
+   "shown": 2,
+   "matters": 10
+  },
+  {
+   "what": "nobody can sleep because of the sun",
+   "shown": 5,
+   "matters": 13
+  }
+ ],
+ "caption": "What's the emergency? Um. 🗡️ You pick if we press it.",
+ "refrain": "I pressed orange.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this world, a vending machine picks the hero.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "And every new hero wakes up something bigger.",
+   "shot": "vengot",
+   "tags": []
+  },
+  {
+   "say": "First a monster. Then the moon.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "Then last night, hero number three woke up the sun.",
+   "shot": "vendoom",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It's two in the morning, and nobody can sleep.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "You picked, make everybody a hero.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "When it runs out of swords, it can't make any more heroes.",
+   "shot": "vensword",
+   "tags": []
+  },
+  {
+   "say": "So everybody in town got one.",
+   "shot": "venline",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Even the guy who'd waited nineteen years. He cried.",
+   "shot": "vencry",
+   "tags": []
+  },
+  {
+   "say": "And we woke up everything. The mountains. The sea.",
+   "shot": "venrise",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The mountains said, what's the emergency?",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "I said, um. There isn't one.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "So they all went back to bed. Even the sun.",
+   "shot": "venstare",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And the machine was empty. Just one new button.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "It only says, don't.",
+   "shot": "venface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "There's a new button! Now what?",
+  "a": "Press it",
+  "b": "Ask the monster first",
+  "shot": "venvote"
+ },
+ "short": true
+}

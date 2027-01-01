@@ -194,6 +194,11 @@ assert broken(lambda b: b[3].update(say="My teacher lied yesterday.")) == "", "a
 def setups(new): e = copy.deepcopy(model); e["setups"] = new; return " ".join(story_problems(e))
 assert "at least 3" in setups([]) and "earlier beat" in setups([{"what": "x", "shown": 9, "matters": 3}]) and "beat numbers" in setups([{"what": "x"}])
 assert "three beats in a row" in broken(lambda b: [x.update(shot="calm") for x in b[4:7]]) and "third of the way" in broken(lambda b: next(q for q in b if "Then one day" in q["say"]).update(say="Chad has ten lies."))
+# parts written by hand may be half as long, but only when they say so
+brief = json.loads((series.SCRIPTED / "school" / "part4_zero.json").read_text(encoding="utf-8"))
+assert brief["short"] is True and story_problems(brief) == []
+assert "spoken words" in " ".join(story_problems({**brief, "short": False})) and "spoken words" in " ".join(story_problems({**brief, "beats": brief["beats"][:8]}))
+assert "spoken words" in " ".join(story_problems({**model, "short": True})), "a long story is not a short one"
 from make import check, vote_beats
 two = {"beats": [{"say": "x", "shot": "roof", "tags": [{"text": "25%", "color": "gold"}, {"text": "30%", "color": "green"}]}, {"say": "y", "shot": "chadsays", "tags": [{"text": "100%", "color": "green"}]}], "vote": {"a": "p", "b": "q"}}
 assert vote_beats(two)[0]["tags"][0]["text"] == "25%", "the popup shows the narrator's own sign"

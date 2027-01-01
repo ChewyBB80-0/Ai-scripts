@@ -1,0 +1,108 @@
+{
+ "title": "In this kingdom, I told the king I was his shoe",
+ "follows": "Tell him the truth",
+ "logic": "Because in this kingdom you turn into what you deserve, I really was the king's shoe. The king thinks I stole his crown, so I tell him the truth, and I prove it with something only his shoe could know. He believes me and invites me to his birthday. But on your birthday you turn into what you deserve, and he yells at everybody.",
+ "setups": [
+  {
+   "what": "you turn into what you deserve on your birthday",
+   "shown": 1,
+   "matters": 12
+  },
+  {
+   "what": "I was the king's shoe",
+   "shown": 2,
+   "matters": 11
+  }
+ ],
+ "caption": "Only his shoe would know about the cheese 🧀 You pick how we save the king.",
+ "refrain": "You turn into what you deserve.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, every birthday, you turn into what you deserve.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "I was lazy, so I was the king's left shoe for a while.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "But last night, a thief took the king's crown.",
+   "shot": "shothief",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "I got it back. And the king saw me holding it.",
+   "shot": "shostairs",
+   "tags": []
+  },
+  {
+   "say": "He yelled, so it was you!",
+   "shot": "shoboy",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, tell him the truth.",
+   "shot": "shoboy",
+   "tags": []
+  },
+  {
+   "say": "I said, sir, I was your shoe.",
+   "shot": "shome",
+   "tags": []
+  },
+  {
+   "say": "He said, that's the worst excuse I've ever heard.",
+   "shot": "shostairs",
+   "tags": []
+  },
+  {
+   "say": "So I said, your feet smell like cheese.",
+   "shot": "shofoot",
+   "tags": []
+  },
+  {
+   "say": "It got very quiet.",
+   "shot": "shodark",
+   "tags": []
+  },
+  {
+   "say": "He said, only my shoe would know that.",
+   "shot": "shotie",
+   "tags": []
+  },
+  {
+   "say": "My shoe would never rob me. Sorry! Come to my birthday party!",
+   "shot": "shostairs",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "It's tomorrow. And then I remembered the rule.",
+   "shot": "shoboy",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "He yells at everybody, all day long.",
+   "shot": "shofoot",
+   "tags": []
+  },
+  {
+   "say": "So what's he going to turn into?",
+   "shot": "shopair",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "His birthday's tomorrow! Now what?",
+  "a": "Teach him to be nice",
+  "b": "Cancel his birthday",
+  "shot": "shovote"
+ },
+ "short": true
+}

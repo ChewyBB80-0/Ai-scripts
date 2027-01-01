@@ -1,0 +1,108 @@
+{
+ "title": "In this world, I unplugged the sun by accident",
+ "follows": "Unplug the machine",
+ "logic": "Because every new hero wakes up something bigger, the sun is awake at two in the morning. I unplug the machine so it can't pick anybody else. But the sun is on the same plug, so it goes dark and stays dark. I have to plug it back in, and then the machine has a new button.",
+ "setups": [
+  {
+   "what": "every new hero wakes up something bigger",
+   "shown": 2,
+   "matters": 6
+  },
+  {
+   "what": "the sun is awake at night",
+   "shown": 4,
+   "matters": 8
+  }
+ ],
+ "caption": "Same plug. Who does that? 🔌 You pick if we press it.",
+ "refrain": "I pressed orange.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this world, a vending machine picks the hero.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "And every new hero wakes up something bigger.",
+   "shot": "vengot",
+   "tags": []
+  },
+  {
+   "say": "First a monster. Then the moon.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "Then last night, hero number three woke up the sun.",
+   "shot": "vendoom",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It's two in the morning, and nobody can sleep.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "You picked, unplug the machine. So it can't pick anybody else.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "I pulled the plug, and it went dark.",
+   "shot": "vendark",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And then the sun went out, too.",
+   "shot": "venmoon",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "They were on the same plug.",
+   "shot": "venface",
+   "tags": []
+  },
+  {
+   "say": "Everybody slept great. Even the monster.",
+   "shot": "vengiant",
+   "tags": []
+  },
+  {
+   "say": "But then it was lunchtime, and it was still dark.",
+   "shot": "venmoon",
+   "tags": []
+  },
+  {
+   "say": "So I had to plug it back in.",
+   "shot": "venpress",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "The sun came up. Everybody cheered.",
+   "shot": "venstare",
+   "tags": []
+  },
+  {
+   "say": "But now the machine has a new button.",
+   "shot": "venshow",
+   "tags": []
+  },
+  {
+   "say": "It only says, don't.",
+   "shot": "venface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "There's a new button! Now what?",
+  "a": "Press it",
+  "b": "Ask the monster first",
+  "shot": "venvote"
+ },
+ "short": true
+}

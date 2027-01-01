@@ -1,0 +1,106 @@
+{
+ "title": "In this hotel, everybody knew who I was except me",
+ "follows": "Ask Walter first",
+ "logic": "Because everything you forget ends up in room 13, a suitcase with my name in there means I forgot something. Walter knows what: I lived here when I was four, and he and the manager are my grandparents. So the table for two becomes a table for three. But in the suitcase there's a key to a room that doesn't exist.",
+ "setups": [
+  {
+   "what": "a suitcase with my name",
+   "shown": 2,
+   "matters": 13
+  },
+  {
+   "what": "I've never been here before this job",
+   "shown": 3,
+   "matters": 9
+  }
+ ],
+ "caption": "You forget a lot when you're four 🧳 You pick where I look next.",
+ "refrain": "Everything you forget ends up in room 13.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this hotel, everything you forget ends up in room 13.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "Last night, I found a suitcase in there, with my name on it.",
+   "shot": "hbear",
+   "tags": []
+  },
+  {
+   "say": "But I've never been here before this job.",
+   "shot": "hdesk",
+   "tags": []
+  },
+  {
+   "say": "You picked, ask old Walter. He's been here for fifty years.",
+   "shot": "holdman",
+   "tags": []
+  },
+  {
+   "say": "He said, oh, you've been here before. You were four.",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "I said, I'd remember that.",
+   "shot": "hface",
+   "tags": []
+  },
+  {
+   "say": "He said, that's what room 13 is for, kid.",
+   "shot": "hdoor",
+   "tags": []
+  },
+  {
+   "say": "He said, you ran down this hallway every single day.",
+   "shot": "hrun",
+   "tags": []
+  },
+  {
+   "say": "Your grandma always yelled, no running!",
+   "shot": "hboss",
+   "tags": []
+  },
+  {
+   "say": "I said, my grandma? And he pointed at the manager.",
+   "shot": "hsmile",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And she's married to Walter. So Walter's my grandpa!",
+   "shot": "holdsays",
+   "tags": []
+  },
+  {
+   "say": "So that night, they put out a plate for me, too.",
+   "shot": "hdinner",
+   "tags": []
+  },
+  {
+   "say": "Then I opened the suitcase. There was only a key.",
+   "shot": "hbear",
+   "tags": []
+  },
+  {
+   "say": "For room fourteen.",
+   "shot": "hface",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And this hotel doesn't have a room fourteen.",
+   "shot": "hhall",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "There's no room 14! Now what?",
+  "a": "Look for room 14",
+  "b": "Ask my grandma",
+  "shot": "hvote"
+ },
+ "short": true
+}

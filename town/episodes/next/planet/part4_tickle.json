@@ -1,0 +1,124 @@
+{
+ "title": "On this planet, nobody is ticklish except me",
+ "follows": "Tickle somebody, fast",
+ "logic": "Because gravity only works while somebody laughs and it's quiet, I have to make somebody laugh. I tickle the aliens, but they aren't ticklish. They try it on me, and I am, so I laugh, and that counts too. We come down. But they love laughing at me so much that they hid my spaceship.",
+ "setups": [
+  {
+   "what": "gravity needs somebody laughing",
+   "shown": 1,
+   "matters": 11
+  },
+  {
+   "what": "aliens are not ticklish",
+   "shown": 6,
+   "matters": 10
+  }
+ ],
+ "caption": "They asked me what tickling is. Big mistake 👽 You pick how I get my ship back.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "And right now, nobody is. So we're up here.",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 90 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, tickle somebody, fast.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "So I tickled an alien. He said, what are you doing?",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "I tickled Gork, under his tiny hat. Nothing.",
+   "shot": "pmute",
+   "tags": []
+  },
+  {
+   "say": "But then I got it. Aliens are not ticklish.",
+   "shot": "pcrowd",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "They said, what's tickling?",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "So I told them how it works.",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "And they all tried it on me.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UH OH",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "I'm very, very ticklish.",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "So I was laughing. And that counts, too!",
+   "shot": "plaugh",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "We all came down.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I said, great. Now I'm going home!",
+   "shot": "pleave",
+   "tags": []
+  },
+  {
+   "say": "But my spaceship was gone.",
+   "shot": "pface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "I said, did you hide it?",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "And everybody giggled.",
+   "shot": "psnort",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "They hid my spaceship! Now what?",
+  "a": "Look under Gork's hat",
+  "b": "Pretend I love it here",
+  "shot": "pvote"
+ },
+ "short": true
+}

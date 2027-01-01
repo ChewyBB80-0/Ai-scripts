@@ -39,8 +39,8 @@ for m in MOUTHS:
     # the street
     SHOTS[f"longstreet_{m}"] = ((lambda m=m: (hero((MAIN - 0.15, -1.6, 0), 5, arms=(16, 16), mouth=m), main_street())), [(1.0, (MAIN - 0.15, -1.2, 2.5), 0.2)],
                                 ((MAIN + 0.75, -5.6, 0.75), (MAIN + 0.05, 4.0, 2.05), 34), "day")
-    SHOTS[f"heroface_{m}"] = ((lambda m=m: (hero((MAIN, -2.0, 0), 7, arms=(12, 12), mouth=m), main_street(walkers=False))), [], ((MAIN + 0.3, -4.1, 1.62), (MAIN + 0.02, -2.0, 1.72), 52), "day")
-    SHOTS[f"chadface_{m}"] = ((lambda m=m: (chad((MAIN, -2.0, 0), -9, arms=(12, 12), mouth=m), main_street(walkers=False))), [], ((MAIN - 0.34, -4.1, 1.5), (MAIN, -2.0, 1.74), 52), "day")
+    SHOTS[f"heroface_{m}"] = ((lambda m=m: (hero((MAIN, -2.0, 0), 7, arms=(12, 12), mouth=m), main_street(walkers=False))), [], ((MAIN + 0.3, -4.1, 1.62), (MAIN + 0.02, -2.0, 1.57), 52), "day")
+    SHOTS[f"chadface_{m}"] = ((lambda m=m: (chad((MAIN, -2.0, 0), -9, arms=(12, 12), mouth=m), main_street(walkers=False))), [], ((MAIN - 0.34, -4.1, 1.5), (MAIN, -2.0, 1.57), 52), "day")
     # places seen another way
     def mayorlow(m=m): SHOTS[f"cityhall_{m}"][0]()
     SHOTS[f"mayorlow_{m}"] = (mayorlow, [], ((801.75, -0.9, 1.5), (799.95, 2.6, 2.35), 40), "day")

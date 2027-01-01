@@ -1,0 +1,108 @@
+{
+ "title": "In this kingdom, somebody's grandma is king now",
+ "follows": "Give him the old throne",
+ "logic": "Because whoever sits on the throne is king, giving the old throne away means giving away the job. The man's grandma sits on it, so she is king, but she doesn't want it, she has soup on the stove. So tomorrow there's a race for the throne, and the mop boy has to win it.",
+ "setups": [
+  {
+   "what": "whoever sits on the throne is king",
+   "shown": 1,
+   "matters": 7
+  },
+  {
+   "what": "everybody has a chair",
+   "shown": 2,
+   "matters": 14
+  }
+ ],
+ "caption": "Law one. Bedtime is at seven 👑 You pick how I win the race.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "I'm the mop boy. I was king once, and everybody got a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "But today, the man who built our new throne wants his money.",
+   "shot": "kguards",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And we don't have any.",
+   "shot": "kcry",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, give him the old throne.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "The man said, deal! And he took it home to his grandma.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "She said, ooh, a chair. And she sat down.",
+   "shot": "kgasp",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "So now our king is somebody's grandma.",
+   "shot": "knightsays",
+   "tags": []
+  },
+  {
+   "say": "She sends us her laws in the mail.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "Law one. Bedtime is at seven.",
+   "shot": "kingsleep",
+   "tags": []
+  },
+  {
+   "say": "Law two. Eat your soup.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "Then she wrote, being king is boring. You can have it back.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "So tomorrow, everybody races for the throne.",
+   "shot": "kempty",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "If a mean knight wins, he'll take our chairs away.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "And the knights are really fast. I have a mop.",
+   "shot": "kmop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "The race is tomorrow! Now what?",
+  "a": "Make the floor slippery",
+  "b": "Ride on my mop",
+  "shot": "kvote"
+ },
+ "short": true
+}

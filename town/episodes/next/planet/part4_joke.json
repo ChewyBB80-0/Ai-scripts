@@ -1,0 +1,118 @@
+{
+ "title": "On this planet, I forgot the end of my only joke",
+ "follows": "Tell the chicken joke",
+ "logic": "Because gravity only works while somebody laughs and it's quiet, I have to be funny. I tell my only joke but forget the end. They love it when my day goes wrong, so that is what makes them laugh, and we come down. But they love it so much that they don't want me to leave, so they hid my spaceship.",
+ "setups": [
+  {
+   "what": "gravity needs laughing",
+   "shown": 1,
+   "matters": 11
+  },
+  {
+   "what": "it's my only joke",
+   "shown": 3,
+   "matters": 8
+  }
+ ],
+ "caption": "Why did the chicken cross the road? No, really, does anybody know? 🐔 You pick how I get my ship back.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "And right now, nobody is. So we're up here.",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 90 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, tell the chicken joke. It's the only joke I know.",
+   "shot": "pchicken",
+   "tags": []
+  },
+  {
+   "say": "I said, why did the chicken cross the road?",
+   "shot": "pjoke",
+   "tags": []
+  },
+  {
+   "say": "Everybody waited. Even Gork, in his tiny hat.",
+   "shot": "pmute",
+   "tags": []
+  },
+  {
+   "say": "But then, I forgot the end.",
+   "shot": "pface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "We went up a little more.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 200 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I yelled, I only know one joke, and I can't even finish it!",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "Somebody snorted.",
+   "shot": "psnort",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "They love it when my day goes wrong.",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "So they all laughed, and we all came down.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "I said, great. Now I'm going home!",
+   "shot": "pleave",
+   "tags": []
+  },
+  {
+   "say": "But my spaceship was gone.",
+   "shot": "pface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "I said, did you hide it? Nobody said a word.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "And then somebody giggled.",
+   "shot": "psnort",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "They hid my spaceship! Now what?",
+  "a": "Look under Gork's hat",
+  "b": "Pretend I love it here",
+  "shot": "pvote"
+ },
+ "short": true
+}

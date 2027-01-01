@@ -232,6 +232,7 @@ FACES = ("kingsit", "kherosit", "kheroface", "kingsays", "knightsays", "pface", 
          "carsleep", "chadsays", "grannysays", "shock", "mayorsays", "pigeonsays", "heroface", "chadface", "longstreet", "calm", "jogger", "win", "fry")      # good first pictures
 
 WORDS, BEATS = (150, 225), (24, 38)
+SHORT_WORDS, SHORT_BEATS = (80, 150), (13, 24)      # parts written by hand with "short": true: viewers leave in the first third, so these start in the problem
 TROUBLE = re.compile(r"^(then|but|until|one (?:day|morning|night)|that (?:day|night|morning)|so one|suddenly)\b|\b(then one|one (?:day|morning|night|afternoon)|until|but then|then,? (?:i|he|she|it|the|chad|granny|my|everybody|everyone)|but (?:yesterday|today|last|this)|last (?:night|week|monday|tuesday|friday)|yesterday)\b", re.I)
 
 
@@ -240,14 +241,16 @@ def story_problems(ep):
     beats, bad = ep["beats"], []
     sizes = [len(b["say"].split()) for b in beats]
     total, shots = sum(sizes), [b["shot"] for b in beats]
-    if not WORDS[0] <= total <= WORDS[1]:
-        bad.append(f"it has {total} spoken words; it must have {WORDS[0] + 15} to {WORDS[1] - 15}")
-    if not BEATS[0] <= len(beats) <= BEATS[1]:
-        bad.append(f"it has {len(beats)} beats; it must have {BEATS[0] + 2} to {BEATS[1] - 4}, one short sentence each")
+    short = ep.get("short") is True
+    lengths, counts, pictures, links = (SHORT_WORDS, SHORT_BEATS, 8, 2) if short else (WORDS, BEATS, 10, 3)
+    if not lengths[0] <= total <= lengths[1]:
+        bad.append(f"it has {total} spoken words; it must have {lengths[0] + 15} to {lengths[1] - 15}")
+    if not counts[0] <= len(beats) <= counts[1]:
+        bad.append(f"it has {len(beats)} beats; it must have {counts[0] + 2} to {counts[1] - 4}, one short sentence each")
     if max(sizes) > 15:
         bad.append(f"split this beat, it is too long: \"{beats[sizes.index(max(sizes))]['say']}\"")
-    if len(set(shots)) < 10:
-        bad.append(f"it uses only {len(set(shots))} different shots; use at least 11")
+    if len(set(shots)) < pictures:
+        bad.append(f"it uses only {len(set(shots))} different shots; use at least {pictures + 1}")
     for s in sorted(set(shots)):
         if shots.count(s) > 5:
             bad.append(f"the shot '{s}' is used {shots.count(s)} times; 4 is the most")
@@ -275,8 +278,8 @@ def story_problems(ep):
             bad.append(f"setup \"{x.get('what')}\": it must be shown in an earlier beat than the one where it matters")
         elif shown <= len(beats)*0.45 and matters - shown >= 4:
             good += 1
-    if good < 3:
-        bad.append("list at least 3 'setups': things shown in the first part of the story that cause or solve something at least 4 beats later")
+    if good < links:
+        bad.append(f"list at least {links} 'setups': things shown in the first part of the story that cause or solve something at least 4 beats later")
     return bad
 
 

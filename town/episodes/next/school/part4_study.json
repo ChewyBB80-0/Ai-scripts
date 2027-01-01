@@ -1,0 +1,108 @@
+{
+ "title": "In this school, I finally got a power",
+ "follows": "Study all night",
+ "logic": "Because your grade is your power, a zero means I have none, and Nova's hundred means she can fly. I study all night and get a one, so I have my first tiny power. But Nova forgets to write her name, and no name means no points, so she gets a zero, so she can't fly anymore, and she falls.",
+ "setups": [
+  {
+   "what": "your grade is your power",
+   "shown": 1,
+   "matters": 9
+  },
+  {
+   "what": "no name means no points",
+   "shown": 4,
+   "matters": 14
+  }
+ ],
+ "caption": "I can make a pencil roll. Slowly ✏️ You pick how I help Nova.",
+ "refrain": "I've never passed a test.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this school, your grade is your power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Nova always gets a hundred, so she can fly.",
+   "shot": "granova",
+   "tags": []
+  },
+  {
+   "say": "I always get a zero. But whoever sits next to me gets stronger.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "But today's the big test. New grades. And no name, no points.",
+   "shot": "grateach",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, study all night.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "The spoon kid stayed up with me. He bent spoons into numbers.",
+   "shot": "graspoons",
+   "tags": []
+  },
+  {
+   "say": "In the morning, I was so tired, I only answered one question.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "But it was right!",
+   "shot": "grafriends",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I got a one! It's my first power ever!",
+   "shot": "gratilt",
+   "tags": []
+  },
+  {
+   "say": "I can make a pencil roll. Slowly.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "Everybody cheered like I'd moved the moon.",
+   "shot": "grafriends",
+   "tags": []
+  },
+  {
+   "say": "Then something fell past the window.",
+   "shot": "grateach",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It was Nova.",
+   "shot": "graout",
+   "tags": []
+  },
+  {
+   "say": "She forgot to write her name.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "Nova got a zero.",
+   "shot": "grapaper",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "Nova got a zero! Now what?",
+  "a": "Sit next to her",
+  "b": "Teach her to lose",
+  "shot": "gravote"
+ },
+ "short": true
+}

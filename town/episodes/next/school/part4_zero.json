@@ -1,0 +1,109 @@
+{
+ "title": "In this school, I got every answer wrong on purpose",
+ "follows": "Keep my zero",
+ "logic": "Because your grade is your power and my zero makes my friends stronger, I want to keep it, so I get everything wrong on purpose. But nobody gets everything wrong by accident, so the teacher decides I must know it all and gives me a hundred. And Nova forgets to write her name, and no name means no points, so she gets a zero, so she can't fly anymore, and she falls.",
+ "setups": [
+  {
+   "what": "I want to keep my zero",
+   "shown": 3,
+   "matters": 11
+  },
+  {
+   "what": "Nova always gets a hundred",
+   "shown": 2,
+   "matters": 15
+  }
+ ],
+ "caption": "What's two plus two? A fish 🐟 You pick how I help Nova.",
+ "refrain": "I've never passed a test.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this school, your grade is your power.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "Nova always gets a hundred, so she can fly.",
+   "shot": "granova",
+   "tags": []
+  },
+  {
+   "say": "And with my zero, whoever sits next to me gets ten times stronger.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "But today's the big test. So everybody gets a new grade.",
+   "shot": "grateach",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, keep my zero. So I had to get everything wrong.",
+   "shot": "grame",
+   "tags": []
+  },
+  {
+   "say": "What's two plus two? I wrote, a fish.",
+   "shot": "grapaper",
+   "tags": []
+  },
+  {
+   "say": "What color is grass? I wrote, Tuesday.",
+   "shot": "gralaugh",
+   "tags": []
+  },
+  {
+   "say": "A hundred questions. A hundred wrong answers.",
+   "shot": "graseat",
+   "tags": []
+  },
+  {
+   "say": "The teacher said, nobody gets them all wrong by accident.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "You must know every answer.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "So she gave me a hundred.",
+   "shot": "grasum",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I said, no! And I flew up to the ceiling.",
+   "shot": "gratilt",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then something fell past the window. It was Nova.",
+   "shot": "graout",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "She forgot to write her name. No name, no points.",
+   "shot": "grateach",
+   "tags": []
+  },
+  {
+   "say": "Nova got a zero.",
+   "shot": "grapaper",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "Nova got a zero! Now what?",
+  "a": "Sit next to her",
+  "b": "Teach her to lose",
+  "shot": "gravote"
+ },
+ "short": true
+}

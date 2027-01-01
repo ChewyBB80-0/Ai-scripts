@@ -1,0 +1,114 @@
+{
+ "title": "In this kingdom, the king has to pay himself",
+ "follows": "Make him the king",
+ "logic": "Because whoever sits on the throne is king, the man who wants his money sits down and becomes king. But the king is the one who pays for thrones, so he has to pay himself. Then he finds out he can't build chairs sitting down, so there's a race for the throne tomorrow, and the mop boy has to win it.",
+ "setups": [
+  {
+   "what": "whoever sits on the throne is king",
+   "shown": 1,
+   "matters": 6
+  },
+  {
+   "what": "the man wants his money",
+   "shown": 3,
+   "matters": 11
+  },
+  {
+   "what": "everybody has a chair",
+   "shown": 2,
+   "matters": 14
+  }
+ ],
+ "caption": "Left pocket, right pocket. Pleasure doing business 👑 You pick how I win the race.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "I'm the mop boy. I was king once, and everybody got a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "But today, the man who built our new throne wants his money.",
+   "shot": "kguards",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And we don't have any.",
+   "shot": "kcry",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, make him the king.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So he sat down. The knights said, long live the king!",
+   "shot": "knightsays",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, great. Now pay me!",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "I said, sorry. Here, the king pays for everything.",
+   "shot": "kmop",
+   "tags": []
+  },
+  {
+   "say": "He thought about that for a while.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "So he took the money out of his left pocket,",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "and he paid himself, into his right pocket.",
+   "shot": "kgasp",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then he said, I quit. I can't build chairs sitting down.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "So tomorrow, everybody races for the throne.",
+   "shot": "kempty",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "If a mean knight wins, he'll take our chairs away.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "And the knights are really fast. I have a mop.",
+   "shot": "kmop",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "The race is tomorrow! Now what?",
+  "a": "Make the floor slippery",
+  "b": "Ride on my mop",
+  "shot": "kvote"
+ },
+ "short": true
+}
