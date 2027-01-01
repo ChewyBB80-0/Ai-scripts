@@ -35,9 +35,24 @@ def _headers():
     return {"Authorization": f"Bearer {key}"}
 
 
+LEFT_FILE = Path(__file__).resolve().parent / "output" / "buffer_requests_left.txt"
+
+
+def left():
+    """Requests left this month when Buffer last answered, or None."""
+    try:
+        return int(LEFT_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def _ask(query, **variables):
     import requests
     r = requests.post(API, headers=_headers(), json={"query": query, "variables": variables}, timeout=60)
+    try:                                    # how many requests are left this month, so that reading numbers never uses up what posting needs
+        LEFT_FILE.write_text(str(int(r.headers["x-ratelimit-remaining"])), encoding="utf-8")
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        pass
     try:
         body = r.json()
     except ValueError:

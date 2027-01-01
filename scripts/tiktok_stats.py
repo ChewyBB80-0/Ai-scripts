@@ -4,8 +4,9 @@ TikTok views, likes, comments and shares for every channel that posts through
 Buffer, written to <out_dir>/tiktok_stats.json for the dashboard.
 
 Buffer's free plan gives 2,000 requests a month and POSTING uses the same ones,
-so this asks at most every 6 hours (3 requests for all channels together).
-Asking more often would show nothing new: Buffer counts once a day.
+so each channel is asked about every 6 hours, or every `tiktok_stats_hours` from
+accounts.json. Buffer itself counts once a day: asking more often shows that count
+sooner, it does not make more of them. With few requests left it is 6 hours again.
 
 Until that first count Buffer reports 0 views. That is "not counted yet", not
 "nobody watched", so such a post is saved with counted=false and views=null.
@@ -22,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-EVERY = 6 * 3600 - 300      # a little under, so an hourly run is not pushed to the seventh hour
-STAMP = ROOT / "output" / "tiktok_stats_asked.txt"
+NORMAL = 6                  # hours
+KEEP = 500                  # requests a month that are kept for posting
 
 POSTS = """query($org: OrganizationId!, $channels: [ChannelId!]) {
   posts(input: {organizationId: $org, filter: {channelIds: $channels, status: [sent]},
@@ -77,17 +78,30 @@ def save(acc, rows):
     return data
 
 
+def _stamp(acc):
+    return ROOT / acc.out_dir / "tiktok_stats_asked.txt"
+
+
+def due(acc, left):
+    """Is it time to ask about this channel again? A little under the hours, so an hourly run is not pushed to the next one."""
+    hours = acc.tiktok_stats_hours if left is None or left >= KEEP else max(NORMAL, acc.tiktok_stats_hours)
+    return not _stamp(acc).exists() or time.time() - _stamp(acc).stat().st_mtime >= hours * 3600 - 300
+
+
 def main(now=False):
+    import buffer_post
     from accounts import all_accounts
     accounts = [a for a in all_accounts() if a.buffer_tiktok]
     if not accounts:
         return
-    if not now and STAMP.exists() and time.time() - STAMP.stat().st_mtime < EVERY:
+    accounts = [a for a in accounts if now or due(a, buffer_post.left())]
+    if not accounts:
         print("TikTok counts are recent enough; Buffer was not asked")
         return
     # Before asking, so a Buffer that is down is not asked again every hour either.
-    STAMP.parent.mkdir(parents=True, exist_ok=True)
-    STAMP.write_text(datetime.now().isoformat(timespec="seconds"))
+    for a in accounts:
+        _stamp(a).parent.mkdir(parents=True, exist_ok=True)
+        _stamp(a).write_text(datetime.now().isoformat(timespec="seconds"))
     try:
         found = fetch(accounts)
     except Exception as e:

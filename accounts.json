@@ -179,6 +179,7 @@
     "ig_enabled": true,
     "tiktok": false,
     "buffer_tiktok": "this_series.exe",
+    "tiktok_stats_hours": 2,
     "content_type": "town",
     "yt_tags": ["shorts", "in this town", "animation", "comedy", "storytime", "you decide"],
     "yt_hashtags": "#shorts #inthistown #animation #comedy #youdecide",

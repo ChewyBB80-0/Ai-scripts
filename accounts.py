@@ -63,6 +63,7 @@ class Account:
     # Name of this channel's TikTok in Buffer. Set = every video also goes to
     # TikTok through buffer_post.py, without the Approve tap. Empty = it does not.
     buffer_tiktok: str = ""
+    tiktok_stats_hours: float = 6    # how often Buffer is asked for this channel's TikTok numbers (each time is 1 of its 2,000 requests a month)
     # When true, this channel takes its video topics from the
     # human-approved trend queue (output/trend_queue.json,  staged by
     # trend_spotter.py) instead of the generic topic flow. The flag
