@@ -117,7 +117,7 @@ def _channel_block(acc, bot, cov) -> tuple[list[str], int, int]:
         try:
             sys.path.insert(0, str(ROOT / "town"))
             import series
-            left = {lane or "battery": series.ahead(acc, lane) for lane in series.LANES}
+            left = {lane or "battery": series.ahead(acc, lane) for lane in series.LANES if lane not in series.ONCE}
             lines.append("┃ " + ("⚠️ " if min(left.values()) < 2 else "") + "Scripts ready · " + ", ".join(f"{k} {n}" for k, n in left.items())
                          + (" · time to write more" if min(left.values()) < 2 else ""))
         except Exception:

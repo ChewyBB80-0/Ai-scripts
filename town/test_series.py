@@ -215,7 +215,7 @@ for first, premise in series.LANES.values():
     e = json.loads(first.read_text(encoding="utf-8")); assert e["vote"] and premise
 every_lane = dict(series.LANES)
 part_of = lambda lane: [json.loads(x.read_text(encoding="utf-8")) for x in (series.TOWN / "episodes" / "next" / lane).glob("*.json")]
-series.LANES = {l: v for l, v in every_lane.items() if l not in series.OTHERS}          # the town's own stories, which the AI writer can carry on
+series.LANES = {l: v for l, v in every_lane.items() if l not in series.SCRIPT_ONLY}          # the town's own stories, which the AI writer can carry on
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
     series.SCRIPTED = Path(d) / "none"
@@ -265,7 +265,7 @@ with tempfile.TemporaryDirectory() as d:
     used = {t for l in series.LANES for h in series.load(acc, l)["history"] for t in [h["premise"]]}
     assert not set(series.pick_towns([], others=series.other_stories(acc, ""))) & {"Hugs you owe", "Your last lie"}
 # --- all nine stories: every first part on one day, the second parts the next day, and the paid writer is never asked about another world
-series.LANES = every_lane
+series.LANES = {l: v for l, v in every_lane.items() if l not in series.ONCE}
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
     series.SCRIPTED = series.TOWN / "episodes" / "next"
@@ -361,4 +361,22 @@ with tempfile.TemporaryDirectory() as d:
     assert rules[:3] == ["Your last lie"] * 2 + ["Your theme song"], ("two flops, then the next topic", rules)
     assert all(series.load(acc, l)["current"]["status"] != series.DROPPED for l in series.OTHERS if l != "shoe") and len({h["premise"] for h in series.load(acc, "")["history"]}) == 1, "the others go on"
     assert sum("FLOPPED" in s for s in said) >= 2
+# --- the single "what if" video: made early, goes out once on its own day, then waits, and a script for the winner would be used
+series.LANES = every_lane
+with tempfile.TemporaryDirectory() as d:
+    acc = Account(); acc.id, acc.out_dir, acc.ig_hashtags = "fake", d, "#x"
+    file, _, when = series.ONCE["whatif"]; once = json.loads(file.read_text(encoding="utf-8")); series.parse(json.dumps(once))
+    assert "gets its own episode" in series.caption_for(acc, once) and "next episode of this story" in series.caption_for(acc, {**once, "once": False})
+    try: series.parse(json.dumps({**once, "once": False})); raise AssertionError("only a single video may open with What if")
+    except ValueError: pass
+    t0 = datetime(2026, 12, 31, 22, 0).astimezone(); posts, said = [], []
+    def paid(p): raise AssertionError("the paid writer was asked")
+    for hour in range(24*4):
+        now = t0 + timedelta(hours=hour)
+        slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=0.75))
+        series.run(acc, post=lambda v, t: posts.append((now, t)) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=lambda p, v: None, trends=lambda say: [], votes=lambda a, c: {"a": 0, "b": 2}, say=said.append)
+    mine = [w for w, t in posts if t == once["title"]]
+    assert len(mine) == 1 and (mine[0].date().isoformat(), mine[0].hour) == (when, 12), ("once, first thing on its day", mine)
+    assert all(sum(w.date() == (t0 + timedelta(days=n)).date() for w, _ in posts) == 9 for n in (1, 2, 3)), "nine a day, before and after"
+    assert series.load(acc, "whatif")["current"]["winner"] == "b" and any("whatif" in s and "Waiting for a script" in s for s in said)
 print("series ok")

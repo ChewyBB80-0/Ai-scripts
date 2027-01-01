@@ -258,7 +258,7 @@ def story_problems(ep):
     worlds = {next((w for w, pictures in WORLDS.items() if s in pictures), "town") for s in shots}
     if len(worlds) > 1:
         bad.append(f"it mixes the pictures of {' and '.join(sorted(worlds))}")
-    opening = OPENINGS.get(min(worlds), "In this town")
+    opening = "What if" if ep.get("once") else OPENINGS.get(min(worlds), "In this town")
     if not beats[0]["say"].lower().startswith(opening.lower()):
         bad.append(f"the first beat must start with \"{opening}\" and give the rule")
     if not any(0.15 <= sum(sizes[:k])/total <= 0.5 and TROUBLE.search(b["say"]) for k, b in enumerate(beats)):

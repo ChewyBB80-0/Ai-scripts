@@ -1,0 +1,329 @@
+{
+ "title": "What if you could borrow time from tomorrow?",
+ "once": true,
+ "logic": "Because you can borrow minutes from tomorrow, I keep taking five more, so tomorrow shrinks to one minute. But tomorrow is Granny's birthday. So I use the rule that your time only starts when you open your eyes, and sleep outside her house. But one minute is not enough. So Chad, who stands outside because nobody invited him, gives me the 900 hours he was saving for a party, and falls asleep, because now he has none.",
+ "setups": [
+  {
+   "what": "when your time runs out you fall asleep",
+   "shown": 4,
+   "matters": 28
+  },
+  {
+   "what": "time can be given away with one touch",
+   "shown": 7,
+   "matters": 24
+  },
+  {
+   "what": "Chad won't say what he saves for",
+   "shown": 8,
+   "matters": 27
+  },
+  {
+   "what": "your time starts when you open your eyes",
+   "shown": 5,
+   "matters": 15
+  }
+ ],
+ "caption": "I had five seconds left. Chad had 900 hours. ⏰ You pick what I do with them.",
+ "refrain": "Five more minutes.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "What if you could borrow time from tomorrow?",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "TOMORROW: 24H",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You just say, five more minutes. And you get them.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "+5 MINUTES",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But then tomorrow is five minutes shorter.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "If you run out, you fall asleep. Ask Granny.",
+   "shot": "grannynod",
+   "tags": [
+    {
+     "text": "0 MINUTES",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Your time starts again when you open your eyes.",
+   "shot": "awake",
+   "tags": []
+  },
+  {
+   "say": "Chad never borrows. He saves. Nine hundred hours.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "900 HOURS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He could give some away with one touch.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "900 HOURS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I asked, what's it for? He said, none of your business.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Me? I love five more minutes.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "TOMORROW: 20H",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Five more in bed. Five more on my phone.",
+   "shot": "bedroom",
+   "tags": [
+    {
+     "text": "+5 MINUTES",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then I checked what was left of tomorrow.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "One minute.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "1 MINUTE LEFT",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "And tomorrow was Granny's birthday. I promised I'd come.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "BIRTHDAY GIRL",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I couldn't walk there in a minute.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "1 MINUTE LEFT",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "But my minute won't start until I open my eyes.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "So I slept in my car, right outside her house.",
+   "shot": "carsleep",
+   "tags": [
+    {
+     "text": "ZZZ",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "I opened my eyes. Sixty seconds. Go!",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "60 SECONDS",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "I hugged her.",
+   "shot": "hugall",
+   "tags": [
+    {
+     "text": "45 SECONDS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I ate her birthday soup.",
+   "shot": "soup",
+   "tags": [
+    {
+     "text": "BIRTHDAY GIRL",
+     "color": "green"
+    },
+    {
+     "text": "30 SECONDS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She spun me round.",
+   "shot": "grannycarry",
+   "tags": [
+    {
+     "text": "BIRTHDAY GIRL",
+     "color": "green"
+    },
+    {
+     "text": "15 SECONDS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then I saw Chad outside, all alone.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "900 HOURS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Five seconds left. We hadn't cut the cake.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Sorry, Granny. I have to go.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "3 SECONDS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then Chad put his hand on my shoulder.",
+   "shot": "cry",
+   "tags": [
+    {
+     "text": "1 SECOND",
+     "color": "red"
+    },
+    {
+     "text": "900 HOURS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And I had nine hundred hours.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "900 HOURS",
+     "color": "green"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "But you were saving that!",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "900 HOURS",
+     "color": "green"
+    },
+    {
+     "text": "5 SECONDS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "He said, it was for a party. Nobody ever invites me.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then he fell asleep. He'd given me all of it.",
+   "shot": "chadsleep",
+   "tags": [
+    {
+     "text": "0 MINUTES",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "So I tucked him in.",
+   "shot": "tuckin",
+   "tags": [
+    {
+     "text": "0 MINUTES",
+     "color": "red"
+    },
+    {
+     "text": "900 HOURS",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He mumbled, five more minutes.",
+   "shot": "chadsleep",
+   "tags": [
+    {
+     "text": "0 MINUTES",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "I have Chad's 900 hours! Now what?",
+  "a": "Give them all back",
+  "b": "Throw Chad a party"
+ }
+}

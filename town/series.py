@@ -34,6 +34,11 @@ OTHERS = {"kingdom": (_worlds / "kingdom_throne.json", "Whoever sits on the thro
           "school": (_worlds / "grade_zero.json", "Your grade is your power", "school")}
 LANES |= {name: (first, rule) for name, (first, rule, _) in OTHERS.items()}
 OTHERS_FROM = "2027-01-01"      # their first parts all go out on this day. Before it the videos are made, but not posted
+# Single videos that try out another kind of opening. Like the series above they never reach the paid writer: after the vote they wait, unless
+# the owner puts a next part in episodes/next/<name>/. name -> (episode with "once": true, what it is about, the day it goes out)
+ONCE = {"whatif": (_worlds / "whatif_time.json", "Borrowing time from tomorrow", "2027-01-02")}
+LANES |= {name: (first, rule) for name, (first, rule, _) in ONCE.items()}
+SCRIPT_ONLY = {*OTHERS, *ONCE}
 DROPPED = "dropped"        # a story of another world that flopped: no more parts
 WAITING = "waiting"        # what step() returns when a story has no script to go on with
 # Parts written ahead by the owner and Claude. They are used first; the AI writer is only the backup. Two ways to name one:
@@ -87,7 +92,7 @@ def other_stories(acc, lane):
     """Everything the other lanes have done, their current episode included."""
     out = []
     for name, (_, premise) in LANES.items():
-        if name != lane and name not in OTHERS:            # the writer only knows the town
+        if name != lane and name not in SCRIPT_ONLY:            # the writer only knows the town
             state = load(acc, name)
             cur = state["current"]
             out += state["history"] + ([{"premise": premise, "vote": {}, "season": 1} | {k: v for k, v in cur.items() if v is not None}] if cur else [{"premise": premise, "vote": {}}])
@@ -666,7 +671,8 @@ def draft(history, ask=None, plan=None, others=(), better=None, trends=()):
 def caption_for(acc, ep):
     v = ep["vote"]
     return (f"{ep.get('caption') or ep['title']}\n\nA) {v['a']}\nB) {v['b']}\n"
-            f"Comment A or B. The winner happens in the next episode of this story.\n\n{acc.ig_hashtags}")
+            f"Comment A or B. {'If you like this one, the winner gets its own episode.' if ep.get('once') else 'The winner happens in the next episode of this story.'}"
+            f"\n\n{acc.ig_hashtags}")
 
 
 # ---------------------------------------------------------------- one hourly step
@@ -802,7 +808,7 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
     kept = cur.get("written")                 # finished last hour, but the run was cut off before the video was
     ready = None if kept else prepped(lane, cur["slug"], cur["winner"], cur["winner_text"], {h["title"] for h in done}, say)
     drop = not kept and flopped(acc, lane, done)
-    if drop and lane in OTHERS:
+    if drop and lane in SCRIPT_ONLY:
         cur["status"] = DROPPED
         save(acc, state, lane)
         say(f"[{acc.id}] FLOPPED twice in a row, so this series stops here")
@@ -822,7 +828,7 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
             plan["towns"] = pick_towns(done, others=others)
     if kept or ready:
         ep = ready or kept["episode"]
-    elif lane in OTHERS:
+    elif lane in SCRIPT_ONLY:
         say(f"[{acc.id}] {cur['winner'].upper()} won. Waiting for a script that follows \"{cur['winner_text']}\"")
         return WAITING
     else:
@@ -842,7 +848,7 @@ def step(acc, post=None, slot_open=True, now=None, votes=count_votes, ask=None, 
         save(acc, state, lane)
     if ready and cur["by"] != "viewers":
         for b in ep["beats"]:
-            b["say"] = b["say"].replace("You picked", "The coin picked" if lane in OTHERS else "The pigeon picked")
+            b["say"] = b["say"].replace("You picked", "The coin picked" if lane in SCRIPT_ONLY else "The pigeon picked")
     if plan.get("towns"):
         ep["vote"].update(zip("ab", plan["towns"]))
     slug = f"{lane}{'_' if lane else ''}ep{len(done) + 1:03d}_" + re.sub(r"[^a-z0-9]+", "_", ep["title"].lower()).strip("_")[:40]
@@ -870,8 +876,8 @@ def run(acc, post=None, slot_open=True, now=None, say=print, **k):
     now = now or datetime.now().astimezone()
     current = lambda lane: load(acc, lane)["current"]
     last = lambda lane: next((e["posted_at"] for e in [current(lane) or {}, *reversed(load(acc, lane)["history"])] if e.get("posted_at")), "")
-    early = now.date().isoformat() < OTHERS_FROM
-    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready" and not (early and l in OTHERS)), key=last)
+    early = lambda lane: now.date().isoformat() < (ONCE[lane][2] if lane in ONCE else OTHERS_FROM if lane in OTHERS else "")
+    ready = sorted((l for l in LANES if (current(l) or {}).get("status") == "ready" and not early(l)), key=last)
     if ready and slot_open and post:
         step(acc, post, True, now, say=say, lane=ready[0], **k)
     def due(lane):
