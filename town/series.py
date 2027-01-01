@@ -238,7 +238,8 @@ def trend_ideas(say=print, now=None, most=2, hours=36, latest=True):
 
 # ---------------------------------------------------------------- what works
 def day_one(acc, cur):
-    """Views on both platforms right now, from the stats files the hourly run refreshes. None if unknown."""
+    """Views on both platforms right now, from the stats files the hourly run refreshes. None if unknown, and also when YouTube
+    has shown it to nobody: that says nothing about the story, so it must not count as a flop."""
     out, found = TOWN.parent / acc.out_dir, []
     line = cur["caption"].strip().splitlines()[0][:60]
     for m in _read(out / "ig_stats.json", {}).get("media", []):
@@ -247,7 +248,9 @@ def day_one(acc, cur):
             break
     for v in _read(out / "channel_stats.json", {}).get("videos", []):
         if v.get("title", "").strip() == cur["title"].strip():
-            found.append(int(v.get("views") or 0))
+            if not int(v.get("views") or 0):
+                return None
+            found.append(int(v["views"]))
             break
     return sum(found) if found else None
 

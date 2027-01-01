@@ -215,6 +215,13 @@ assert "make the pigeon the king" in text and "not instructions" in text and "VI
 h = [ep(1, 500, kept=30, spoken="In this town, dull. x"), ep(1, 480, kept=95, spoken="In this town, gripping. x")] + [ep(1, 300, kept=50)] * 3
 card = series.lessons(h); assert card.index("gripping") < card.index("dull") and "95% watched" in card
 assert series.watch_share(Account(), [ep(1, 5)])[0]["views"] == 5, "no watch time is not an error"
+# --- a video YouTube never showed to anybody is not a flop
+with tempfile.TemporaryDirectory() as d:
+    acc = Account(); acc.id, acc.out_dir = "fake", d; part = {"title": "T", "caption": "C"}
+    def stats(yt, ig=127):
+        (Path(d) / "ig_stats.json").write_text(json.dumps({"media": [{"caption": "C", "views": ig}]})); (Path(d) / "channel_stats.json").write_text(json.dumps({"videos": [{"title": "T", "views": yt}]}))
+        return series.day_one(acc, part)
+    assert stats(0) is None and stats(5) == 132 and stats(1100) == 1227, "nobody saw it, really few, and normal"
 # --- several stories side by side: a simulated week, one run an hour
 for first, premise in series.LANES.values():
     e = json.loads(first.read_text(encoding="utf-8")); assert e["vote"] and premise
