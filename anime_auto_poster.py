@@ -7,10 +7,12 @@ Idempotent: a slug already in the log is skipped.
     ./venv/bin/python anime_auto_poster.py --dry-run
 """
 import argparse
+import csv
 import json
 import os
+import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -25,6 +27,9 @@ DAILY_CAP = 99999
 TOKEN = ROOT / "token_bonus_mammoth.json"
 CHANNEL = "UC6y42q3Q90GpXqqM57nZPZA"
 SYSTEM = "anime_auto_poster"
+SERIES = ROOT / "output/accounts/thisseriesexe"     # its finished videos go out here too, one a day (the owner's wish, 2027-01-02)
+SERIES_FROM = "2027-01-01"                          # since then they have the new look
+SERIES_HOUR = 15
 
 
 def load(p, default):
@@ -153,6 +158,45 @@ def swap_times(clip, due):
         clip["post_at"], due[0]["post_at"] = due[0].get("post_at"), clip["post_at"]
 
 
+def series_videos():
+    """Finished videos of this_series.exe that were on their own channel for a full day, oldest first. Nothing is made for this channel."""
+    titles = {}
+    for f in SERIES.glob("town_series*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for e in [*d["history"], d["current"] or {}]:
+            titles["town_" + str(e.get("slug"))] = (e.get("title"), e.get("premise") or f.stem)
+    log = SERIES / "post_log.csv"
+    for row in csv.reader(log.read_text(encoding="utf-8").splitlines() if log.exists() else []):
+        if len(row) < 4 or row[3] != "posted" or row[0] < SERIES_FROM or "update" in row[1]:
+            continue
+        video, caption = SERIES / f"{row[1]}.mp4", SERIES / f"{row[1]}_caption.txt"
+        if datetime.now(TZ) - datetime.fromisoformat(row[0]) < timedelta(hours=20) or not video.exists() or not titles.get(row[1], ("",))[0]:
+            continue
+        title, story = titles[row[1]]
+        lead = caption.read_text(encoding="utf-8").strip().split("\n")[0] if caption.exists() else title
+        yield {"slug": "series_" + row[1], "source": str(video), "anime": story, "series": True,
+               "yt_title": f"{title[:91]} #shorts", "tags": ["shorts", "animation", "comedy", "storytime", "in this town"],
+               "description": f"{lead}\n\nThe vote and the next part are on this_series.exe.\n\n#shorts #animation #comedy"}
+
+
+def fill_week(queue, now, copy=True):
+    """The batch: on Monday, or when the queue is empty, one video for every day that is left of the week. Returns how many were added."""
+    week = now.strftime("%G-W%V")
+    pending = [c for c in queue if not c.get("done") and not c.get("blocked")]
+    if any(c.get("week") == week for c in queue) or (pending and now.weekday() != 0):
+        return 0
+    days = [now.date() + timedelta(days=n) for n in range(7 - now.weekday())]
+    days = [d for d in days if datetime.combine(d, time(SERIES_HOUR), TZ) > now]
+    had, added = {c["slug"] for c in queue}, 0
+    for day, clip in zip(days, [c for c in series_videos() if c["slug"] not in had]):
+        if copy:
+            CLIPS.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(clip["source"], CLIPS / f"{clip['slug']}_short.mp4")       # old videos are deleted there after two weeks
+        queue.append(clip | {"week": week, "post_at": datetime.combine(day, time(SERIES_HOUR), TZ).isoformat(), "done": False})
+        added += 1
+    return added
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=4)
@@ -177,6 +221,13 @@ def main():
         return
 
     queue = load(QUEUE, [])
+    try:
+        if (n := fill_week(queue, now, copy=not args.dry_run)) and not args.dry_run:
+            save(QUEUE, queue)
+            print(f"this week's batch: {n} video(s) from this_series.exe")
+    except Exception as e:                       # the clips that are queued go out anyway
+        from bot import log_error
+        log_error(f"Bonus Mammoth's weekly batch failed: {e}")
     todo = [c for c in queue if not c.get("done") and not c.get("blocked") and not already_posted(c["slug"])]
     def _due(c):
         pa = c.get("post_at")
@@ -222,7 +273,7 @@ def main():
             vid = upload_video(
                 str(out),
                 title=c["yt_title"],
-                description=anime_clip.build_description(c),
+                description=c.get("description") or anime_clip.build_description(c),
                 tags=c.get("tags", []),
                 category_id="24",
                 privacy_status=args.privacy,
@@ -259,6 +310,8 @@ def main():
         c["done"] = True
         c["video_id"] = vid
         swap_times(c, due)
+        if c.get("series"):
+            out.unlink(missing_ok=True)          # only our copy; the original stays with this_series.exe
         save(QUEUE, queue)
         bump()
         print(f"posted {c['slug']} -> {vid}")

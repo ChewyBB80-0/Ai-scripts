@@ -180,8 +180,8 @@ def _reply_prompt(comment_text: str, context: str, author: str,
     else:
         who = "the friendly voice of a short-story video channel"
     made = "computer-made"
-    if acc is not None and getattr(acc, "id", "") == "bonus_mammoth":      # clips of real shows: only the editing is ours
-        made = "anime clips that a computer picks and edits"
+    if acc is not None and getattr(acc, "id", "") == "bonus_mammoth":      # clips of real shows, and our own stories since 2027-01-02
+        made = "a mix: the block-style cartoons are computer-made, the anime clips are only picked and edited by a computer"
     author = str(author).lstrip("@")          # the handle already carries its own @
     return f"""You are {who}, replying to a viewer's comment.
 Video context: "{context}"

@@ -85,6 +85,34 @@ def week(queue, hours):                     # one run an hour, as on the playbox
 got = week([c(f"n{i}", "NARUTO") | {"post_at": i*6} for i in range(4)] + [c("o", "ONE PIECE") | {"post_at": 24}, c("s", "BLEACH") | {"post_at": 30}, c("t", "HAIKYU") | {"post_at": 36}], 40)
 assert [h for h, _ in got] == [0, 6, 12, 18, 24, 30, 36] and all(a[1] != b[1] for a, b in zip(got, got[1:])), got
 
+# the weekly batch: finished videos of this_series.exe, one a day, each once, a day after they went out there, and no update videos
+import anime_auto_poster as ap, json as js
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d); real = ap.SERIES, ap.CLIPS, ap.datetime; ap.SERIES, ap.CLIPS = d / "s", d / "clips"; ap.SERIES.mkdir()
+    class Clock(datetime):
+        at = None
+        @classmethod
+        def now(cls, tz=None): return cls.at
+    ap.datetime = Clock
+    at = lambda day, hour: Clock(2027, 1, day, hour, 1, tzinfo=ap.TZ)
+    names = [f"e{i:02}" for i in range(12)] + ["update_video"]
+    (ap.SERIES / "town_series_x.json").write_text(js.dumps({"history": [{"slug": n, "title": f"Title {n}", "premise": "Story " + n[-1]} for n in names], "current": None}))
+    (ap.SERIES / "post_log.csv").write_text("2026-12-31T12:00:00-05:00,town_e11,y,posted\r\n" + "".join(f"2027-01-0{1 + i // 9}T{12 + i % 9}:00:00-05:00,town_{n},y,posted\r\n2027-01-01T12:00:00-05:00,town_{n},,posted_instagram\r\n" for i, n in enumerate(names) if n != "e11"))
+    for n in names: (ap.SERIES / f"town_{n}.mp4").write_bytes(b"v"); (ap.SERIES / f"town_{n}_caption.txt").write_text(f"Lead {n}\n\nA) x\nComment A or B.", encoding="utf-8")
+    clip = [{"slug": "old", "post_at": "2027-01-02T21:00:00-05:00"}]
+    Clock.at = at(2, 20); assert ap.fill_week(clip, Clock.at) == 0, "clips are still waiting"
+    clip[0]["done"] = True; Clock.at = at(2, 22)
+    assert ap.fill_week(clip, Clock.at) == 1 and clip[-1]["slug"] == "series_town_e00" and clip[-1]["post_at"].startswith("2027-01-03T15:00"), clip
+    assert ap.fill_week(clip, Clock.at) == 0
+    Clock.at = at(4, 0); assert ap.fill_week(clip, Clock.at, copy=False) == 7 and ap.fill_week(clip, at(4, 1)) == 0
+    week = clip[-7:]
+    assert [x["slug"][-2:] for x in week] == [f"{i:02}" for i in range(1, 8)] and [x["post_at"][8:13] for x in week] == [f"{n:02}T15" for n in range(4, 11)], week
+    assert (ap.CLIPS / "series_town_e00_short.mp4").exists() and not (ap.CLIPS / "series_town_e01_short.mp4").exists()
+    assert week[0]["description"].startswith("Lead e01\n") and "Comment A" not in week[0]["description"] and "this_series.exe" in week[0]["description"] and week[0]["yt_title"] == "Title e01 #shorts"
+    for x in clip: x["done"] = True
+    Clock.at = at(11, 0); assert ap.fill_week(clip, Clock.at) == 3 and not any("update" in x["slug"] or "e11" in x["slug"] for x in clip), "only what is there, and nothing twice"
+    ap.SERIES, ap.CLIPS, ap.datetime = real
+
 # trends: an automatic pick about a resting topic is passed over, one the owner approved is not
 import trend_spotter as ts
 with tempfile.TemporaryDirectory() as d:

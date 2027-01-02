@@ -9,7 +9,7 @@ from accounts import all_accounts
 for a in all_accounts():
     p = c._reply_prompt("is this a real voice?", "x", "@ann", a)
     assert "say it's an AI" in p and "Never claim to be a real person" in p and p.count("how the videos are made") == 1, a.id
-    assert ("anime clips" in p) == (a.id == "bonus_mammoth") and ("computer-made" in p) == (a.id != "bonus_mammoth"), a.id
+    assert ("anime clips" in p) == (a.id == "bonus_mammoth") and "computer-made" in p, a.id
 
 with tempfile.TemporaryDirectory() as d:
     acc = Account(); acc.id, acc.out_dir, acc.post_log, acc.content_type = "fake", d, str(Path(d, "post_log.csv")), "town"
