@@ -291,7 +291,8 @@ with tempfile.TemporaryDirectory() as d:
     def paid(p): raise AssertionError("the paid writer was asked")
     def count(p, v): made[0] += 1
     parts = {l: max(int(f.stem[4]) for f in (series.SCRIPTED / l).glob("part*.json")) for l in series.OTHERS}      # how far each world is written
-    written = min(parts.values()); assert written == max(parts.values()), ("the worlds are written equally far", parts)
+    on = {l: n for l, n in parts.items() if l not in resting}; written = min(on.values())
+    assert written == max(parts.values()) == max(on.values()), ("the worlds that are running are written equally far, and furthest", parts)
     for hour in range(24*(written + 1)):
         now = t0 + timedelta(hours=hour); made[0], n = 0, len(posts)
         slot = 12 <= now.hour < 21 and (not posts or now - posts[-1][0] >= timedelta(hours=0.75))
@@ -311,11 +312,11 @@ with tempfile.TemporaryDirectory() as d:
         with tempfile.TemporaryDirectory() as d4:                   # the same with the stories that take a break now
             acc.out_dir, series.RESTING, few, notes = d4, resting, [], []
             assert resting < set(series.LANES) and len(set(series.LANES) - resting) == real["daily_target"]
-            for hour in range(24*min(written, 4)):
+            for hour in range(24*written):
                 now = t0 + timedelta(hours=hour); today = [x for x in few if x[0].date() == now.date()]
                 slot = real["post_after_hour"] <= now.hour < real["post_before_hour"] and len(today) < real["daily_target"] and (not few or now - few[-1][0] >= timedelta(hours=real["min_gap_hours"]))
                 series.run(acc, post=lambda v, t: few.append((now, lane_of(t))) or {"youtube"}, slot_open=slot, now=now, ask=paid, render=count, trends=lambda say: [], votes=lambda a, c: {"a": 1, "b": 0}, say=notes.append)
-            for n in range(min(written, 4)):
+            for n in range(written):
                 got = [l for w, l in few if w.date() == (t0 + timedelta(days=n)).date()]
                 assert sorted(got) == sorted(set(series.LANES) - resting), ("the same three stories every day", n, got)
             assert not any(series.load(acc, l)["current"] for l in resting) and any("takes a break" in x for x in notes)
@@ -331,7 +332,7 @@ with tempfile.TemporaryDirectory() as d:
     assert sorted(l for l, _ in day(0)) == sorted(l for l, _ in day(1)) == sorted(series.LANES), ("each story once a day", day(0), day(1))
     firsts = {json.loads(f.read_text(encoding="utf-8"))["title"] for f, *_ in series.OTHERS.values()}
     assert firsts <= {t for _, t in day(0)} and not firsts & {t for _, t in day(1)}, "part 1 on the first day, part 2 on the second"
-    assert all(sorted(l for l, _ in day(n)) == sorted(series.LANES) for n in range(written)), "every written part goes out, one a day"
+    assert all(sorted(l for l, _ in day(n)) == sorted(l for l in series.LANES if parts.get(l, written) > n) for n in range(written)), "every written part goes out, one a day"
     assert {l for l, _ in day(written)} == {"", "hugs", "lies"} and any("Waiting for a script" in x for x in said), "no script: the other worlds wait, and the town goes on"
 for lane, (f, _, world) in series.OTHERS.items():
     first = json.loads(f.read_text(encoding="utf-8")); check(first)

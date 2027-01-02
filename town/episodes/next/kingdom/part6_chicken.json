@@ -1,0 +1,120 @@
+{
+ "title": "In this kingdom, we put a chicken on the throne",
+ "follows": "Put a chicken on it",
+ "logic": "Because whoever sits on the throne is king, the king next door wants to sit on ours. So we put a chicken on it. But she lays an egg, and a hen with an egg doesn't get up, so he has to wait on a wooden chair with the knights. But he likes it, because at home he can never get up. But if he is here, his own throne is empty.",
+ "setups": [
+  {
+   "what": "whoever sits on a throne is king and can't get up",
+   "shown": 1,
+   "matters": 13
+  },
+  {
+   "what": "the king next door wants to sit on our throne",
+   "shown": 3,
+   "matters": 16
+  },
+  {
+   "what": "every knight has a chair",
+   "shown": 2,
+   "matters": 12
+  }
+ ],
+ "caption": "He said shoo. She said no 🐔👑 You pick what we do with his.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "That's me. I'm the mop boy, and every knight has a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "But today, the king next door wants our throne.",
+   "shot": "knightsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "If he sits on it, he's king here, too.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "You picked, put a chicken on it.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So a chicken sat down.",
+   "shot": "kchick",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And that's the rule. So now the king's a chicken.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "Then the king next door walked in. He looks like every other king.",
+   "shot": "kingsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "He said, shoo.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "She didn't shoo. She laid an egg.",
+   "shot": "kegg",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And a hen with an egg doesn't get up for anybody.",
+   "shot": "kegg",
+   "tags": []
+  },
+  {
+   "say": "So he had to wait. So we gave him a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "He said, this is nice. At home, I can never get up.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "Somebody else would sit down on my throne.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "Then it got very quiet.",
+   "shot": "kstare",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Because if he's here, who's sitting on his?",
+   "shot": "kempty",
+   "tags": [],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "His throne is empty! Now what?",
+  "a": "Go and sit on it",
+  "b": "Bring it over here",
+  "shot": "kvote"
+ },
+ "short": true
+}

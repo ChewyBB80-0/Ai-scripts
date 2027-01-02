@@ -1,0 +1,136 @@
+{
+ "title": "On this planet, I had a good day and it was a disaster",
+ "follows": "Pretend I love it here",
+ "logic": "Because the aliens laugh when my day goes wrong, they hid my spaceship. So I pretend to love it here. But a good day isn't funny, so nobody laughs and we all float up. So the aliens have to ruin my day, and they show me where my ship is, on top of Gork's flat house. So I yell, they laugh, and we come down. But now Gork has no house, and he is looking at my ship.",
+ "setups": [
+  {
+   "what": "they laugh when my day goes wrong",
+   "shown": 2,
+   "matters": 9
+  },
+  {
+   "what": "they hid my spaceship",
+   "shown": 3,
+   "matters": 10
+  },
+  {
+   "what": "no laughing means no gravity",
+   "shown": 1,
+   "matters": 7
+  }
+ ],
+ "caption": "Best planet ever. Lovely view. Help 🪐 You pick where Gork lives now.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "And the aliens laugh when my day goes wrong.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "So they hid my spaceship, to ruin my day.",
+   "shot": "pcrowd",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "You picked, pretend I love it here.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "I said, keep my ship! Best planet ever!",
+   "shot": "pstage",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "But a good day isn't funny.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "Nobody laughed. So we all went up.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 30 FEET",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "I said, ooh, what a lovely view!",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 90 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "The aliens said, oh no, he's happy! Quick, ruin his day!",
+   "shot": "aliensays",
+   "tags": []
+  },
+  {
+   "say": "So they showed me where my ship was.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "They'd put it on top of Gork's house.",
+   "shot": "pgcrash",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "The house was flat.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "I yelled, my ship!",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "And everybody laughed, and we all came down.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Even Gork laughed. And it was his house.",
+   "shot": "psnort",
+   "tags": []
+  },
+  {
+   "say": "But now he's got nowhere to sleep.",
+   "shot": "pgork",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And he keeps looking at my ship.",
+   "shot": "pface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Gork has no house now! Now what?",
+  "a": "Let Gork fly with me",
+  "b": "Build him a new house",
+  "shot": "pvote"
+ },
+ "short": true
+}

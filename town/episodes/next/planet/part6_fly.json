@@ -1,0 +1,133 @@
+{
+ "title": "On this planet, saying goodbye is very dangerous",
+ "follows": "Let Gork fly with me",
+ "logic": "Because my ship fell on Gork's house, he is flying home with me. But everybody is sad that we leave, so nobody laughs, so gravity stops and the whole planet floats up next to us. So somebody has to be funny. So Gork tells a joke about his flat house, they laugh, and everything comes down, my ship too. So I can't go home yet.",
+ "setups": [
+  {
+   "what": "no laughing means no gravity",
+   "shown": 1,
+   "matters": 9
+  },
+  {
+   "what": "my ship fell on Gork's house",
+   "shown": 2,
+   "matters": 13
+  }
+ ],
+ "caption": "They came to wave. They kept going 👋 You pick what I do.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "Last time, my spaceship fell on Gork's house.",
+   "shot": "pgcrash",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, let Gork fly with me.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "He packed one thing. His other tiny hat.",
+   "shot": "pgork",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "We fixed my ship, and everybody came to wave goodbye.",
+   "shot": "pfixed",
+   "tags": []
+  },
+  {
+   "say": "But they were sad. And nobody was laughing.",
+   "shot": "pleave",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "We climbed in. And wow, we were already flying!",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 30 FEET",
+     "color": "red"
+    }
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then I looked out the window.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "And the whole town was floating next to us.",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 100 FEET",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "They were still waving.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "I yelled, you can't all come!",
+   "shot": "pyell",
+   "tags": []
+  },
+  {
+   "say": "Somebody had to be funny. So Gork said, I have a joke.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "He said, did you hear about my house? It fell flat.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "Somebody snorted.",
+   "shot": "psnort",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then they all laughed, and we all came down.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "My ship, too. On somebody else's house.",
+   "shot": "pship",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "So every time I leave, the whole town floats away.",
+   "shot": "pface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "I can't go home yet! Now what?",
+  "a": "Teach them all a joke",
+  "b": "Call my mom",
+  "shot": "pvote"
+ },
+ "short": true
+}

@@ -1,0 +1,208 @@
+{
+ "title": "In this town, the whole town ate one cake",
+ "follows": "Bake a giant one",
+ "logic": "Because the cake is gone and only one person could ever win it, I bake one big enough for everybody. But every bite counts, so Chad worries about his number. So I say, let's all go up together, and everybody eats, and Granny keeps saying one more. So everybody puffs up like a balloon. But everybody has the same number, so it's a tie again, and Granny still has one cookie.",
+ "setups": [
+  {
+   "what": "the fewest snacks wins",
+   "shown": 2,
+   "matters": 14
+  },
+  {
+   "what": "Granny always says one more",
+   "shown": 3,
+   "matters": 18
+  }
+ ],
+ "caption": "Nobody lost. Nobody can land, either 🎈 You pick what floats tomorrow.",
+ "refrain": "One more?",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the number of snacks you ate floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Whoever has the fewest wins a cake. So only one person ever gets any.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "FEWEST = CAKE",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And Granny always wants you to have one more.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "ONE MORE?",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "But yesterday, our cake got eaten.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "NO CAKE",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, bake a giant one.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I baked one for the whole town.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "CAKE: 3 TONS",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "But Chad said, if I eat that, my number goes up.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, then let's all go up together.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "So everybody ate.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 50",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then everybody went back for more.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "ONE MORE?",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Then my belly made a funny noise.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And the whole town puffed up, like balloons.",
+   "shot": "balloon",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "We floated over all the houses.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "300",
+     "color": "red"
+    },
+    {
+     "text": "300",
+     "color": "red"
+    },
+    {
+     "text": "300",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, wait. So who won today?",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad looked around. Everybody had three hundred.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "It's a tie.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "TIE!",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then Granny floated past, with a cookie.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said, one more?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "ONE MORE?",
+     "color": "gold"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "What goes over our heads tomorrow?",
+  "a": "Your worst fear",
+  "b": "Your villain level"
+ },
+ "last": true,
+ "short": true
+}

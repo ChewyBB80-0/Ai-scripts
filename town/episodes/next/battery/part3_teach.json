@@ -1,0 +1,182 @@
+{
+ "title": "In this town, I finally found my secret talent",
+ "follows": "Teach the town to knit",
+ "logic": "Because two hundred people need a scarf before the snow and only Chad can knit, Chad teaches the town. But he talks too fast and nobody gets it. But I can't knit either, so I know which part is hard, and I explain it slowly. So everybody gets it, we have two hundred scarves, and my question mark turns into teaching.",
+ "setups": [
+  {
+   "what": "my talent is a question mark",
+   "shown": 2,
+   "matters": 16
+  },
+  {
+   "what": "I can't knit",
+   "shown": 3,
+   "matters": 11
+  },
+  {
+   "what": "two hundred people need a scarf tonight",
+   "shown": 4,
+   "matters": 14
+  }
+ ],
+ "caption": "I can't knit. But I can explain it 🧶 You pick what I do next.",
+ "refrain": "Still a question mark.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your secret talent floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine's a question mark. Nobody knows what I'm good at.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Chad's is knitting. I can't knit at all.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Two hundred people want his scarves tonight, before it snows.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "ORDERS: 200",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, teach the town to knit.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So Chad was the teacher.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "But he talked way too fast.",
+   "shot": "schoolback",
+   "tags": [
+    {
+     "text": "HUH?",
+     "color": "white"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "The baker knitted a pancake.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "PANCAKE?",
+     "color": "red"
+    },
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad said, I give up.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then I thought, wait. I can't knit, either.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "So I know exactly which part is hard.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "?",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I explained the hard part, very slowly.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "SLOWLY",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "And Granny got it! Then the baker. Then everybody.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "I GOT IT!",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "By midnight, we had two hundred scarves.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "SCARVES: 200",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then Chad said, um. Look up.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "My question mark was gone. Now it said, teaching.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "I finally have a talent! Now what?",
+  "a": "Tell everybody",
+  "b": "Have a talent show"
+ },
+ "short": true
+}

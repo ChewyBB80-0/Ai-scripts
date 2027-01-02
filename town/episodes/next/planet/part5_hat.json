@@ -1,0 +1,122 @@
+{
+ "title": "On this planet, I looked for my spaceship under a hat",
+ "follows": "Look under Gork's hat",
+ "logic": "Because everything floats away when it's quiet, my spaceship is gone, and because everybody giggles at Gork's hat, I look there. But there is only another hat, and another one. So I yell, so they laugh harder than ever, and the harder they laugh, the harder everything comes down. So my ship falls out of the sky, where it had floated, onto Gork's house. So now Gork has no house, and he is looking at my ship.",
+ "setups": [
+  {
+   "what": "everything floats when it is quiet",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "they giggle at Gork's hat",
+   "shown": 4,
+   "matters": 9
+  }
+ ],
+ "caption": "It was a very small hat 🎩 You pick where Gork lives now.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "When it gets quiet, everything floats away.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 30 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I want to go home. But today, my spaceship is gone.",
+   "shot": "pcrowd",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Then everybody started giggling at my friend Gork's hat.",
+   "shot": "psnort",
+   "tags": []
+  },
+  {
+   "say": "You picked, look under Gork's hat.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "Under it was another hat.",
+   "shot": "pmute",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "And under that one was another hat.",
+   "shot": "pgork",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "I yelled, that's not my spaceship!",
+   "shot": "pyell",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "They laughed harder than ever.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "And the harder they laugh, the harder everything comes down.",
+   "shot": "pheap",
+   "tags": []
+  },
+  {
+   "say": "Then something fell out of the sky.",
+   "shot": "pcrowd",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "My ship! It had floated off when it was quiet.",
+   "shot": "pship",
+   "tags": []
+  },
+  {
+   "say": "And it landed on Gork's house.",
+   "shot": "pgcrash",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Gork laughed the hardest. And it was his house.",
+   "shot": "psnort",
+   "tags": []
+  },
+  {
+   "say": "But now he's got nowhere to sleep.",
+   "shot": "pgork",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And he keeps looking at my ship.",
+   "shot": "pface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "Gork has no house now! Now what?",
+  "a": "Let Gork fly with me",
+  "b": "Build him a new house",
+  "shot": "pvote"
+ },
+ "short": true
+}

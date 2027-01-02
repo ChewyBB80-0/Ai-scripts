@@ -1,0 +1,120 @@
+{
+ "title": "In this kingdom, I rode a mop and won a crown",
+ "follows": "Ride on my mop",
+ "logic": "Because whoever sits on the throne is king, everybody races for it, and a mean knight would take the chairs away. So I ride my mop like a horse. So the knights laugh so hard that they have to sit down, on the chairs I gave them. So nobody is running, and I sit on the throne. But then the king next door hears how easy it is, and he is coming to sit down too.",
+ "setups": [
+  {
+   "what": "I gave every knight a chair",
+   "shown": 2,
+   "matters": 10
+  },
+  {
+   "what": "whoever sits on the throne is king",
+   "shown": 1,
+   "matters": 16
+  }
+ ],
+ "caption": "My horse is a mop. Your horse lost 🐴👑 You pick how we stop him.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "I'm only the mop boy, but I got every knight a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "But today, everybody races for the throne.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "If a mean knight wins, he'll take the chairs away.",
+   "shot": "kcry",
+   "tags": []
+  },
+  {
+   "say": "But the knights are much faster than me.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "You picked, ride on my mop.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So I rode my mop around the castle, like a horse.",
+   "shot": "kfree",
+   "tags": []
+  },
+  {
+   "say": "I said, giddy up.",
+   "shot": "kmop",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The knights looked at me.",
+   "shot": "kstare",
+   "tags": []
+  },
+  {
+   "say": "Then they laughed so hard, they had to sit down.",
+   "shot": "kchairs",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "On the chairs I got them.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "So nobody was running anymore.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "I walked over, and I sat down, too. On the throne.",
+   "shot": "kthrone",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "So I won. I'm king!",
+   "shot": "kkneel",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then a knight read me a letter, from the king next door.",
+   "shot": "knightsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It said, so if I sit on it, your kingdom is mine?",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "He's coming tomorrow.",
+   "shot": "kempty",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "He only has to sit down once! Now what?",
+  "a": "Hide the throne",
+  "b": "Put a chicken on it",
+  "shot": "kvote"
+ },
+ "short": true
+}

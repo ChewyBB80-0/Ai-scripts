@@ -1,0 +1,165 @@
+{
+ "title": "In this town, your villain level floats over your head",
+ "follows": "Your villain level",
+ "logic": "Because every bad thing you do makes your villain level go up, everybody knows who to trust, and Granny has always had zero. But one morning her sign says nine hundred, so everybody is scared, and I ask her what she did. But she says, nothing yet, so the signs count plans too, and she is planning something.",
+ "setups": [
+  {
+   "what": "bad things make your level go up",
+   "shown": 2,
+   "matters": 12
+  },
+  {
+   "what": "Granny's level is zero",
+   "shown": 4,
+   "matters": 5
+  },
+  {
+   "what": "Granny always offers a cookie",
+   "shown": 4,
+   "matters": 14
+  }
+ ],
+ "caption": "She said nothing yet. YET 👵 You pick how we find out.",
+ "refrain": "Cookie?",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your villain level floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "VILLAIN 2",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Every bad thing you do makes it go up.",
+   "shot": "chalkboard",
+   "tags": [
+    {
+     "text": "BAD = +1",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Chad has twelve. He never gives my stuff back.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "VILLAIN 12",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But Granny's is zero. She only ever says, want a cookie?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "VILLAIN 0",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then one morning, her sign said nine hundred.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "GRANNY: 900",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Nobody knew what she did.",
+   "shot": "mayorlow",
+   "tags": []
+  },
+  {
+   "say": "Chad said, I only have twelve, and I'm the bad one!",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "VILLAIN 12",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "The mayor hid under his desk.",
+   "shot": "secret",
+   "tags": [
+    {
+     "text": "GRANNY: 900",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I had to ask her.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "VILLAIN 2",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I said, Granny, what did you do?",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "She said, nothing. Yet.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "VILLAIN 900",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "So the signs also count what you're going to do.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "VILLAIN 2",
+     "color": "green"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And Granny's got a very big plan.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "She said, cookie? And her number went up again.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "VILLAIN 902",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  }
+ ],
+ "vote": {
+  "ask": "What is Granny planning?",
+  "a": "Follow Granny",
+  "b": "Ask the pigeon"
+ },
+ "rule": "Your villain level",
+ "short": true
+}

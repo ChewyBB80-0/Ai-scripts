@@ -1,0 +1,193 @@
+{
+ "title": "In this town, we ate a thousand cookies and took off",
+ "follows": "Eat all the cookies",
+ "logic": "Because the number of snacks you ate floats over your head, everybody can see who eats too much, and Chad always warns us that we'll blow up like a balloon. But Granny baked a thousand cookies, so we eat them all, even Chad. So everybody really blows up like a balloon and floats away. But then Granny comes past with the last cookie, and Chad, who warned us, says yes.",
+ "setups": [
+  {
+   "what": "Chad warns that you blow up like a balloon",
+   "shown": 2,
+   "matters": 13
+  },
+  {
+   "what": "Granny always says one more",
+   "shown": 3,
+   "matters": 16
+  }
+ ],
+ "caption": "He warned us. Then he had forty 🎈🍪 You pick our next sign.",
+ "refrain": "One more?",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the number of snacks you ate floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Chad always says, eat too much, and you'll blow up like a balloon.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 8",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And Granny always says, one more.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "ONE MORE?",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Today, she baked a thousand cookies.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "COOKIES: 1,000",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "You picked, eat all the cookies.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "Then I ate one. Just to be polite.",
+   "shot": "eat",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So I ate ten more, and I stopped looking at my number.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Even Chad had one. Then he had forty.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "So the whole town came to help.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "By dinner, they were gone.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "COOKIES: 0",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then my belly made a funny noise.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Chad said, I told you.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And everybody blew up like a balloon.",
+   "shot": "balloon",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "We floated over all the houses.",
+   "shot": "aerial",
+   "tags": [
+    {
+     "text": "300",
+     "color": "red"
+    },
+    {
+     "text": "300",
+     "color": "red"
+    },
+    {
+     "text": "300",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then Granny floated past. She'd saved one cookie.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 300",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "She said, one more?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "ONE MORE?",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "And Chad said, yes, please.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "SNACKS 301",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  }
+ ],
+ "vote": {
+  "ask": "What goes over our heads tomorrow?",
+  "a": "Your worst fear",
+  "b": "Your villain level"
+ },
+ "last": true,
+ "short": true
+}

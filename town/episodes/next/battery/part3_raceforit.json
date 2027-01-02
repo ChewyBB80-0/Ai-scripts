@@ -1,0 +1,177 @@
+{
+ "title": "In this town, I won a race for a cake that was gone",
+ "follows": "Race for it",
+ "logic": "Because Chad and I are tied for the cake, we race for it. But Granny stands by the road with cookies and nobody can say no to those, so Chad stops and I win. But the cake is gone, so I look at the signs, because every snack is counted, and the pigeon's sign went up by a whole cake.",
+ "setups": [
+  {
+   "what": "every snack is counted over your head",
+   "shown": 1,
+   "matters": 14
+  },
+  {
+   "what": "nobody can say no to Granny's cookies",
+   "shown": 3,
+   "matters": 9
+  }
+ ],
+ "caption": "The signs never lie. The pigeon does 🐦🍰 You pick what we do.",
+ "refrain": "One more?",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the number of snacks you ate floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Whoever has the fewest wins the cake. But Chad and I are tied.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    },
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "And nobody can say no to Granny's cookies.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "COOKIE?",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "You picked, race for it.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "First one to the town hall gets the cake.",
+   "shot": "behind",
+   "tags": []
+  },
+  {
+   "say": "I ran as fast as I could.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "But Chad was way in front of me.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then he smelled cookies.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "COOKIE?",
+     "color": "gold"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So Chad stopped. He ate one. Then one more.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "+2 SNACKS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "And I ran right past him.",
+   "shot": "run",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "I won!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "FIRST!",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But the cake was gone.",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "NO CAKE",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Somebody ate it. So I looked at everybody's sign.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "And one sign was very, very high. The pigeon's.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "SNACKS 900",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He ate the whole cake.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "PIGEON: 900",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I said, did you eat it? He burped.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "SNACKS 901",
+     "color": "red"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The cake is gone! Now what?",
+  "a": "Bake a giant one",
+  "b": "Eat all the cookies"
+ },
+ "short": true
+}

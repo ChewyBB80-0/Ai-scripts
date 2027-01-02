@@ -1,0 +1,207 @@
+{
+ "title": "In this town, we all got a very big head",
+ "follows": "Tell everybody",
+ "logic": "Because I finally have a talent, I tell everybody how good I am. But Granny warned that showing off gives you a big head. So everybody starts showing off, and everybody's head really gets big. So I say something nice about Chad instead of me, and my head goes back. So everybody does it. But then Chad says something nice about me, and my head starts to grow again.",
+ "setups": [
+  {
+   "what": "showing off gives you a big head",
+   "shown": 4,
+   "matters": 11
+  },
+  {
+   "what": "Chad made me a scarf",
+   "shown": 3,
+   "matters": 14
+  }
+ ],
+ "caption": "I'm the best at being humble 🎈 You pick what floats tomorrow.",
+ "refrain": "Careful.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your secret talent floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Mine's teaching. It took years to find, so I'm very proud.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Chad's is knitting. He made me this scarf.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, careful. Showing off gives you a big head.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "You picked, tell everybody.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "So I told the baker, I'm the best teacher in the world.",
+   "shot": "shop",
+   "tags": [
+    {
+     "text": "BAKING",
+     "color": "green"
+    },
+    {
+     "text": "TEACHING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I told the pigeon. Twice.",
+   "shot": "pigeonsays",
+   "tags": [
+    {
+     "text": "COO",
+     "color": "white"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "But then Chad said, well, I'm the best knitter in the world.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And everybody started showing off.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "I'M THE BEST!",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then my head felt funny.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And everybody's head got huge.",
+   "shot": "heads",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    },
+    {
+     "text": "RUNNING",
+     "color": "green"
+    },
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "I didn't fit through my own door.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, now say something nice about somebody else.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So I said, Chad, your scarf is the warmest thing I've got.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "And my head went back to normal.",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So everybody did it.",
+   "shot": "crowdtop",
+   "tags": []
+  },
+  {
+   "say": "Then Chad said, and you're the best teacher in the world.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I said, I know! And my head felt funny again.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "What goes over our heads tomorrow?",
+  "a": "Your worst fear",
+  "b": "Your villain level"
+ },
+ "last": true,
+ "short": true
+}

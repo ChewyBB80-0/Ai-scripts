@@ -1,0 +1,120 @@
+{
+ "title": "In this kingdom, I mopped the floor a little too well",
+ "follows": "Make the floor slippery",
+ "logic": "Because whoever sits on the throne is king, everybody races for it, and a mean knight would take the chairs away. So I mop the floor with soap all night. So the knights slide past the throne and out of the door. But my own feet slide too, right onto the throne, so I win. But then the king next door hears how easy it is, and he is coming to sit down too.",
+ "setups": [
+  {
+   "what": "a mean knight would take the chairs",
+   "shown": 3,
+   "matters": 13
+  },
+  {
+   "what": "whoever sits on the throne is king",
+   "shown": 1,
+   "matters": 15
+  },
+  {
+   "what": "I mop the floor with soap",
+   "shown": 6,
+   "matters": 10
+  }
+ ],
+ "caption": "Twelve hours a day of practice 🧼👑 You pick how we stop him.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "Today, everybody races for it.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "If a mean knight wins, he'll take all our chairs away.",
+   "shot": "kcry",
+   "tags": []
+  },
+  {
+   "say": "And I'm just the mop boy.",
+   "shot": "kmop",
+   "tags": []
+  },
+  {
+   "say": "You picked, make the floor slippery.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So I mopped it all night, with soap.",
+   "shot": "kmop",
+   "tags": []
+  },
+  {
+   "say": "Then somebody yelled, go! And all the knights ran.",
+   "shot": "kguards",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "All I heard was, whoa, whoa, whoa!",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "They slid right past the throne, and out the door.",
+   "shot": "kempty",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "So I ran for it, too. And I slipped.",
+   "shot": "kmop",
+   "tags": []
+  },
+  {
+   "say": "I slid across the whole room, and landed on the throne.",
+   "shot": "kthrone",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "So I won. I'm king!",
+   "shot": "kkneel",
+   "tags": []
+  },
+  {
+   "say": "And everybody keeps their chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "Then a knight read me a letter, from the king next door.",
+   "shot": "knightsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "It said, so if I sit on it, your kingdom is mine?",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "He's coming tomorrow.",
+   "shot": "kempty",
+   "tags": [],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "He only has to sit down once! Now what?",
+  "a": "Hide the throne",
+  "b": "Put a chicken on it",
+  "shot": "kvote"
+ },
+ "short": true
+}

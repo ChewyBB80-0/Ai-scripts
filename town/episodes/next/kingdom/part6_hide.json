@@ -1,0 +1,125 @@
+{
+ "title": "In this kingdom, we lost the throne",
+ "follows": "Hide the throne",
+ "logic": "Because whoever sits on the throne is king, the king next door wants to sit on ours. So we hide it, but so well that nobody can find it. So he looks for it all day, gets tired, and sits down on a wooden chair with the knights. But he likes it, because at home he can never get up. But if he is here, his own throne is empty.",
+ "setups": [
+  {
+   "what": "whoever sits on a throne is king and can't get up",
+   "shown": 1,
+   "matters": 14
+  },
+  {
+   "what": "the king next door wants to sit on our throne",
+   "shown": 3,
+   "matters": 17
+  },
+  {
+   "what": "every knight has a chair",
+   "shown": 2,
+   "matters": 13
+  }
+ ],
+ "caption": "It's gold. It's huge. It's gone 👑 You pick what we do with his.",
+ "refrain": "Whoever sits on the throne is king.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this kingdom, whoever sits on the throne is king.",
+   "shot": "kherosit",
+   "tags": []
+  },
+  {
+   "say": "That's me. I'm the mop boy, and every knight has a chair.",
+   "shot": "kchairs",
+   "tags": []
+  },
+  {
+   "say": "But today, the king next door wants our throne.",
+   "shot": "knightsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Then he'd be king here, too.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "You picked, hide the throne.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "So all the knights hid it, in the middle of the night.",
+   "shot": "kguards",
+   "tags": []
+  },
+  {
+   "say": "In the morning, I said, great job. Where is it?",
+   "shot": "kheroface",
+   "tags": []
+  },
+  {
+   "say": "Nobody knew. It was really dark.",
+   "shot": "kstare",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Then the king next door walked in. He looks like every other king.",
+   "shot": "kingsays",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "He said, where's your throne?",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "I said, honestly? We lost it.",
+   "shot": "kheroface",
+   "tags": []
+  },
+  {
+   "say": "He looked for it all day, until his feet hurt.",
+   "shot": "kgasp",
+   "tags": []
+  },
+  {
+   "say": "So we gave him a chair.",
+   "shot": "kchairs",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, this is nice. At home, I can never get up.",
+   "shot": "kingsays",
+   "tags": []
+  },
+  {
+   "say": "Somebody else would sit down on my throne.",
+   "shot": "kempty",
+   "tags": []
+  },
+  {
+   "say": "Then it got very quiet.",
+   "shot": "kstare",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Because if he's here, who's sitting on his?",
+   "shot": "kempty",
+   "tags": [],
+   "sfx": "boom"
+  }
+ ],
+ "vote": {
+  "ask": "His throne is empty! Now what?",
+  "a": "Go and sit on it",
+  "b": "Bring it over here",
+  "shot": "kvote"
+ },
+ "short": true
+}

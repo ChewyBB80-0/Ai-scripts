@@ -1,0 +1,133 @@
+{
+ "title": "On this planet, I built a house and it left",
+ "follows": "Build him a new house",
+ "logic": "Because my ship fell on Gork's house, I build him a new one. So I hit my thumb, they laugh, and everything stays on the ground. But then I get good at it, so nobody laughs, so the house floats away with Gork in it. So I yell, because my day went wrong again, so they laugh, and the house comes down, on my ship. So I can't go home yet.",
+ "setups": [
+  {
+   "what": "my ship fell on Gork's house",
+   "shown": 2,
+   "matters": 15
+  },
+  {
+   "what": "they laugh when my day goes wrong",
+   "shown": 5,
+   "matters": 11
+  },
+  {
+   "what": "no laughing means no gravity",
+   "shown": 1,
+   "matters": 7
+  }
+ ],
+ "caption": "We're even now 🏠🚀 You pick what I do.",
+ "refrain": "They love it when my day goes wrong.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "On this planet, gravity only works while somebody is laughing.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "Last time, my spaceship fell on Gork's house.",
+   "shot": "pgcrash",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "You picked, build him a new house.",
+   "shot": "pgork",
+   "tags": []
+  },
+  {
+   "say": "I've never built anything. So I hit my thumb.",
+   "shot": "pface",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "The aliens loved it. They laugh when my day goes wrong.",
+   "shot": "plaugh",
+   "tags": []
+  },
+  {
+   "say": "But then, I got really good at it.",
+   "shot": "pface",
+   "tags": []
+  },
+  {
+   "say": "So nobody laughed anymore.",
+   "shot": "pcrowd",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "First, my boots left the ground.",
+   "shot": "pboots",
+   "tags": [],
+   "sfx": "zap"
+  },
+  {
+   "say": "Then the whole house did, with Gork in it.",
+   "shot": "phigh",
+   "tags": [
+    {
+     "text": "UP 100 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Gork waved at me.",
+   "shot": "pfloat",
+   "tags": [
+    {
+     "text": "UP 200 FEET",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I yelled, I only just finished that!",
+   "shot": "pyell",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "Somebody snorted.",
+   "shot": "psnort",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "Then they all laughed, and we all came down.",
+   "shot": "pheap",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "So did the house.",
+   "shot": "pcrowd",
+   "tags": []
+  },
+  {
+   "say": "On my ship.",
+   "shot": "pship",
+   "tags": [],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "Gork said, now we're even.",
+   "shot": "pgork",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "I can't go home yet! Now what?",
+  "a": "Teach them all a joke",
+  "b": "Call my mom",
+  "shot": "pvote"
+ },
+ "short": true
+}

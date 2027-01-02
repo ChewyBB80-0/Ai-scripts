@@ -1,0 +1,215 @@
+{
+ "title": "In this town, we clapped until our heads got big",
+ "follows": "Have a talent show",
+ "logic": "Because I finally have a talent, we have a talent show. But Granny warned that too much clapping gives you a big head. So we clap for everybody, and everybody's head really gets big. So Granny says, now say what you're bad at. So we do, and our heads go back. But Granny can't think of anything.",
+ "setups": [
+  {
+   "what": "clapping gives you a big head",
+   "shown": 4,
+   "matters": 10
+  },
+  {
+   "what": "I can't knit",
+   "shown": 2,
+   "matters": 13
+  }
+ ],
+ "caption": "Please hold your applause. Seriously 👏 You pick what floats tomorrow.",
+ "refrain": "Careful.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your secret talent floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Mine's teaching. I can't knit, but I can explain it.",
+   "shot": "school",
+   "tags": [
+    {
+     "text": "UNDER, OVER",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "You picked, have a talent show.",
+   "shot": "cityhall",
+   "tags": [
+    {
+     "text": "TALENT SHOW",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, careful. If people clap for you, your head gets big.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But we clapped anyway.",
+   "shot": "party",
+   "tags": [
+    {
+     "text": "WOW!",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Granny ran around the whole town. We clapped.",
+   "shot": "grannyrun",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad knitted a sock in ten seconds. We clapped.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "I taught everybody to dance. We clapped even louder.",
+   "shot": "dance",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    },
+    {
+     "text": "KNITTING",
+     "color": "green"
+    },
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then my head felt funny.",
+   "shot": "heroface",
+   "tags": [],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "And everybody's head got huge.",
+   "shot": "heads",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    },
+    {
+     "text": "RUNNING",
+     "color": "green"
+    },
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ],
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "say": "I didn't fit through my own door.",
+   "shot": "lockedout",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Granny said, easy. Now say what you're bad at.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So I said, I can't knit. And my head went back!",
+   "shot": "win",
+   "tags": [
+    {
+     "text": "TEACHING",
+     "color": "green"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad said, I can't whistle.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "KNITTING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "The mayor said, I don't know what my job is.",
+   "shot": "mayorsays",
+   "tags": [
+    {
+     "text": "SPEECHES",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "Then we all looked at Granny. She thought for a very long time.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "She said, I can't think of anything.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "RUNNING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "So her head is still huge.",
+   "shot": "heroface",
+   "tags": []
+  }
+ ],
+ "vote": {
+  "ask": "What goes over our heads tomorrow?",
+  "a": "Your worst fear",
+  "b": "Your villain level"
+ },
+ "last": true,
+ "short": true
+}

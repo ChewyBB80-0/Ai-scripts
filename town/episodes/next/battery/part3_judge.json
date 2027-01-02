@@ -1,0 +1,185 @@
+{
+ "title": "In this town, Granny is a very slow judge",
+ "follows": "Ask Granny to judge",
+ "logic": "Because Chad and I are tied for the cake, we ask Granny to judge. But she says a judge has to taste first, so she has a slice, and then one more, because she always wants one more. So by dinner she has eaten the whole cake, and her own sign proves it.",
+ "setups": [
+  {
+   "what": "every snack is counted over your head",
+   "shown": 1,
+   "matters": 14
+  },
+  {
+   "what": "Granny always wants one more",
+   "shown": 3,
+   "matters": 8
+  }
+ ],
+ "caption": "She takes her job very seriously 👵🍰 You pick what we do.",
+ "refrain": "One more?",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, the number of snacks you ate floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "Whoever has the fewest wins the cake. But Chad and I are tied.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    },
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "And Granny always says, one more.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 9",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "You picked, ask Granny to judge.",
+   "shot": "duo",
+   "tags": []
+  },
+  {
+   "say": "She said, okay. But a good judge has to taste the cake first.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "JUDGE",
+     "color": "white"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "So she had a slice.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "GRANNY: 10",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Then she said, hmm. I'm not sure yet.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 10",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "One more slice.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "GRANNY: 11",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "Chad said, Granny!",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "She said, shh. I'm thinking.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 14",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So we waited, until dinner.",
+   "shot": "clock",
+   "tags": []
+  },
+  {
+   "say": "I said, so who gets the cake?",
+   "shot": "shock",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "say": "And Granny said, what cake?",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "SNACKS 21",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "I looked up at her sign. She'd eaten all of it.",
+   "shot": "counter",
+   "tags": [
+    {
+     "text": "GRANNY: 21",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "Chad looked at me. I looked at Chad.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "For once, we agreed. Never ask Granny to judge.",
+   "shot": "argue",
+   "tags": [
+    {
+     "text": "TIE",
+     "color": "gold"
+    },
+    {
+     "text": "TIE",
+     "color": "gold"
+    }
+   ]
+  }
+ ],
+ "vote": {
+  "ask": "The cake is gone! Now what?",
+  "a": "Bake a giant one",
+  "b": "Eat all the cookies"
+ },
+ "short": true
+}

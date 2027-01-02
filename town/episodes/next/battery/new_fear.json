@@ -1,0 +1,150 @@
+{
+ "title": "In this town, your worst fear floats over your head",
+ "follows": "Your worst fear",
+ "logic": "Because everybody's worst fear floats over their head and Chad's sign says nothing, everybody thinks he is brave. So when the pigeon gets lost in the dark woods, everybody picks Chad to go alone. But he is shaking, because we read his sign wrong. He is scared of nothing, of when nobody is there. And that is what is in the woods.",
+ "setups": [
+  {
+   "what": "Chad's sign says nothing",
+   "shown": 4,
+   "matters": 11
+  },
+  {
+   "what": "I'm scared of the dark",
+   "shown": 2,
+   "matters": 6
+  }
+ ],
+ "caption": "We all read his sign wrong 😳 You pick how we help Chad.",
+ "refrain": "I'm not scared.",
+ "fx": true,
+ "beats": [
+  {
+   "say": "In this town, your worst fear floats over your head.",
+   "shot": "calm",
+   "tags": [
+    {
+     "text": "THE DARK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mine's the dark. Now everybody knows I sleep with the light on.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "Granny's is, no more cookies.",
+   "shot": "grannysays",
+   "tags": [
+    {
+     "text": "NO COOKIES",
+     "color": "red"
+    }
+   ],
+   "sfx": "pop"
+  },
+  {
+   "say": "And Chad's sign says, nothing.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "NOTHING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "He tells everybody, see? I'm not scared.",
+   "shot": "chadface",
+   "tags": []
+  },
+  {
+   "say": "Then one night, our town pigeon got lost in the dark woods.",
+   "shot": "clock",
+   "tags": [],
+   "sfx": "boom"
+  },
+  {
+   "say": "And everybody was too scared to go and get him.",
+   "shot": "longstreet",
+   "tags": [
+    {
+     "text": "THE DARK",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "So everybody looked at Chad.",
+   "shot": "crowdtop",
+   "tags": [],
+   "sfx": "pop"
+  },
+  {
+   "say": "He said, easy.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "NOTHING",
+     "color": "green"
+    }
+   ]
+  },
+  {
+   "say": "But I walked him to the woods, and he was shaking.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "NOTHING",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  },
+  {
+   "say": "He said, you all read my sign wrong.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "NOTHING",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "say": "I really am scared of nothing.",
+   "shot": "chadsays",
+   "tags": [
+    {
+     "text": "NOTHING",
+     "color": "red"
+    }
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "He said, no people. No noise. Just nothing.",
+   "shot": "heroface",
+   "tags": []
+  },
+  {
+   "say": "And that's exactly what's in the woods.",
+   "shot": "chadshiver",
+   "tags": [
+    {
+     "text": "NOTHING",
+     "color": "red"
+    }
+   ],
+   "sfx": "powerdown"
+  }
+ ],
+ "vote": {
+  "ask": "Chad has to go in there! Now what?",
+  "a": "Go with him",
+  "b": "Make lots of noise"
+ },
+ "rule": "Your worst fear",
+ "short": true
+}
