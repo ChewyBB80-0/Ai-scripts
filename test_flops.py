@@ -67,6 +67,24 @@ n1, n2, j, b = c("n1", "NARUTO"), c("n2", "NARUTO"), c("j", "JUJUTSU KAISEN"), c
 assert skip_flops([n1], [n1, n2, j, b], {"naruto": "w"}) == [j] and skip_flops([n1], [n1, n2], {"naruto": "w"}) == []
 assert skip_flops([n1, b], [n1, b, j], {"naruto": "w"}) == [b] and skip_flops([n1], [n1, j], {}) == [n1]
 
+# and the shows are mixed: never the same one twice in a row while another is queued, and a clip pulled forward swaps its time
+from anime_auto_poster import mix, swap_times
+assert mix([n1], [n1, n2, j, b], ["naruto", "bleach"])[0] == j and mix([n1], [n1, n2], ["naruto"]) == [n1]
+assert mix([n1, b, j], [n1, b, j], ["naruto", "jujutsu kaisen", "bleach"]) == [b, j, n1] and mix([b, n1], [b, n1], ["bleach"])[0] == n1
+assert mix([], [n1], ["bleach"]) == [] and mix([n1], [n1, j], []) == [n1]
+d1, w1 = c("d", "NARUTO") | {"post_at": "t1"}, c("w", "BLEACH") | {"post_at": "t2"}
+swap_times(w1, [d1]); assert (d1["post_at"], w1["post_at"]) == ("t2", "t1"); swap_times(d1, [d1]); assert d1["post_at"] == "t2"
+def week(queue, hours):                     # one run an hour, as on the playbox, with one clip at most
+    shown, out = [], []
+    for h in range(hours):
+        todo = [x for x in queue if not x.get("done")]; due = [x for x in todo if x["post_at"] <= h]
+        pick = mix(skip_flops(due, todo, {}), todo, shown)[:1] if due else []
+        for x in pick:
+            name = x["anime"].lower(); x["done"] = True; swap_times(x, due); out.append((h, name)); shown = [name] + [s for s in shown if s != name]
+    return out
+got = week([c(f"n{i}", "NARUTO") | {"post_at": i*6} for i in range(4)] + [c("o", "ONE PIECE") | {"post_at": 24}, c("s", "BLEACH") | {"post_at": 30}, c("t", "HAIKYU") | {"post_at": 36}], 40)
+assert [h for h, _ in got] == [0, 6, 12, 18, 24, 30, 36] and all(a[1] != b[1] for a, b in zip(got, got[1:])), got
+
 # trends: an automatic pick about a resting topic is passed over, one the owner approved is not
 import trend_spotter as ts
 with tempfile.TemporaryDirectory() as d:

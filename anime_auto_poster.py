@@ -121,6 +121,38 @@ def skip_flops(due, waiting, rest=None):
     return good or later[:1]
 
 
+def last_shows(queue):
+    """The shows of the clips that went out, newest first, each one once."""
+    from flops import show
+    of = {c["slug"]: show(c) for c in queue}
+    out = []
+    for line in reversed(LOG.read_text().splitlines() if LOG.exists() else []):
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        s = of.get(e.get("slug")) if e.get("ok") else None
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
+def mix(todo, waiting, shown):
+    """Not the same show twice in a row: the show that was posted longest ago goes first, and when every due clip is from the last
+    show, the next queued clip of another show takes the place. With nothing else queued the same show goes on."""
+    from flops import show
+    age = lambda c: -shown.index(show(c)) if show(c) in shown else -len(shown) - 1      # 0 = the last one posted
+    if todo and shown and all(show(c) == shown[0] for c in todo):
+        todo = [c for c in waiting if show(c) != shown[0]][:1] + todo
+    return sorted(todo, key=age)
+
+
+def swap_times(clip, due):
+    """A clip that was pulled forward gives its own time to the due clip it replaced, so the number of posts a day stays the same."""
+    if due and clip not in due and clip.get("post_at"):
+        clip["post_at"], due[0]["post_at"] = due[0].get("post_at"), clip["post_at"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=4)
@@ -158,7 +190,10 @@ def main():
     if not due:
         print("nothing due yet (pending clips are scheduled later)")
         return
-    todo = skip_flops(due, todo)
+    rest = resting_shows()
+    from flops import show
+    waiting = [c for c in todo if show(c) not in rest]
+    todo = mix(skip_flops(due, todo, rest), waiting, last_shows(queue))
     if not todo:
         print("only shows that just flopped are due, and nothing else is queued -- not posting")
         return
@@ -223,6 +258,7 @@ def main():
                                         "error": err}) + "\n")
         c["done"] = True
         c["video_id"] = vid
+        swap_times(c, due)
         save(QUEUE, queue)
         bump()
         print(f"posted {c['slug']} -> {vid}")
